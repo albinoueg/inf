@@ -1,0 +1,113 @@
+schema_version: 1
+
+workspace:
+  id: inf
+  name: INF
+  description: Ecossistema de aplicações corporativas INF
+
+harness:
+  version: "0.1.0"
+  config: .harness/config.yaml
+
+domains:
+
+  fis:
+    name: FIS
+    path: projects/fis
+
+    projects:
+
+      - id: fis
+        name: FIS
+        path: FIS
+        language: java
+        type: web
+        repository: independent
+        dependencies: []
+
+      - id: fis-service
+        name: FIS-SERVICE
+        path: FIS-SERVICE
+        language: java
+        type: rest-api
+        repository: independent
+        dependencies:
+          - project: fis
+            type: build
+
+      - id: fis-batch
+        name: FIS-BATCH
+        path: FIS-BATCH
+        language: java
+        type: batch
+        repository: independent
+        dependencies:
+          - project: fis
+            type: build
+
+      - id: eon
+        name: EON
+        path: EON
+        language: dart
+        framework: flutter
+        type: mobile
+        repository: independent
+        dependencies:
+          - project: fis-service
+            type: rest-api
+
+  gal:
+    name: Gestão de Apreensões e Liberações
+    path: projects/gal
+
+    projects:
+
+      - id: gal-common
+        name: FIS-INFOTRANSITO-COMMON
+        path: FIS-INFOTRANSITO-COMMON
+        language: java
+        type: library
+        repository: independent
+        dependencies: []
+
+      - id: gal-service
+        name: FIS-INFOTRANSITO-SERVICE
+        path: FIS-INFOTRANSITO-SERVICE
+        language: java
+        type: rest-api
+        repository: independent
+        dependencies:
+          - project: gal-common
+            type: build
+
+      - id: gal-web
+        name: FIS-INFOTRANSITO-WEB
+        path: FIS-INFOTRANSITO-WEB
+        language: java
+        type: web
+        repository: independent
+        dependencies:
+          - project: gal-common
+            type: build
+
+      - id: gal-batch
+        name: FIS-INFOTRANSITO-BATCH
+        path: FIS-INFOTRANSITO-BATCH
+        language: java
+        type: batch
+        repository: independent
+        dependencies:
+          - project: gal-common
+            type: build
+
+      - id: gal-mobile
+        name: FIS-INFOTRANSITO-MOBILE
+        path: FIS-INFOTRANSITO-MOBILE
+        language: dart
+        framework: flutter
+        type: mobile
+        repository: independent
+        dependencies:
+          - project: gal-service
+            type: rest-api
+            status: pending-verification

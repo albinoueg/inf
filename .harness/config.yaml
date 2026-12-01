@@ -1,0 +1,93 @@
+schema_version: 1
+
+harness:
+  name: INF Harness
+  version: "0.1.0"
+  stage: workspace-foundation
+  runtime_enabled: false
+  default_language: pt-BR
+
+workspace:
+  manifest: workspace.yaml
+  instructions: AGENTS.md
+  projects_directory: projects
+  documentation_directory: docs
+
+context:
+
+  loading_strategy: progressive
+
+  hierarchy:
+    - global
+    - domain
+    - project
+
+  required_files:
+    - AGENTS.md
+    - workspace.yaml
+    - .harness/config.yaml
+    - docs/ARCHITECTURE.md
+    - docs/DEPENDENCIES.md
+
+  load_domain_instructions: true
+  load_project_instructions: true
+  load_relevant_rules: true
+  load_relevant_skills: true
+
+paths:
+  agents: .harness/agents
+  rules: .harness/rules
+  skills: .harness/skills
+  workflows: .harness/workflows
+  tools: .harness/tools
+  hooks: .harness/hooks
+  policies: .harness/policies
+  memory: .harness/memory
+  evaluations: .harness/evaluations
+  sessions: .harness/sessions
+
+features:
+  dependency_analysis: true
+  cross_project_analysis: true
+  persistent_memory: false
+  automatic_workflows: false
+  multi_agent: false
+  external_integrations: false
+
+permissions:
+
+  default_mode: read-only
+
+  filesystem:
+    read: true
+    write: requires-approval
+    delete: requires-approval
+    outside_workspace: denied
+
+  git:
+    status: allowed
+    diff: allowed
+    log: allowed
+    commit: requires-approval
+    push: requires-approval
+    destructive_operations: denied
+
+  terminal:
+    execution: requires-approval
+    destructive_commands: denied
+
+  network:
+    external_access: requires-approval
+    production_access: denied
+
+validation:
+  report_required: true
+  verify_affected_projects: true
+  report_unexecuted_tests: true
+
+memory:
+  enabled: false
+  persist_sessions: false
+
+observability:
+  enabled: false

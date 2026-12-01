@@ -1,0 +1,64 @@
+# ==========================================
+# Repositórios independentes
+# ==========================================
+
+/projects/fis/*/
+/projects/gal/*/
+
+# ==========================================
+# Harness - estado local
+# ==========================================
+
+/.harness/sessions/*
+!/.harness/sessions/README.md
+!/.harness/sessions/.gitkeep
+
+/.harness/memory/runtime/
+/.harness/logs/
+/.harness/cache/
+/.harness/artifacts/
+
+# ==========================================
+# Credenciais e configurações locais
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+credentials.json
+secrets.yaml
+secrets.json
+
+# ==========================================
+# Python
+# ==========================================
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# IDE
+# ==========================================
+
+.idea/
+*.iml
+.vscode/
+
+# ==========================================
+# Sistema operacional
+# ==========================================
+
+.DS_Store
+Thumbs.db
+desktop.ini

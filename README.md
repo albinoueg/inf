@@ -12,7 +12,7 @@ e a infraestrutura de desenvolvimento assistido por IA.
 
 ## INF Harness
 
-Versão: 0.1.0
+Versão: 0.1.1
 
 O INF Harness é uma iniciativa de Harness Engineering
 voltada à utilização de agentes de inteligência
@@ -41,7 +41,7 @@ e evolução das aplicações do ecossistema INF.
 ### GAL — Gestão de Apreensões e Liberações
 
 - FIS-INFOTRANSITO-COMMON
-- FIS_INFOTRANSITO-SERVICE
+- FIS-INFOTRANSITO-SERVICE
 - FIS-INFOTRANSITO-WEB
 - FIS-INFOTRANSITO-BATCH
 - FIS-INFOTRANSITO-MOBILE
@@ -70,6 +70,7 @@ histórico de alterações e processo de implantação.
 - [Dependências](docs/DEPENDENCIES.md)
 - [Integrações](docs/INTEGRATIONS.md)
 - [Glossário](docs/GLOSSARY.md)
+- [Changelog](CHANGELOG.md)
 
 ## Segurança
 
@@ -81,10 +82,11 @@ a ambientes externos exigem autorização explícita.
 
 ## Status
 
-Versão 0.1.0 — Workspace Foundation.
+Versão 0.1.1 — Context Reconciliation.
 
-Nesta versão, o harness possui uma estrutura
-de conhecimento e instruções declarativas.
+Nesta versão, o conhecimento documentado e o catálogo do
+workspace foram reconciliados com evidências verificadas
+estaticamente nos repositórios das aplicações.
 
 O runtime próprio de execução de agentes será
 desenvolvido em versões posteriores.

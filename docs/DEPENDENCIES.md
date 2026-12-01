@@ -5,7 +5,7 @@
 Documentar as dependências entre aplicações e
 estabelecer critérios para análise de impacto.
 
-O workspace.yaml é a fonte estruturada
+O `workspace.yaml` é a fonte estruturada
 do catálogo de dependências.
 
 ## 2. Tipos de dependência
@@ -32,125 +32,21 @@ de uma aplicação.
 
 ## 3. Dependências conhecidas
 
-| Consumidor | Dependência | Tipo |
-|---|---|---|
-| FIS-SERVICE | FIS | Build |
-| FIS-BATCH | FIS | Build |
-| EON | FIS-SERVICE | REST API |
-| GAL-SERVICE | GAL-COMMON | Build |
-| GAL-WEB | GAL-COMMON | Build |
-| GAL-BATCH | GAL-COMMON | Build |
-| GAL-MOBILE | GAL-SERVICE | REST API (validar) |
+| Consumidor | Dependência | Tipo | Escopo | Status |
+|---|---|---|---|---|
+| FIS-SERVICE | FIS | Build (Maven) | Intra-domínio (FIS) | Confirmada (`fis:2.4.12`) |
+| FIS-BATCH | FIS | Build (Maven) | Intra-domínio (FIS) | Confirmada (`fis:2.4.9` — divergente da `2.4.12`) |
+| EON | FIS-SERVICE | REST API | Intra-domínio (FIS) | Confirmada (`/fis-service`) |
+| GAL-SERVICE | GAL-COMMON | Build (Maven) | Intra-domínio (GAL) | Confirmada (`fis-infotransito-common:1.9.1`) |
+| GAL-WEB | GAL-COMMON | Build (Maven) | Intra-domínio (GAL) | Confirmada (`fis-infotransito-common:1.9.1`) |
+| GAL-BATCH | GAL-COMMON | Build (Maven) | Intra-domínio (GAL) | Confirmada (`fis-infotransito-common:1.9.1`) |
+| GAL-MOBILE | GAL-SERVICE | REST API | Intra-domínio (GAL) | Confirmada (`/infotransito-service`) |
+| GAL-MOBILE | FIS-SERVICE | REST API | Cross-domain (GAL → FIS) | Confirmada (`/fis-service`) |
 
-Os identificadores GAL são aliases definidos
-no catálogo workspace.yaml.
+Os identificadores `GAL-*` são aliases definidos
+no catálogo `workspace.yaml`.
 
-## 4. Análise de impacto
-
-### Alteração no FIS
-
-Avaliar:
-
-- FIS-SERVICE.
-- FIS-BATCH.
-- EON, caso exista impacto nos contratos REST.
-
-### Alteração no FIS-SERVICE
-
-Avaliar:
-
-- EON.
-- Contratos REST.
-- DTOs e serialização.
-
-### Alteração no GAL-COMMON
-
-Avaliar:
-
-- GAL-SERVICE.
-- GAL-WEB.
-- GAL-BATCH.
-- GAL-MOBILE, caso exista impacto indireto.
-
-### Alteração no GAL-SERVICE
-
-Avaliar:
-
-- GAL-MOBILE.
-- Contratos REST.
-- Compatibilidade de dados.
-
-## 5. Regras
-
-- Dependência não implica alteração obrigatória.
-- Analisar consumidores antes de modificar contratos.
-- Verificar compatibilidade entre versões.
-- Não presumir dependências não documentadas.
-- Registrar evidências de dependências descobertas.
-- Atualizar workspace.yaml quando necessário,
-  mediante revisão.
-
-## 6. Fontes de verificação
-
-- pom.xml
-- build.gradle
-- pubspec.yaml
-- Configurações de integração.
-- Código-fonte.
-- Documentação de APIs.
-- Scripts e configurações de implantação.
-
-## 7. Status
-
-Mapeamento inicial baseado nas informações
-fornecidas pelo responsável pelo workspace.
-
-Pendente de validação completa no código-fonte.# Dependências do Ecossistema INF
-
-## 1. Objetivo
-
-Documentar as dependências entre aplicações e
-estabelecer critérios para análise de impacto.
-
-O workspace.yaml é a fonte estruturada
-do catálogo de dependências.
-
-## 2. Tipos de dependência
-
-### Build
-
-Dependência entre projetos ou artefatos
-necessários para compilação ou empacotamento.
-
-### REST API
-
-Dependência de integração entre um consumidor
-e um provedor de serviços HTTP.
-
-### Database
-
-Dependência associada ao compartilhamento
-ou consumo de estruturas de banco de dados.
-
-### Runtime
-
-Dependência necessária durante a execução
-de uma aplicação.
-
-## 3. Dependências conhecidas
-
-| Consumidor | Dependência | Tipo |
-|---|---|---|
-| FIS-SERVICE | FIS | Build |
-| FIS-BATCH | FIS | Build |
-| EON | FIS-SERVICE | REST API |
-| GAL-SERVICE | GAL-COMMON | Build |
-| GAL-WEB | GAL-COMMON | Build |
-| GAL-BATCH | GAL-COMMON | Build |
-| GAL-MOBILE | GAL-SERVICE | REST API (validar) |
-
-Os identificadores GAL são aliases definidos
-no catálogo workspace.yaml.
+> **Observação de versionamento Maven:** Em inspeção estática na v0.1.1, constatou-se que `FIS` e `FIS-SERVICE` referenciam `fis:2.4.12`, enquanto `FIS-BATCH` referencia `fis:2.4.9`. Essa divergência deve ser considerada em análises de impacto e compatibilidade.
 
 ## 4. Análise de impacto
 
@@ -158,58 +54,65 @@ no catálogo workspace.yaml.
 
 Avaliar:
 
-- FIS-SERVICE.
-- FIS-BATCH.
-- EON, caso exista impacto nos contratos REST.
+- `FIS-SERVICE`.
+- `FIS-BATCH` (considerando a divergência de versão do artefato `fis`).
+- `EON`, caso exista impacto nos contratos REST do `FIS-SERVICE`.
+- `GAL-MOBILE` (domínio GAL), caso exista impacto indireto nos contratos REST do `FIS-SERVICE`.
 
 ### Alteração no FIS-SERVICE
 
 Avaliar:
 
-- EON.
+- `EON`.
+- `GAL-MOBILE` (integração REST cross-domain confirmada).
 - Contratos REST.
-- DTOs e serialização.
+- DTOs, serialização e compatibilidade de versões.
 
 ### Alteração no GAL-COMMON
 
 Avaliar:
 
-- GAL-SERVICE.
-- GAL-WEB.
-- GAL-BATCH.
-- GAL-MOBILE, caso exista impacto indireto.
+- `GAL-SERVICE`.
+- `GAL-WEB`.
+- `GAL-BATCH`.
+- `GAL-MOBILE`, caso exista impacto indireto nos contratos REST ou sincronização.
 
 ### Alteração no GAL-SERVICE
 
 Avaliar:
 
-- GAL-MOBILE.
+- `GAL-MOBILE`.
 - Contratos REST.
-- Compatibilidade de dados.
+- Compatibilidade de dados e fluxo offline-first.
 
 ## 5. Regras
 
 - Dependência não implica alteração obrigatória.
-- Analisar consumidores antes de modificar contratos.
+- Analisar consumidores diretos e indiretos antes de modificar contratos.
 - Verificar compatibilidade entre versões.
 - Não presumir dependências não documentadas.
 - Registrar evidências de dependências descobertas.
-- Atualizar workspace.yaml quando necessário,
+- Atualizar `workspace.yaml` quando necessário,
   mediante revisão.
 
 ## 6. Fontes de verificação
 
-- pom.xml
-- build.gradle
-- pubspec.yaml
-- Configurações de integração.
-- Código-fonte.
-- Documentação de APIs.
-- Scripts e configurações de implantação.
+- `pom.xml` (raiz e submódulos)
+- `build.gradle` (quando aplicável)
+- `pubspec.yaml`
+- Configurações de integração
+- Código-fonte
+- Documentação de APIs
+- Scripts e configurações de implantação
 
 ## 7. Status
 
-Mapeamento inicial baseado nas informações
-fornecidas pelo responsável pelo workspace.
+Dependências de compilação Maven e integrações REST
+internas verificadas estaticamente na versão 0.1.1
+do INF Harness.
 
-Pendente de validação completa no código-fonte.
+Pendente de levantamento detalhado:
+
+- Dependências de banco de dados (schemas e tabelas compartilhadas).
+- Contratos REST detalhados (endpoints, payloads e autenticação).
+- Integrações externas fora do workspace INF.

@@ -8,7 +8,7 @@
 | FIS | Fiscalização Inteligente Seletiva. |
 | GAL | Gestão de Apreensões e Liberações. |
 | EON | Aplicação mobile do domínio FIS. |
-| InfoTrânsito | Aplicação mobile do domínio GAL. |
+| InfoTrânsito | Nome do aplicativo mobile do domínio GAL (`GAL-MOBILE` / `FIS-INFOTRANSITO-MOBILE`). |
 | Minuta | Registro preliminar de um procedimento. |
 | Termo de apreensão | Documento relacionado à formalização de uma apreensão. |
 | Termo de liberação | Documento relacionado à formalização de uma liberação. |
@@ -28,6 +28,8 @@
 | REST | Estilo arquitetural para interfaces distribuídas. |
 | Offline-first | Estratégia que prioriza o funcionamento sem conectividade. |
 | Sincronização | Processo de conciliação ou transferência de dados entre ambientes. |
+| Maven | Ferramenta de automação de build e gerenciamento de dependências utilizada nos projetos Java do INF. |
+| EAR | Enterprise Archive — formato de empacotamento JavaEE adotado pelos backends Java do INF. |
 
 ## Termos de inteligência artificial
 

@@ -13,17 +13,16 @@ GAL significa Gestão de Apreensões e Liberações.
 ## Aplicações
 
 - FIS-INFOTRANSITO-COMMON
-- FIS_INFOTRANSITO-SERVICE
+- FIS-INFOTRANSITO-SERVICE
 - FIS-INFOTRANSITO-WEB
 - FIS-INFOTRANSITO-BATCH
 - FIS-INFOTRANSITO-MOBILE
 
 ## Dependências
 
-SERVICE, WEB e BATCH dependem do COMMON.
-
-A integração entre MOBILE e SERVICE deve ser
-confirmada no código-fonte.
+- SERVICE, WEB e BATCH dependem do COMMON (compilação Maven).
+- MOBILE consome APIs REST do SERVICE (`/infotransito-service`), confirmado no código-fonte.
+- MOBILE também consome APIs REST do FIS-SERVICE (`/fis-service`, domínio FIS), confirmado no código-fonte.
 
 ## Regras específicas
 

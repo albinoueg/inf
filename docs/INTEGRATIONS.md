@@ -9,21 +9,30 @@ das aplicações do ecossistema.
 
 ### INT-001 — EON e FIS-SERVICE
 
-- Consumidor: EON.
-- Provedor: FIS-SERVICE.
-- Protocolo: HTTP/REST.
-- Autenticação: pendente de levantamento.
-- Contratos: pendente de levantamento.
-- Status: informado pelo responsável.
+- Consumidor: EON (domínio FIS).
+- Provedor: FIS-SERVICE (domínio FIS).
+- Protocolo: HTTP/REST (`/fis-service`).
+- Autenticação: pendente de levantamento detalhado.
+- Contratos: pendente de levantamento detalhado.
+- Status: confirmado por inspeção estática no código-fonte.
 
 ### INT-002 — GAL-MOBILE e GAL-SERVICE
 
-- Consumidor: GAL-MOBILE.
-- Provedor: GAL-SERVICE.
-- Protocolo: HTTP/REST.
-- Autenticação: pendente de levantamento.
-- Contratos: pendente de levantamento.
-- Status: pendente de verificação.
+- Consumidor: GAL-MOBILE (domínio GAL).
+- Provedor: GAL-SERVICE (domínio GAL).
+- Protocolo: HTTP/REST (`/infotransito-service`).
+- Autenticação: pendente de levantamento detalhado.
+- Contratos: pendente de levantamento detalhado.
+- Status: confirmado por inspeção estática no código-fonte (`baseUrlInfoTransito`).
+
+### INT-003 — GAL-MOBILE e FIS-SERVICE (Cross-Domain)
+
+- Consumidor: GAL-MOBILE (domínio GAL).
+- Provedor: FIS-SERVICE (domínio FIS).
+- Protocolo: HTTP/REST (`/fis-service`).
+- Autenticação: pendente de levantamento detalhado.
+- Contratos: pendente de levantamento detalhado (consumo observado em módulos `lib/modules/fis/*` e `gerenciamento_apreensoes`).
+- Status: confirmado por inspeção estática no código-fonte (`urlFisService`).
 
 ## 3. Dependências de compilação
 
@@ -46,7 +55,15 @@ Não registrar credenciais ou senhas.
 
 ## 5. Integrações externas
 
-Pendente de levantamento.
+Pendente de levantamento detalhado.
+
+Serviços externos ao workspace INF identificados em
+configurações estáticas dos aplicativos mobile
+(sem detalhamento de contratos ainda):
+
+- `EON`: referências a `/eon-service`, `/sfc-rs`, `/nfeweb` e gateway WSO2.
+- `GAL-MOBILE`: referência a `/token-service` (ambiente local).
+- `GAL-COMMON`: modelos/serviços de integração com WSO2 (NFe/CTe/MDFe), UCM, DTE, FTP e e-mail.
 
 ## 6. Integrações futuras do Harness
 

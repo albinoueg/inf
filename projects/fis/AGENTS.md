@@ -15,17 +15,20 @@ As restrições globais do INF permanecem aplicáveis.
 
 ## Dependências
 
-- FIS-SERVICE depende do FIS.
-- FIS-BATCH depende do FIS.
-- EON consome APIs do FIS-SERVICE.
+- FIS-SERVICE depende do FIS (compilação Maven).
+- FIS-BATCH depende do FIS (compilação Maven).
+- EON consome APIs REST do FIS-SERVICE.
+- GAL-MOBILE (domínio GAL) também consome APIs REST do FIS-SERVICE (integração cross-domain confirmada).
 
 ## Regras específicas
 
 - Avaliar SERVICE e BATCH em alterações
-  de componentes compartilhados do FIS.
+  de componentes compartilhados do FIS
+  (considerando eventuais divergências de versão do artefato FIS).
 
-- Avaliar EON em alterações de contratos REST
-  do FIS-SERVICE.
+- Avaliar EON e GAL-MOBILE (domínio GAL) em alterações
+  de contratos REST do FIS-SERVICE (ou alterações no FIS
+  com reflexo nos contratos REST).
 
 - Preservar compatibilidade entre aplicações.
 

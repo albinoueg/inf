@@ -32,9 +32,10 @@ utilizados por outras aplicações do domínio.
 ### FIS-SERVICE
 
 Aplicação responsável pela disponibilização
-de serviços REST utilizados pelo EON.
+de serviços REST (`/fis-service`) utilizados
+pelo EON (domínio FIS) e pelo GAL-MOBILE (domínio GAL).
 
-Possui dependência do projeto FIS.
+Possui dependência de compilação Maven do projeto FIS.
 
 ### FIS-BATCH
 
@@ -57,30 +58,34 @@ pelo FIS-SERVICE.
 Projeto Java responsável pelo compartilhamento
 de componentes entre as aplicações do GAL.
 
-### FIS_INFOTRANSITO-SERVICE
+### FIS-INFOTRANSITO-SERVICE
 
-Backend REST do domínio GAL.
+Backend REST (`/infotransito-service`) do domínio GAL.
 
 Depende do projeto COMMON.
 
 ### FIS-INFOTRANSITO-WEB
 
-Aplicação web do domínio GAL.
+Aplicação web (`/infotransito`) do domínio GAL.
 
 Depende do projeto COMMON.
 
 ### FIS-INFOTRANSITO-BATCH
 
-Aplicação responsável por processamentos em lote.
+Aplicação responsável por processamentos em lote (`/fis-infotransito-batch`).
 
 Depende do projeto COMMON.
 
 ### FIS-INFOTRANSITO-MOBILE
 
-Aplicação mobile desenvolvida em Flutter.
+Aplicação mobile desenvolvida em Flutter (`infotransito`),
+com suporte a operação offline-first (`sqflite`) e sincronização.
 
-A integração com o SERVICE deve ser validada
-nos arquivos de configuração e no código-fonte.
+Integrações REST confirmadas no código-fonte:
+
+- Consome serviços REST do `FIS-INFOTRANSITO-SERVICE` (`/infotransito-service`).
+- Consome serviços REST do `FIS-SERVICE` (`/fis-service`), caracterizando
+  uma integração entre os domínios GAL e FIS.
 
 ## 5. Diagrama arquitetural
 
@@ -96,22 +101,24 @@ flowchart TB
             FIS["FIS"]
 
             EON -->|REST| FS
-            FS -->|Dependência Java| FIS
-            FB -->|Dependência Java| FIS
+            FS -->|Dependência Maven| FIS
+            FB -->|Dependência Maven| FIS
         end
 
         subgraph GAL_DOMAIN["Domínio GAL"]
-            GM["GAL-MOBILE"]
+            GM["GAL-MOBILE - Flutter"]
             GS["GAL-SERVICE"]
             GW["GAL-WEB"]
             GB["GAL-BATCH"]
             GC["GAL-COMMON"]
 
-            GM -.->|REST - validar| GS
-            GS -->|Dependência Java| GC
-            GW -->|Dependência Java| GC
-            GB -->|Dependência Java| GC
+            GM -->|REST| GS
+            GS -->|Dependência Maven| GC
+            GW -->|Dependência Maven| GC
+            GB -->|Dependência Maven| GC
         end
+
+        GM -->|REST cross-domain| FS
     end
 ```
 
@@ -127,27 +134,28 @@ flowchart TB
 
 ## 7. Tecnologias
 
-### Backend
+### Backend (confirmado nos POMs raiz)
 
-- Java
-- Spring
-- Spring Batch
+- Java 8 (`1.8`)
+- Maven (projetos multi-módulo com empacotamento EAR)
+- Plataforma corporativa JavaEE SEFAZ-GO (`1.17.1`)
+- Indícios de Oracle WebLogic (`12.2.1.1.0`) nos projetos batch
+- Uso efetivo de Spring / Spring Batch: pendente de confirmação nos POMs dos submódulos
 
-### Mobile
+### Mobile (confirmado nos `pubspec.yaml`)
 
-- Dart
-- Flutter
+- Dart (`>=2.12.0 <3.0.0` no EON; `>=3.7.0-0 <4.0.0` no GAL-MOBILE)
+- Flutter (`dio`, `http`, `provider`; `sqflite` no GAL-MOBILE; `hive` no EON)
 
-As versões e tecnologias específicas devem ser
-confirmadas nos arquivos de cada aplicação.
+As versões exatas do Flutter SDK e demais detalhes de frameworks
+devem ser confirmadas nos arquivos de build e CI de cada aplicação.
 
 ## 8. Informações pendentes
 
-- Versões exatas do Java.
-- Versões exatas do Flutter.
-- Dependências Maven ou Gradle.
-- Bancos de dados por aplicação.
-- Estratégias de autenticação.
-- Ambientes de implantação.
-- Integrações externas.
-- Dependências adicionais entre domínios.
+- Versões exatas do Flutter SDK utilizadas em build/CI.
+- Confirmação do uso de Spring / Spring Batch nos POMs dos submódulos.
+- Bancos de dados, schemas e estratégias de persistência por aplicação.
+- Contratos REST detalhados e estratégias de autenticação/autorização.
+- Ambientes de implantação e pipelines CI/CD.
+- Levantamento completo de integrações externas fora do workspace INF.
+- Eventuais dependências adicionais ainda não mapeadas.

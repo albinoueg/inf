@@ -2,8 +2,8 @@ schema_version: 1
 
 harness:
   name: INF Harness
-  version: "0.1.0"
-  stage: workspace-foundation
+  version: "0.1.1"
+  stage: context-reconciliation
   runtime_enabled: false
   default_language: pt-BR
 

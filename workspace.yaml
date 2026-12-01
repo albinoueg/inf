@@ -6,20 +6,20 @@ workspace:
   description: Ecossistema de aplicações corporativas INF
 
 harness:
-  version: "0.1.0"
+  version: "0.1.1"
   config: .harness/config.yaml
 
 domains:
 
   fis:
-    name: FIS
+    name: Fiscalização Inteligente Seletiva
     path: projects/fis
 
     projects:
 
       - id: fis
         name: FIS
-        path: FIS
+        path: fis
         language: java
         type: web
         repository: independent
@@ -27,7 +27,7 @@ domains:
 
       - id: fis-service
         name: FIS-SERVICE
-        path: FIS-SERVICE
+        path: fis-service
         language: java
         type: rest-api
         repository: independent
@@ -37,7 +37,7 @@ domains:
 
       - id: fis-batch
         name: FIS-BATCH
-        path: FIS-BATCH
+        path: fis-batch
         language: java
         type: batch
         repository: independent
@@ -47,7 +47,7 @@ domains:
 
       - id: eon
         name: EON
-        path: EON
+        path: eon
         language: dart
         framework: flutter
         type: mobile
@@ -64,7 +64,7 @@ domains:
 
       - id: gal-common
         name: FIS-INFOTRANSITO-COMMON
-        path: FIS-INFOTRANSITO-COMMON
+        path: fis-infotransito-common
         language: java
         type: library
         repository: independent
@@ -72,7 +72,7 @@ domains:
 
       - id: gal-service
         name: FIS-INFOTRANSITO-SERVICE
-        path: FIS-INFOTRANSITO-SERVICE
+        path: fis-infotransito-service
         language: java
         type: rest-api
         repository: independent
@@ -82,7 +82,7 @@ domains:
 
       - id: gal-web
         name: FIS-INFOTRANSITO-WEB
-        path: FIS-INFOTRANSITO-WEB
+        path: fis-infotransito-web
         language: java
         type: web
         repository: independent
@@ -92,7 +92,7 @@ domains:
 
       - id: gal-batch
         name: FIS-INFOTRANSITO-BATCH
-        path: FIS-INFOTRANSITO-BATCH
+        path: fis-infotransito-batch
         language: java
         type: batch
         repository: independent
@@ -102,7 +102,7 @@ domains:
 
       - id: gal-mobile
         name: FIS-INFOTRANSITO-MOBILE
-        path: FIS-INFOTRANSITO-MOBILE
+        path: fis-infotransito-mobile
         language: dart
         framework: flutter
         type: mobile
@@ -110,4 +110,8 @@ domains:
         dependencies:
           - project: gal-service
             type: rest-api
-            status: pending-verification
+            status: confirmed
+
+          - project: fis-service
+            type: rest-api
+            status: confirmed

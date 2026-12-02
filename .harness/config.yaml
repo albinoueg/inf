@@ -2,8 +2,9 @@ schema_version: 1
 
 harness:
   name: INF Harness
-  version: "0.1.1"
-  stage: context-reconciliation
+  version: "0.2.0"
+  status: released
+  stage: context-engineering
   runtime_enabled: false
   default_language: pt-BR
 
@@ -17,6 +18,13 @@ context:
 
   loading_strategy: progressive
 
+  repository:
+    root: .harness/context
+    index: .harness/context/index.yaml
+    schema: .harness/context/schemas/project-profile.schema.json
+    templates_directory: .harness/context/templates
+    projects_directory: .harness/context/projects
+
   hierarchy:
     - global
     - domain
@@ -26,8 +34,27 @@ context:
     - AGENTS.md
     - workspace.yaml
     - .harness/config.yaml
+    - .harness/context/index.yaml
+
+  on_demand_core_docs:
     - docs/ARCHITECTURE.md
     - docs/DEPENDENCIES.md
+
+  selection_skill: context-selection
+  discovery_skill: project-discovery
+  reconciliation_skill: context-reconciliation
+  quality_rule: .harness/rules/context-quality.md
+  validator_tool: .harness/tools/context-validator/validate_context.py
+
+  evidence_required: true
+  human_review_required: true
+
+  freshness:
+    track_commit: true
+    track_inspected_at: true
+    track_working_tree_state: true
+    selective_revalidation: true
+    reconciliation_on_divergence: true
 
   load_domain_instructions: true
   load_project_instructions: true
@@ -36,6 +63,7 @@ context:
 
 paths:
   agents: .harness/agents
+  context: .harness/context
   rules: .harness/rules
   skills: .harness/skills
   workflows: .harness/workflows
@@ -49,6 +77,10 @@ paths:
 features:
   dependency_analysis: true
   cross_project_analysis: true
+  context_repository: true
+  context_selection: true
+  project_discovery: true
+  context_reconciliation: true
   persistent_memory: false
   automatic_workflows: false
   multi_agent: false

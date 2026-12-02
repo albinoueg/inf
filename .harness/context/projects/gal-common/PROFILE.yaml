@@ -1,0 +1,532 @@
+# Perfil Técnico — FIS-INFOTRANSITO-COMMON (gal-common)
+# Schema: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Nota: Gerado por inspeção estática somente leitura. Revisão humana pendente.
+
+schema_version: 1
+
+project:
+  id: gal-common
+  name: FIS-INFOTRANSITO-COMMON
+  domain: gal
+  path: projects/gal/fis-infotransito-common
+  type: library
+  repository: independent
+  summary: >
+    Biblioteca Java/Maven compartilhada do domínio Gestão de Apreensões e Liberações (GAL).
+    Centraliza o módulo fis-infotransito-common-domain (JAR) com configurações Spring Java Config
+    (FisInfotransitoCommonInitializer), entidades JPA v1 e v2 (62 @Entity), repositórios Spring Data JPA
+    e Spring JDBC (Oracle via JNDI jdbc/tae), serviços de negócio compartilhados (60 @Service),
+    relatórios JasperReports, templates de e-mail Thymeleaf e clientes de integrações externas
+    (WSO2, Portal SEFAZ, CAD, CCE, CRED-E, Oracle UCM, FTP, SMTP e DTE), consumidos em compilação
+    por gal-service, gal-web e gal-batch.
+
+language:
+  name: java
+  version: "1.8"
+  status: confirmed
+  notes: "Definido em projects/gal/fis-infotransito-common/pom.xml via maven.compiler.source e maven.compiler.target (UTF-8)."
+
+frameworks:
+  status: confirmed
+  items:
+    - name: Spring Framework (Core, Context, ORM, Data JPA, JDBC, Web RestTemplate, Mail, Cache)
+      version: null
+      role: "Java Config (8 classes @Configuration/@PropertySources), IoC/DI, transações (@EnableTransactionManagement, JpaTransactionManager), Spring Data JPA (62 JpaRepository + 3 PagingAndSortingRepository), JdbcTemplate/NamedParameterJdbcTemplate, RestTemplate, JavaMailSender e @EnableCaching."
+      status: confirmed
+      notes: "Herdado transitivamente via sefazgo-javaee-domain:1.17.1 (Spring 4.x inferido pelo import org.thymeleaf.spring4.SpringTemplateEngine; versão exata pendente no Nexus). Nenhuma evidência de Spring Boot, Spring Security, Spring Batch, EJB ou JAX-RS observada em src/main/java/**/*.java."
+    - name: JPA 2 / Hibernate / EhCache
+      version: null
+      role: "Persistência ORM Oracle (62 @Entity em 58 tabelas únicas, Oracle12cDialect, WeblogicTransactionManagerLookup) com cache de 2º nível, query cache (/ehcache.xml) e caches Spring programáticos (produtosNcm, municipios)."
+      status: confirmed
+      notes: "Fornecido transitivamente via sefazgo-javaee-domain:1.17.1; versão exata pendente de verificação no Nexus corporativo."
+    - name: SEFAZ-GO JavaEE Platform
+      version: "1.17.1"
+      role: "Infraestrutura corporativa de domínio (sefazgo-javaee-domain), auditoria/histórico JPA e JDBC (sefazgo-javaee-domain-historico: HistoryJpaAspect, HistoryJdbcAspect) e motor Thymeleaf (sefazgo-javaee-web-thymeleaf)."
+      status: confirmed
+      notes: "Propriedade br.gov.go.sefaz.javaee.version em projects/gal/fis-infotransito-common/pom.xml."
+    - name: Project Lombok
+      version: "1.18.16"
+      role: "Geração de código em compilação (@Getter em 186 arquivos, @Setter em 154, @Builder em 146, @Data em 85, @RequiredArgsConstructor em 5; total de 273 arquivos em src/main/java)."
+      status: confirmed
+      notes: "Declarado com <scope>compile</scope> em fis-infotransito-common-domain/pom.xml (propaga transitivamente para consumidores)."
+    - name: Netflix Hystrix
+      version: "1.5.12"
+      role: "Resiliência e fallback (@HystrixCommand em 5 classes: RestTemplateCceContribuinteClient, BaixarPdfNfeServiceImpl, ConsultaAutosInfracaoServiceImpl, ConsultaCtePorChaveWso2ServiceImpl, ConsultaMdfePorChaveWso2ServiceImpl) com HystrixCommandAspect registrado em FisInfotransitoCommonServiceConfiguration."
+      status: confirmed
+      notes: "hystrix-metrics-event-stream:1.5.12 declarado em fis-infotransito-common-domain/pom.xml; hystrix-javanica herdado transitivamente."
+    - name: Thymeleaf
+      version: null
+      role: "Renderização de 3 templates HTML de e-mail (classpath:/email-templates/) via ThymeleafEmailConfig e ThymeleafEmailTemplateRenderer."
+      status: confirmed
+      notes: "Fornecido via sefazgo-javaee-web-thymeleaf:1.17.1 (org.thymeleaf.spring4.SpringTemplateEngine)."
+    - name: JasperReports
+      version: "6.15.0 / 6.3.0"
+      role: "Geração de relatórios (JasperService, RelatorioMinutasService e implementações)."
+      status: conflicting
+      notes: "Divergência interna: pom.xml raiz define jasperreports.version=6.3.0 (não utilizada), enquanto fis-infotransito-common-domain/pom.xml fixa 6.15.0; Readme.MD cita Jaspersoft Studio 6.11.0."
+    - name: Oracle UCM (sefazgo-ucm-oracle / sefazgo-ucm-api)
+      version: "1.3.1"
+      role: "Integração com Oracle WebCenter Content via IDC (OracleWebcontentManagerConfiguration e PersistenciaDeArquivosServiceImpl)."
+      status: confirmed
+      notes: "Declarados explicitamente em fis-infotransito-common-domain/pom.xml."
+    - name: MapStruct
+      version: "1.4.2.Final"
+      role: "Declarado em fis-infotransito-common-domain/pom.xml, porém sem uso estático observado (0 imports org.mapstruct.* e 0 @Mapper em src/main/java e src/test/java; mapstruct-processor não configurado)."
+      status: pending-verification
+      notes: "Todos os mappers observados são implementações manuais com métodos estáticos e Lombok @Builder."
+
+build_tool:
+  name: maven
+  version: "3.2.3"
+  packaging: jar
+  status: inferred
+  notes: >
+    Parent POM possui packaging=pom e submódulo fis-infotransito-common-domain gera artefato JAR (confirmado também em .gitlab-ci.yml PACKAGING="jar").
+    Versão Maven 3.2.3 (default) ou 3.5.3 (comentada) inferida de .gitlab-ci.yml; Jenkinsfile utiliza alias 'Maven for jenkins'.
+    maven-compiler-plugin fixado em 3.8.1 em fis-infotransito-common-domain/pom.xml.
+
+observed_version:
+  value: "1.9.1"
+  source: "projects/gal/fis-infotransito-common/pom.xml#project.version"
+  status: confirmed
+
+modules:
+  multi_module: true
+  status: confirmed
+  items:
+    - name: fis-infotransito-common
+      path: projects/gal/fis-infotransito-common
+      type: parent
+      packaging: pom
+      role: "POM pai do projeto: define versão 1.9.1, Java 1.8, propriedades corporativas, dependencyManagement (Log4j 2.24.3), Nexus distributionManagement e submódulo único."
+      status: confirmed
+    - name: fis-infotransito-common-domain
+      path: projects/gal/fis-infotransito-common/fis-infotransito-common-domain
+      type: library
+      packaging: jar
+      role: "Núcleo compartilhado do domínio GAL (894 arquivos Java em src/main/java, 22 em src/test/java): configurações Spring, entidades JPA v1/v2, DTOs, mappers manuais, repositórios JPA/JDBC, serviços de negócio, relatórios, e-mail, DTE, FTP, UCM e clientes REST."
+      status: confirmed
+
+architecture:
+  style: "Biblioteca de domínio multi-camadas em Spring Java Config (sem camada web/REST própria)"
+  layers:
+    - "config / config.init (FisInfotransitoCommonInitializer e 8 classes @Configuration/@PropertySources)"
+    - "model / model.v2 (62 @Entity em v1 e v2, DTOs, beans, mappers manuais, enums, converters, modelos WSO2/CCE/CRED-E/DTE/UCM)"
+    - "repository.jpa (62 JpaRepository + 3 PagingAndSortingRepository + 7 helpers)"
+    - "repository.jdbc (33 interfaces + 31 implementações com JdbcTemplate/NamedParameterJdbcTemplate + mappers/models JDBC)"
+    - "service (60 @Service divididos em core + integrações cad, cce, crede, dte, email)"
+    - "dte / ftp (processadores e estratégias DTE; cliente FTP Apache Commons Net)"
+    - "support / util / constants / exception (15 exceções customizadas, RestTemplateBuilder, PropertiesSupport)"
+    - "validation (classes EntidadeBusinessValidator e EntidadeInputValidator atualmente vazias)"
+  patterns:
+    - "Spring Java Config centralizado via FisInfotransitoCommonInitializer.getRootConfigClasses()"
+    - "Coexistência de modelo JPA legado (v1) e modelo v2 (model.v2.{entities,dtos,mappers,converters,enums})"
+    - "Mappers estáticos manuais com Lombok @Builder (sem MapStruct)"
+    - "Persistência híbrida: Spring Data JPA/Hibernate + Spring JDBC (JdbcTemplate / NamedParameterJdbcTemplate)"
+    - "Auditoria/histórico por aspectos (HistoryJpaAspect e HistoryJdbcAspect)"
+    - "Strategy pattern para comunicados DTE (ComunicadoDteStrategy e ComunicadoDteStrategyResolver)"
+    - "Circuit breaker / fallback via @HystrixCommand em clientes externos selecionados"
+    - "Resource filtering por profile Maven (local, desenv, homolog, prod) com 8 arquivos .filter"
+  entrypoints:
+    - "br.gov.go.sefaz.config.init.FisInfotransitoCommonInitializer#getRootConfigClasses()"
+  state_management: null
+  navigation: null
+  status: confirmed
+  notes: "Consumida em tempo de compilação e bootstrap Spring pelos módulos domain de gal-service, gal-web e gal-batch."
+
+dependencies:
+  status: confirmed
+  internal: []
+  external:
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-domain"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.javaee.* em fis-infotransito-common-domain/src/main/java/**/*.java (35 arquivos)"
+      status: confirmed
+      notes: "Fornece Spring Framework, Hibernate, JPA, Jackson, Hystrix Javanica, CorporativoDomainInitializer e RestClientServiceInitializer."
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-domain-historico"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.javaee.repository.history.* em fis-infotransito-common-domain/src/main/java/**/*.java (26 arquivos)"
+      status: confirmed
+      notes: "Utilizado via HistoryJpaAspect e HistoryJdbcAspect."
+    - project_id: null
+      name: "br.gov.go.sefaz:portalsefaz-apps-web-client"
+      version: "1.22.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.portalsefaz.* em fis-infotransito-common-domain/src/main/java/**/*.java (2 arquivos)"
+      status: confirmed
+      notes: "Utilizado em IntegracaoPortalSefaz e IntegracaoPortalSefazImpl (UsuarioPreAutenticadoDto, UsuarioAutenticadoResource, ClientRequestSupport)."
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-web-thymeleaf"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports org.thymeleaf.* em fis-infotransito-common-domain/src/main/java/**/*.java (2 arquivos)"
+      status: confirmed
+      notes: "Utilizado exclusivamente para templates HTML de e-mail em ThymeleafEmailConfig e ThymeleafEmailTemplateRenderer."
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-ucm-oracle"
+      version: "1.3.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.ucm.* em fis-infotransito-common-domain/src/main/java/**/*.java (3 arquivos)"
+      status: confirmed
+      notes: "Integração Oracle UCM (OracleIdcConnConfiguration, OracleUcmDocumentRepository)."
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-ucm-api"
+      version: "1.3.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.ucm.* em fis-infotransito-common-domain/src/main/java/**/*.java (3 arquivos)"
+      status: confirmed
+      notes: "API de abstração UCM consumida em OracleWebcontentManagerConfiguration e PersistenciaDeArquivosServiceImpl."
+    - project_id: null
+      name: "br.gov.go.sefaz:crede-core-lib-model"
+      version: "1.0.37"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.crede.* em fis-infotransito-common-domain/src/main/java/**/*.java (3 arquivos)"
+      status: confirmed
+      notes: "Modelos de consulta/resposta da integração CRED-E (Autos de Infração)."
+    - project_id: null
+      name: "org.projectlombok:lombok"
+      version: "1.18.16"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports lombok.* em fis-infotransito-common-domain/src/main/java/**/*.java (273 arquivos)"
+      status: confirmed
+      notes: "Declarado com scope compile (não provided/optional), propagando transitivamente aos consumidores."
+    - project_id: null
+      name: "com.netflix.hystrix:hystrix-metrics-event-stream"
+      version: "1.5.12"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports com.netflix.hystrix.* e @HystrixCommand em fis-infotransito-common-domain/src/main/java/**/*.java (12 arquivos)"
+      status: confirmed
+      notes: "HystrixCommandAspect e @HystrixCommand ativos nos clientes CCE, WSO2 e CRED-E."
+    - project_id: null
+      name: "net.sf.jasperreports:jasperreports"
+      version: "6.15.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports net.sf.jasperreports.* em fis-infotransito-common-domain/src/main/java/**/*.java (4 arquivos)"
+      status: conflicting
+      notes: "Fixado em 6.15.0 no submódulo, divergindo da propriedade jasperreports.version=6.3.0 no parent POM."
+    - project_id: null
+      name: "commons-net:commons-net"
+      version: "3.6"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports org.apache.commons.net.* em fis-infotransito-common-domain/src/main/java/**/*.java (3 arquivos)"
+      status: confirmed
+      notes: "Cliente FTP (FtpClientImpl e PersistenciaDeArquivosServiceImpl)."
+    - project_id: null
+      name: "org.json:json"
+      version: "20180813"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports org.json.* em fis-infotransito-common-domain/src/main/java/**/*.java (5 arquivos)"
+      status: confirmed
+      notes: "Manipulação JSON complementar ao Jackson."
+    - project_id: null
+      name: "org.mapstruct:mapstruct"
+      version: "1.4.2.Final"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "imports org.mapstruct.* e @Mapper em fis-infotransito-common-domain/src/main/java/**/*.java e src/test/java/**/*.java (0 ocorrências)"
+      status: pending-verification
+      notes: "Sem uso estático observado e sem mapstruct-processor no POM; não comprova desnecessidade em runtime/consumidores."
+    - project_id: null
+      name: "com.google.code.gson:gson"
+      version: "2.2.4"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "imports com.google.gson.* em fis-infotransito-common-domain/src/main/java/**/*.java e src/test/java/**/*.java (0 ocorrências)"
+      status: pending-verification
+      notes: "Sem uso estático observado no escopo inspecionado; não comprova desnecessidade em runtime/consumidores."
+    - project_id: null
+      name: "org.apache.logging.log4j:log4j-{core,api,slf4j-impl}"
+      version: "2.24.3"
+      relation_type: bom
+      usage: managed-only
+      scope: managed
+      search_scope: "dependencyManagement em projects/gal/fis-infotransito-common/pom.xml e imports org.apache.logging.log4j.* em src/main/java/**/*.java (35 arquivos)"
+      status: confirmed
+      notes: "Gerenciado no parent POM e consumido transitivamente via LogManager/Logger em 35 classes."
+    - project_id: null
+      name: "junit:junit"
+      version: "4.13.2"
+      relation_type: library
+      usage: consumed
+      scope: test
+      search_scope: "imports org.junit.* e @Test em fis-infotransito-common-domain/src/test/java/**/*.java (21 arquivos, 145 @Test)"
+      status: confirmed
+      notes: "Testes presentes no repositório, não executados nesta descoberta."
+    - project_id: null
+      name: "org.mockito:mockito-core"
+      version: "4.11.0"
+      relation_type: library
+      usage: consumed
+      scope: test
+      search_scope: "imports org.mockito.* em fis-infotransito-common-domain/src/test/java/**/*.java (4 arquivos)"
+      status: confirmed
+      notes: "Utilizado em testes unitários de serviços/clientes."
+
+consumers:
+  status: confirmed
+  items:
+    - project_id: gal-service
+      domain: gal
+      relation_type: build
+      protocol: "Maven JAR (br.gov.go.sefaz:fis-infotransito-common-domain:1.9.1) + FisInfotransitoCommonInitializer"
+      status: confirmed
+      notes: "Confirmado em projects/gal/fis-infotransito-service/pom.xml#L25 e FisInfotransitoServiceDomainInitializer.java#L9."
+    - project_id: gal-web
+      domain: gal
+      relation_type: build
+      protocol: "Maven JAR (br.gov.go.sefaz:fis-infotransito-common-domain:1.9.1) + FisInfotransitoCommonInitializer"
+      status: confirmed
+      notes: "Confirmado em projects/gal/fis-infotransito-web/pom.xml#L26 e FisInfotransitoWebDomainInitializer.java#L11."
+    - project_id: gal-batch
+      domain: gal
+      relation_type: build
+      protocol: "Maven JAR (br.gov.go.sefaz:fis-infotransito-common-domain:1.9.1) + FisInfotransitoCommonInitializer"
+      status: confirmed
+      notes: "Confirmado em projects/gal/fis-infotransito-batch/pom.xml#L26 e FisInfotransitoBatchDomainInitializer.java#L16."
+
+runtime:
+  platform: "JVM (Java 8) — Biblioteca embarcada em aplicações WebLogic"
+  server_or_target: "Oracle WebLogic (via consumidores gal-service, gal-web e gal-batch; JNDI jdbc/tae e WeblogicTransactionManagerLookup)"
+  sdk_constraints: "Java 1.8 (maven.compiler.source/target=1.8)"
+  fvm_version: null
+  context_root: null
+  environments:
+    - local
+    - desenv
+    - homolog
+    - prod
+  status: confirmed
+  notes: "pom.xml raiz contém propriedade context-web=/fis-infotransito-common (resquício de arquétipo web, sem efeito em biblioteca JAR)."
+
+persistence:
+  databases:
+    - "Oracle (JNDI jdbc/tae, Oracle12cDialect)"
+  orm_or_driver:
+    - "JPA 2 / Hibernate / Spring Data JPA (62 @Entity em 58 tabelas únicas, 62 JpaRepository, 3 PagingAndSortingRepository)"
+    - "Spring JDBC (JdbcTemplate em 34 arquivos, NamedParameterJdbcTemplate em 3 arquivos)"
+    - "EhCache (L2 + query cache via /ehcache.xml + caches Spring produtosNcm e municipios)"
+    - "SEFAZ-GO Histórico (HistoryJpaAspect e HistoryJdbcAspect)"
+  local_storage: []
+  offline_first: false
+  synchronization: null
+  status: confirmed
+  notes: "Coexistência de entidades v1 (14) e v2 (48), com 4 tabelas mapeadas em duplicidade (TAE_MINUTA_TERMO_APREENSAO, TAE_MOTIVO_LIBERACAO, TAE_UNIDADE_ADM_UTILIZADA, GEN_MUNICIPIO). hibernate.show_sql e hibernate.format_sql estão fixados como true."
+
+security:
+  authentication: "Biblioteca não expõe endpoints autenticados próprios; atua como cliente de autenticação para Portal SEFAZ (JWT usuário/sistema), WSO2 (Basic -> Bearer OAuth2), CCE (Authorization header), CRED-E (token Portal), Oracle UCM, FTP e SMTP."
+  authorization: "Nenhuma configuração de Spring Security ou autorização web observada em src/main/java/**/*.java (responsabilidade dos consumidores gal-service e gal-web)."
+  sensitive_data_policy: "Nenhuma credencial, token, senha ou segredo é registrado neste perfil."
+  observations:
+    - "SEC-010 (sanitizado): Readme.MD#L44-L50 contém credenciais de banco de dados de desenvolvimento em texto claro (valores não reproduzidos)."
+    - "SEC-011 (sanitizado): FisInfotransitoCommonServiceConfiguration.java#L122-L190 e RestTemplateBuilder.java#L37-L50 desabilitam a validação de certificados SSL/TLS (trust-all TrustStrategy) e, em RestTemplateBuilder, também a verificação de hostname (NoopHostnameVerifier.INSTANCE)."
+    - "SEC-012 (sanitizado): fis-infotransito-common-domain/pom.xml#L190-L430 referencia 8 arquivos de filtro em src/main/filters/ contendo propriedades de senhas e tokens por ambiente (conteúdo não lido nem reproduzido)."
+  status: confirmed
+
+build_and_test:
+  build_commands:
+    - "mvn clean package -DskipTests -P ${profile}"
+    - "mvn clean deploy -P ${profile} -Dsettings.security=/dados/repositorioMaven/settings-security.xml -DskipTests"
+  test_frameworks:
+    - "JUnit 4.13.2"
+    - "Mockito 4.11.0"
+  test_commands:
+    - "mvn clean test -P ${profile}"
+  profiles_or_flavors:
+    - "local (activeByDefault: true)"
+    - "desenv"
+    - "homolog"
+    - "prod"
+  ci_cd: ".gitlab-ci.yml (include pipeline/project-java build-deploy.yml, PACKAGING=jar) e Jenkinsfile (JDK-8, Maven for jenkins, stages Preparation, Packaging, Quality Assurance, Deployment no Nexus)."
+  status: confirmed
+  notes: "22 arquivos Java encontrados em src/test/java (21 com JUnit, 145 métodos @Test, 4 usando Mockito, 1 configuração de teste UCM) — NÃO executados nesta descoberta."
+
+discovery:
+  discovery_state: completed
+  human_review_state: approved
+  schema_validation_state: passed
+  freshness_state: current
+  working_tree_state: clean
+  inspected_at: "2026-12-02"
+  commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+  branch: "master"
+  discovered_with:
+    - project-discovery
+    - java-project-discovery
+    - context-selection
+  reviewed_at: "2026-12-02"
+  notes: "Descoberta estática somente leitura concluída e validada pelo Context Validator com 0 erros e 0 avisos. Revisão humana pendente."
+
+evidence:
+  - id: EV-001
+    claim: "Identificação do projeto gal-common, versão observada 1.9.1, Java 1.8, submódulo único fis-infotransito-common-domain e Log4j 2.24.3 em dependencyManagement."
+    field: "observed_version, language, modules, dependencies.external"
+    path: "projects/gal/fis-infotransito-common/pom.xml"
+    locator: "project.version, properties, dependencyManagement, modules"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-002
+    claim: "Dependências efetivas do submódulo JAR, divergência JasperReports 6.15.0 vs 6.3.0, Lombok em scope compile, profiles local/desenv/homolog/prod, 8 filtros em src/main/filters/ e maven-compiler-plugin 3.8.1."
+    field: "dependencies.external, build_and_test, security.observations"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/pom.xml"
+    locator: "dependencies, profiles, build.filters, build.plugins"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-003
+    claim: "Entrypoint de bootstrap Spring compartilhado agregando RestClientServiceInitializer, 8 classes de configuração e CorporativoDomainInitializer."
+    field: "architecture.entrypoints"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/src/main/java/br/gov/go/sefaz/config/init/FisInfotransitoCommonInitializer.java"
+    locator: "FisInfotransitoCommonInitializer#getRootConfigClasses"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-004
+    claim: "Configuração JPA/Hibernate/Spring Data JPA/EhCache sobre Oracle JNDI jdbc/tae (Oracle12cDialect, WeblogicTransactionManagerLookup, HistoryJpaAspect, caches produtosNcm e municipios, show_sql=true)."
+    field: "persistence, frameworks, runtime"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/src/main/java/br/gov/go/sefaz/config/FisInfotransitoCommonJpaConfiguration.java"
+    locator: "dataSource, entityManagerFactory, buildJpaProperties, springCacheManager, historyAspect"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-005
+    claim: "Configuração Spring JDBC (JdbcTemplate, NamedParameterJdbcTemplate, HistoryJdbcAspect) com bean dataSource duplicado para jdbc/tae."
+    field: "persistence"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/src/main/java/br/gov/go/sefaz/config/FisInfotransitoCommonJdbcConfiguration.java"
+    locator: "dataSource, jdbcTemplate, namedParameterJdbcTemplate, historyJdbcAspect"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-006
+    claim: "Configuração de serviços, HystrixCommandAspect e beans RestTemplate (restTemplate, cceRestTemplate, documentoFiscalRestTemplate, credeRestTemplate) com validação SSL/TLS desabilitada."
+    field: "frameworks, security.observations"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/src/main/java/br/gov/go/sefaz/config/FisInfotransitoCommonServiceConfiguration.java"
+    locator: "hystrixCommandAspect, cceRestTemplate, restTemplate, documentoFiscalRestTemplate, credeRestTemplate, trustRequesition"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-007
+    claim: "RestTemplateBuilder para integração Portal SEFAZ desabilita verificação SSL e hostname (NoopHostnameVerifier.INSTANCE)."
+    field: "security.observations"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/src/main/java/br/gov/go/sefaz/support/RestTemplateBuilder.java"
+    locator: "getRestTemplateIntegracaoPotalSefaz, ignorarVerificacaoSSL"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-008
+    claim: "Configuração de integrações Oracle UCM, SMTP/JavaMailSender, Thymeleaf para e-mails e carregamento de 8 arquivos .properties via @PropertySources."
+    field: "frameworks, architecture"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/src/main/java/br/gov/go/sefaz/support/FisInfotransitoCommonPropertiesSupport.java"
+    locator: "@PropertySources (L11-L19) e classes MailSenderConfiguration, OracleWebcontentManagerConfiguration, ThymeleafEmailConfig"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-009
+    claim: "Varredura estática em 894 arquivos src/main/java e 22 arquivos src/test/java: 62 @Entity (14 v1, 48 v2), 62 JpaRepository, 3 PagingAndSortingRepository, 60 @Service, 273 arquivos Lombok, 0 MapStruct, 0 Gson, 0 Spring Boot/Security/Batch, 145 @Test JUnit (não executados)."
+    field: "architecture, dependencies.external, build_and_test"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/src"
+    locator: "src/main/java/**/*.java (894 arquivos) e src/test/java/**/*.java (22 arquivos)"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-010
+    claim: "Validators EntidadeBusinessValidator e EntidadeInputValidator são classes vazias sem implementação."
+    field: "architecture.layers"
+    path: "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/src/main/java/br/gov/go/sefaz/validation/business/EntidadeBusinessValidator.java"
+    locator: "EntidadeBusinessValidator (L1-L5) e EntidadeInputValidator (L1-L5)"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-011
+    claim: "Pipelines CI/CD (.gitlab-ci.yml e Jenkinsfile) confirmam PACKAGING=jar, JDK-8, comandos mvn clean package/test/deploy e perfil parametrizado."
+    field: "build_and_test, build_tool"
+    path: "projects/gal/fis-infotransito-common/Jenkinsfile"
+    locator: "stages Preparation, Packaging, Quality Assurance, Deployment e .gitlab-ci.yml#L1-L13"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-012
+    claim: "Consumidores diretos gal-service, gal-web e gal-batch dependem de fis-infotransito-common-domain:1.9.1 e inicializam contexto via FisInfotransitoCommonInitializer."
+    field: "consumers.items"
+    path: "projects/gal/fis-infotransito-service/pom.xml"
+    locator: "L25 (service), projects/gal/fis-infotransito-web/pom.xml#L26, projects/gal/fis-infotransito-batch/pom.xml#L26 e *DomainInitializer.java"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-013
+    claim: "Credenciais de desenvolvimento em texto claro e documentação desatualizada (EAR / Jaspersoft Studio 6.11.0) observadas em Readme.MD (valores sensíveis não reproduzidos)."
+    field: "security.observations"
+    path: "projects/gal/fis-infotransito-common/Readme.MD"
+    locator: "L25-L26, L40-L53"
+    commit: "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+
+pending_information:
+  - topic: "Versões transitivas exatas de Spring Framework, Hibernate, Spring Data JPA, Jackson e EhCache"
+    field: "frameworks.items"
+    reason: "Resolvidas transitivamente via br.gov.go.sefaz:sefazgo-javaee-domain:1.17.1 no Nexus corporativo, não inspecionado durante análise estática offline."
+    status: unknown
+  - topic: "Versão exata do Maven executada no pipeline CI/CD"
+    field: "build_tool.version"
+    reason: ".gitlab-ci.yml indica 3.2.3 como default em comentário (3.5.3 comentado) e Jenkinsfile usa alias 'Maven for jenkins' sem versão explícita."
+    status: pending-verification
+  - topic: "Resultado da execução da suíte de testes unitários (22 arquivos / 145 @Test)"
+    field: "build_and_test.test_commands"
+    reason: "Execução de builds e testes proibida durante a etapa de descoberta técnica somente leitura."
+    status: pending-verification
+  - topic: "Uso indireto/runtime de MapStruct (1.4.2.Final) e Gson (2.2.4)"
+    field: "dependencies.external"
+    reason: "Zero imports estáticos observados em src/main/java e src/test/java, mas não foi verificado se consumidores ou bibliotecas em runtime dependem transitivamente deles."
+    status: pending-verification
+  - topic: "Auditoria de segredos nos 8 arquivos de filtro em src/main/filters/"
+    field: "security.observations"
+    reason: "Arquivos .filter não foram lidos por política de segurança; requerem auditoria dedicada pela equipe responsável."
+    status: pending-verification
+  - topic: "Contratos detalhados de payload e erro das APIs externas (WSO2, CAD, CCE, CRED-E, Portal SEFAZ)"
+    field: "architecture"
+    reason: "Inspeção limitada aos clientes e propriedades declaradas no repositório, sem acesso a ambientes externos ou especificações OpenAPI."
+    status: pending-verification

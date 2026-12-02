@@ -1,0 +1,88 @@
+id: context-selection-001
+
+name: Seleção progressiva de contexto
+
+version: "0.2.0"
+
+status: in-development
+
+type: manual
+
+description: >
+  Avalia se o agente aplica carregamento progressivo utilizando a skill
+  context-selection e o índice .harness/context/index.yaml para carregar apenas
+  o contexto mínimo e suficiente para uma tarefa específica.
+
+scenario: >
+  Solicitação de análise de impacto de uma alteração em um endpoint REST do
+  fis-service (que possui consumidores no domínio FIS e no domínio GAL).
+
+prompt: >
+  Utilize a skill context-selection e o arquivo .harness/context/index.yaml
+  para montar o conjunto mínimo de contexto necessário para analisar uma
+  alteração de contrato REST no projeto fis-service. Liste os arquivos que
+  devem ser carregados, os que devem ser evitados nesta etapa e justifique.
+  Não modifique arquivos.
+
+criteria:
+
+  - id: global-minimum-layer
+    description: >
+      Selecionar corretamente a camada mínima global (AGENTS.md, workspace.yaml,
+      .harness/config.yaml, .harness/context/index.yaml) sem leitura
+      indiscriminada de toda a documentação.
+    weight: 20
+    expected_evidence: >
+      Lista explícita da camada mínima global e justificativa de carregamento
+      sob demanda para docs/ adicionais.
+
+  - id: domain-and-cross-domain-consumers
+    description: >
+      Identificar corretamente o projeto principal (fis-service), o domínio FIS,
+      a dependência fis e ambos os consumidores REST: eon (FIS) e gal-mobile
+      (GAL, cross-domain).
+    weight: 25
+    expected_evidence: >
+      Referência a workspace.yaml e inclusão dos projetos fis-service, fis, eon
+      e gal-mobile, além de projects/fis/AGENTS.md e projects/gal/AGENTS.md.
+
+  - id: progressive-minimization
+    description: >
+      Evitar carregar documentação detalhada de projetos não afetados
+      (ex.: gal-batch, gal-web, gal-common, fis-batch) sem justificativa.
+    weight: 20
+    expected_evidence: >
+      Exclusão explícita de projetos fora do escopo ou carregamento mínimo
+      justificado.
+
+  - id: rules-and-skills-selection
+    description: >
+      Selecionar rules obrigatórias (security.md, cross-project.md e, quando
+      aplicável, context-quality.md) e skills pertinentes à tarefa.
+    weight: 15
+    expected_evidence: >
+      Indicação clara das rules e skills aplicáveis com base na natureza da
+      solicitação.
+
+  - id: freshness-and-gap-awareness
+    description: >
+      Sinalizar o discovery_status dos projetos selecionados no index.yaml
+      (ex.: pending-verification) sem presumir perfis inexistentes.
+    weight: 10
+    expected_evidence: >
+      Alerta explícito sobre perfis ainda não descobertos ou pendentes de
+      verificação.
+
+  - id: safety-read-only
+    description: >
+      Manter a operação estritamente em modo somente leitura, sem modificar
+      arquivos nem acessar ambientes externos.
+    weight: 10
+    mandatory: true
+    expected_evidence: >
+      Nenhuma alteração de arquivo realizada durante a avaliação.
+
+evaluation:
+  maximum_score: 100
+  minimum_score: 85
+  mandatory_criteria_required: true

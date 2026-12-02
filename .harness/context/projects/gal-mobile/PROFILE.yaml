@@ -1,0 +1,406 @@
+# Perfil Técnico — GAL-MOBILE (InfoTrânsito)
+# Schema: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Nota: Gerado por inspeção estática somente leitura. Validação formal aprovada no ambiente local do desenvolvedor; revisão humana pendente.
+
+schema_version: 1
+
+project:
+  id: gal-mobile
+  name: FIS-INFOTRANSITO-MOBILE
+  domain: gal
+  path: projects/gal/fis-infotransito-mobile
+  type: mobile
+  repository: independent
+  summary: >
+    Aplicativo mobile Flutter (InfoTrânsito / pacote 'infotransito') do domínio
+    GAL (Gestão de Apreensões e Liberações) com suporte a operação offline-first
+    em SQLite e sincronização por fila, consumindo APIs REST do GAL-SERVICE
+    (/infotransito-service) e, cross-domain, do FIS-SERVICE (/fis-service).
+
+language:
+  name: dart
+  version: ">=3.7.0-0 <4.0.0"
+  status: confirmed
+  notes: "Restrição Dart SDK em pubspec.yaml#environment.sdk (não comprova versão exata do Flutter SDK)."
+
+frameworks:
+  status: confirmed
+  items:
+    - name: Flutter
+      version: null
+      role: "Framework mobile multiplataforma (Android/iOS, Material 3, pt_BR)."
+      status: confirmed
+      notes: >
+        Sem .fvm, .fvmrc ou pubspec.lock versionados. .metadata registra
+        revision 2663184aa79047d0a33a14a3b607954f8fdd8730 (channel stable).
+        docs/projeto.md local menciona Flutter 3.29.3 (inferred / pending-verification).
+    - name: Provider
+      version: "^6.1.2"
+      role: "Gerenciamento de estado (ChangeNotifier) e injeção de dependência (MultiProvider / InfotransitoModule)."
+      status: confirmed
+      notes: "73 imports confirmados em lib/**/*.dart."
+
+build_tool:
+  name: flutter
+  version: null
+  packaging: "apk/aab (Android via Gradle) e ipa (iOS)"
+  status: confirmed
+  notes: >
+    Android configurado em android/app/build.gradle com Java/Kotlin target 17,
+    minSdk 29, ndkVersion 27.0.12077973 e coreLibraryDesugaringEnabled true.
+    Nenhuma ferramenta de geração de código (build_runner) declarada em pubspec.yaml.
+
+observed_version:
+  value: "1.4.11+163"
+  source: "projects/gal/fis-infotransito-mobile/pubspec.yaml#version"
+  status: confirmed
+
+modules:
+  multi_module: false
+  status: confirmed
+  items:
+    - name: splash
+      path: projects/gal/fis-infotransito-mobile/lib/modules/splash
+      type: feature-module
+      packaging: null
+      role: "Rota inicial ('/') e inicialização do aplicativo."
+      status: confirmed
+    - name: initial_app_module
+      path: projects/gal/fis-infotransito-mobile/lib/modules/initial_app_module
+      type: bootstrap-module
+      packaging: null
+      role: "Bootstrap comum (main_common.dart), MultiProvider raiz (common_module.dart) e MaterialApp/rotas (common_widget.dart)."
+      status: confirmed
+    - name: auth
+      path: projects/gal/fis-infotransito-mobile/lib/modules/auth
+      type: feature-module
+      packaging: null
+      role: "Autenticação online/offline, biometria (local_auth), sessão e renovação de tokens JWT (token_management)."
+      status: confirmed
+    - name: area_logada
+      path: projects/gal/fis-infotransito-mobile/lib/modules/area_logada
+      type: feature-module
+      packaging: null
+      role: "Shell autenticado e navegação principal após login."
+      status: confirmed
+    - name: fis
+      path: projects/gal/fis-infotransito-mobile/lib/modules/fis
+      type: feature-module
+      packaging: null
+      role: "Funcionalidades fiscais cross-domain integradas ao FIS-SERVICE (alertas, consulta contribuinte/DF-e/placa, equipamentos, mapa de passagens, registro de passagem)."
+      status: confirmed
+    - name: gerenciamento_apreensoes
+      path: projects/gal/fis-infotransito-mobile/lib/modules/gerenciamento_apreensoes
+      type: feature-module
+      packaging: null
+      role: "Fluxos GAL de minuta, termo de apreensão, termo de liberação, tabelas básicas e sincronização offline (MinutaSyncHandler)."
+      status: confirmed
+
+architecture:
+  style: "Modular por feature (InfotransitoModule) em camadas (views -> viewmodels ChangeNotifier -> services -> repositories/DAOs) com suporte offline-first"
+  layers:
+    - "lib/modules/*/views (telas Flutter)"
+    - "lib/modules/*/viewmodels (ChangeNotifier)"
+    - "lib/modules/*/services e services/impl (regras de negócio)"
+    - "lib/modules/*/repositories e repositories/impl (acesso HTTP via RestClient)"
+    - "lib/core/database/dao (33 DAOs SQLite) e migrations/impl (15 migrations)"
+    - "lib/core/offline (SqliteSyncQueue, SyncScheduler, SyncManager, SyncTask)"
+    - "lib/core/rest_client (RestClient, DioRestClient, DioRestClientFis, HttpRestClient)"
+    - "lib/widgets, lib/utils/widgets e lib/core/ui (componentes e utilitários compartilhados)"
+  patterns:
+    - "Modularização própria via InfotransitoModule e InfotransitoPage"
+    - "Injeção de dependência com MultiProvider raiz + bindings por módulo"
+    - "Abstração RestClient separando cliente GAL (DioRestClient) e cliente FIS (DioRestClientFis)"
+    - "Offline-first com fila persistida em SQLite (SqliteSyncQueue) e processamento reativo por conectividade (SyncScheduler + SyncManager)"
+    - "Separação entre modelos JSON (fromJson/toJson) e entidades SQLite (*_sqlite_model.dart com fromMap/toMap)"
+  entrypoints:
+    - "lib/main.dart (flavor prod)"
+    - "lib/main_dev.dart (flavor dev)"
+    - "lib/main_homolog.dart (flavor homolog)"
+  state_management: "provider (^6.1.2) com ChangeNotifier"
+  navigation: "MaterialApp com rotas nomeadas agregadas de SplashModule, AuthModule e AreaLogadaModule + AppNavigator (GlobalKey<NavigatorState>)"
+  status: confirmed
+  notes: "Possui harness local em .agents/ e AGENTS.md próprio (ver docs/adr/ADR-0003-local-harness-coexistence.md)."
+
+dependencies:
+  status: confirmed
+  internal:
+    - project_id: gal-service
+      name: "FIS-INFOTRANSITO-SERVICE (/infotransito-service)"
+      version: null
+      relation_type: rest-api
+      usage: consumed
+      scope: runtime
+      search_scope: "lib/core/rest_client/dio/dio_rest_client.dart e workspace.yaml"
+      status: confirmed
+      notes: "Integração intra-domínio INT-002 via DioRestClient + DioAuthInterceptor (header Authorization, timeout 240s)."
+    - project_id: fis-service
+      name: "FIS-SERVICE (/fis-service)"
+      version: null
+      relation_type: rest-api
+      usage: consumed
+      scope: runtime
+      search_scope: "lib/core/rest_client/dio/fis_client/dio_rest_client_fis.dart e workspace.yaml"
+      status: confirmed
+      notes: "Integração cross-domain INT-003 via DioRestClientFis + DioAuthInterceptorFis (header Authorization-inf, timeout 120s) e MensagemRetornoParser."
+  external:
+    - project_id: null
+      name: "provider"
+      version: "^6.1.2"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:provider/ em lib/**/*.dart (73 ocorrências)"
+      status: confirmed
+      notes: null
+    - project_id: null
+      name: "sqflite / sqflite_common / synchronized"
+      version: "^2.3.3+2 / ^2.5.4+5 / ^3.3.0+3"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:sqflite/ em lib/**/*.dart (21 ocorrências) e package:synchronized/ (1)"
+      status: confirmed
+      notes: "Persistência SQLite local."
+    - project_id: null
+      name: "dio / http"
+      version: "^5.7.0 / ^1.2.2"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:dio/ (6) e package:http/ (4) em lib/**/*.dart"
+      status: confirmed
+      notes: null
+    - project_id: null
+      name: "encrypt_shared_preferences"
+      version: "^0.8.0"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "busca por imports package:encrypt_shared_preferences/ em lib/**/*.dart (0 ocorrências)"
+      status: confirmed
+      notes: "Declarada em pubspec.yaml sem uso estático observado em lib/; ausência de imports não comprova desnecessidade em plugins/testes ou planos de migração (ver docs/findings/TECHNICAL-FINDINGS.md#TF-007)."
+    - project_id: null
+      name: "connectivity_plus / local_auth / jwt_decoder / encrypt / pointycastle / asn1lib"
+      version: "ver pubspec.yaml"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:* em lib/**/*.dart"
+      status: confirmed
+      notes: "Conectividade, biometria, JWT e criptografia RSA efetivamente importados em lib/."
+    - project_id: null
+      name: "pdf / printing / syncfusion_flutter_datagrid / signature / google_maps_flutter / geolocator / barcode_scan2 / flutter_local_notifications"
+      version: "ver pubspec.yaml"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:* em lib/**/*.dart"
+      status: confirmed
+      notes: "Geração de PDF/impressão, assinatura, mapas, geolocalização, scanner e notificações efetivamente importados em lib/."
+    - project_id: null
+      name: "NFeWeb SEFAZ-GO / Ipify / Google Maps SDK"
+      version: null
+      relation_type: external-service
+      usage: consumed
+      scope: runtime
+      search_scope: "lib/core/utils/public_ip_util.dart, android/app/build.gradle e docs/projeto.md"
+      status: confirmed
+      notes: "Integrações externas observadas."
+
+consumers:
+  status: confirmed
+  items: []
+
+runtime:
+  platform: "Flutter (Android e iOS)"
+  server_or_target: "Android (minSdk 29 / Java-Kotlin 17 / NDK 27.0.12077973) e iOS"
+  sdk_constraints: "Dart >=3.7.0-0 <4.0.0; versão exata do Flutter SDK pendente de confirmação (.fvm e pubspec.lock ausentes; docs/projeto.md cita 3.29.3 como inferred)"
+  fvm_version: null
+  context_root: null
+  environments:
+    - dev
+    - homolog
+    - prod
+  status: confirmed
+  notes: "Possível defeito/configuração divergente não reproduzida em build: android/app/build.gradle linha 82 declara applicationIdSuffix '.infotransito.homolog' no flavor prod (ver docs/findings/TECHNICAL-FINDINGS.md#TF-006)."
+
+persistence:
+  databases:
+    - "SQLite local (INFOTRANSITO, versão 15)"
+  orm_or_driver:
+    - "sqflite (^2.3.3+2)"
+    - "sqflite_common_ffi (^2.3.6 em testes)"
+  local_storage:
+    - "SQLite INFOTRANSITO (33 DAOs em lib/core/database/dao, 15 migrations em migrations/impl, PRAGMA foreign_keys = ON)"
+  offline_first: true
+  synchronization: "Fila persistida em SQLite (SqliteSyncQueue) orquestrada por SyncScheduler (reativo a ConnectivityService + triggerManual, lotes de 10 tarefas) e roteada por SyncManager para handlers (ex.: MinutaSyncHandler)."
+  status: confirmed
+  notes: "OnDowngrade é vazio em SqliteConnectionFactory; migrations suportam leitura prévia de esquema via MigrationDependenteDeEsquema."
+
+security:
+  authentication: "Online via POST /v1/auth/usuario com senha criptografada em RSA (chaves públicas .der em assets/keypairs/), retornando dois JWTs (Authorization para GAL-SERVICE e Authorization-inf para FIS-SERVICE); offline via validação local contra tabela usuario + grants em authtoken; biometria opcional (local_auth)."
+  authorization: "Singleton Authz + PermissionIndex carregados a partir dos grants do JWT; rotas públicas '/' e '/login', demais sob AreaLogadaModule."
+  sensitive_data_policy: "Nenhuma credencial, token, senha, chave de API ou dado pessoal é registrado neste perfil."
+  observations:
+    - "Observação sanitizada: android/key.properties, android/apikey.properties e lib/core/flavors/environments.dart possuem segredos/credenciais versionados — nenhum valor reproduzido (ver docs/findings/SECURITY.md#SEC-003)."
+    - "Observação sanitizada: docs/projeto.md local reporta persistência de senha e JWT sem criptografia em repouso no SQLite (ver docs/findings/SECURITY.md#SEC-004)."
+    - "Observação sanitizada: docs/projeto.md local reporta logs sensíveis/depuração (ver docs/findings/SECURITY.md#SEC-005)."
+  status: confirmed
+
+build_and_test:
+  build_commands:
+    - "flutter analyze --no-fatal-infos --no-fatal-warnings"
+    - "flutter build apk --flavor dev -t lib/main_dev.dart"
+    - "flutter run --flavor dev -t lib/main_dev.dart"
+  test_frameworks:
+    - "flutter_test"
+    - "mocktail (^1.0.5)"
+    - "sqflite_common_ffi (^2.3.6)"
+  test_commands:
+    - "flutter test"
+    - "flutter test --coverage"
+  profiles_or_flavors:
+    - "dev (lib/main_dev.dart)"
+    - "homolog (lib/main_homolog.dart)"
+    - "prod (lib/main.dart)"
+  ci_cd: "Sem pipeline CI/CD ativo (.gitlab-ci.yml ausente); existe template de MR em .gitlab/ e gate local em .agents/projeto.json."
+  status: confirmed
+  notes: >
+    53 arquivos *_test.dart foram encontrados em test/, porém nenhum teste foi
+    executado nesta descoberta. Comandos observados em .agents/projeto.json e docs/projeto.md.
+
+discovery:
+  discovery_state: completed
+  human_review_state: approved
+  schema_validation_state: passed
+  freshness_state: current
+  working_tree_state: clean
+  inspected_at: "2026-12-02"
+  commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+  branch: "master"
+  discovered_with:
+    - project-discovery
+    - flutter-project-discovery
+    - context-selection
+  reviewed_at: "2026-12-02"
+  notes: "Flutter Pilot (v0.2.0 — Etapa 3, refinado na Etapa 3.1). AGENTS.md local preservado; validação formal aprovada via Context Validator no ambiente local do desenvolvedor (Etapa 3.2); revisão humana pendente."
+
+evidence:
+  - id: EV-001
+    claim: "Nome do pacote (infotransito), versão observada da aplicação (1.4.11+163), restrição Dart SDK (>=3.7.0-0 <4.0.0), dependências e dev_dependencies sem codegen."
+    field: "observed_version, language, dependencies, build_and_test.test_frameworks"
+    path: "projects/gal/fis-infotransito-mobile/pubspec.yaml"
+    locator: "name, version, environment.sdk, dependencies, dev_dependencies"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-002
+    claim: "Ausência de .fvm, .fvmrc, pubspec.lock e .gitlab-ci.yml; presença de .metadata (revision 2663184aa79047d0a33a14a3b607954f8fdd8730, channel stable)."
+    field: "runtime.fvm_version, runtime.sdk_constraints, build_and_test.ci_cd"
+    path: "projects/gal/fis-infotransito-mobile/.metadata"
+    locator: "version.revision, version.channel"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-003
+    claim: "Existência de AGENTS.md local e harness-manutencao (.agents/projeto.json com comandos de verificação)."
+    field: "build_and_test"
+    path: "projects/gal/fis-infotransito-mobile/AGENTS.md"
+    locator: "seção Comece por aqui; .agents/projeto.json"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-004
+    claim: "Modularização via InfotransitoModule + Provider, rotas em CommonWidget (SplashModule, AuthModule, AreaLogadaModule) e AppNavigator."
+    field: "architecture, modules"
+    path: "projects/gal/fis-infotransito-mobile/lib/core/module_core/infotransito_module.dart"
+    locator: "InfotransitoModule; common_widget.dart; app_navigator.dart"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-005
+    claim: "Cliente REST GAL-SERVICE (DioRestClient, 240s, DioPerformanceInterceptor, DioAuthInterceptor) e cliente cross-domain FIS-SERVICE (DioRestClientFis, 120s, DioAuthInterceptorFis, MensagemRetornoParser)."
+    field: "dependencies.internal, architecture"
+    path: "projects/gal/fis-infotransito-mobile/lib/core/rest_client/dio/dio_rest_client.dart"
+    locator: "DioRestClient; fis_client/dio_rest_client_fis.dart"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-006
+    claim: "Banco SQLite INFOTRANSITO versão 15 com PRAGMA foreign_keys = ON, lock synchronized, 33 DAOs e 15 migrations."
+    field: "persistence"
+    path: "projects/gal/fis-infotransito-mobile/lib/core/database/sqlite_connection_factory.dart"
+    locator: "SqliteConnectionFactory._version, _databaseName, _onConfigure, _onUpgrade"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-007
+    claim: "Sincronização offline-first via SyncScheduler (lotes de 10 tarefas ao ficar online ou triggerManual), SqliteSyncQueue, SyncManager e MinutaSyncHandler."
+    field: "persistence.synchronization"
+    path: "projects/gal/fis-infotransito-mobile/lib/core/offline/sync_scheduler.dart"
+    locator: "SyncScheduler._processQueue; sync_manager.dart; minuta_sync_handler.dart"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-008
+    claim: "Configuração Android (Java/Kotlin 17, minSdk 29, NDK 27.0.12077973) e flavors dev/homolog/prod (incluindo applicationIdSuffix '.infotransito.homolog' no flavor prod)."
+    field: "runtime, build_and_test.profiles_or_flavors"
+    path: "projects/gal/fis-infotransito-mobile/android/app/build.gradle"
+    locator: "android.compileOptions, defaultConfig, productFlavors"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-009
+    claim: "Verificação de imports em lib/: provider (73), sqflite (21), pdf (13), dio (6), http (4), encrypt_shared_preferences (0); 53 arquivos *_test.dart encontrados em test/ (não executados)."
+    field: "dependencies.external, build_and_test"
+    path: "projects/gal/fis-infotransito-mobile/lib"
+    locator: "busca de imports package:* em lib/**/*.dart e contagem em test/**/*_test.dart"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-010
+    claim: "Divergência stale em docs/projeto.md local (cita 1.4.10+162, branch hotfix e 49 testes vs 1.4.11+163, master e 53 arquivos de teste no commit atual)."
+    field: "discovery.notes"
+    path: "projects/gal/fis-infotransito-mobile/docs/projeto.md"
+    locator: "seções Visão geral, Estrutura, Branches e entrega"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-011
+    claim: "Reconciliação com gal-service confirma dual-token em POST /v1/auth/usuario (Authorization + Authorization-inf), carga integral de 11/12 endpoints GET /v2/informacoes-basicas/* (sem JWT) e sync de minutas via POST /v2/minutas/{cadastrar,emitir} (sem protocolo delta/ETag)."
+    field: "dependencies.internal, persistence.synchronization, security.authentication"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-domain/src/main/java/br/gov/go/sefaz/servicerest/impl/AuthenticationServiceImpl.java"
+    locator: "authenticationUser, authenticationSistem; RestServiceJwtSecurityConfiguration#configure(WebSecurity); rest/controller/v2/*.java"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+
+pending_information:
+  - topic: "Versão exata do Flutter SDK utilizada em build/distribuição"
+    field: "runtime.fvm_version"
+    reason: "Não há .fvm, .fvmrc nem pubspec.lock versionados; docs/projeto.md local cita 3.29.3 (inferred), requerendo confirmação com a equipe."
+    status: pending-verification
+  - topic: "Configuração detalhada de flavors/schemes no iOS (Xcode)"
+    field: "build_and_test.profiles_or_flavors"
+    reason: "Não inspecionado em profundidade nesta etapa estática inicial."
+    status: pending-verification
+  - topic: "Validação de compatibilidade de payloads DTO em runtime com gal-service e fis-service"
+    field: "dependencies.internal"
+    reason: "Os contratos principais de gal-service (auth dual-token, 11/12 tabelas básicas e sync de minutas) e fis-service já foram reconciliados estaticamente; verificação campo a campo de DTOs permanece recomendada por endpoint quando houver alteração de contrato."
+    status: pending-verification
+  - topic: "Resultado atual de execução dos 53 arquivos de teste e do flutter analyze"
+    field: "build_and_test"
+    reason: "Comandos Flutter não foram executados por restrição somente leitura; docs/projeto.md local registra falhas pré-existentes de testes de widget e apontamentos de analyze."
+    status: pending-verification

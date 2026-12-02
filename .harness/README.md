@@ -1,6 +1,6 @@
 # INF Harness
 
-Versão: 0.1.0
+Versão: 0.2.0 (em desenvolvimento — Context Engineering)
 
 ## Objetivo
 
@@ -13,28 +13,31 @@ do ecossistema INF.
 | Componente | Responsabilidade |
 |---|---|
 | agents | Definições de agentes especializados. |
-| evaluations | Avaliação de qualidade. |
+| context | Context Repository central (índice, schema, templates e perfis por aplicação). |
+| evaluations | Avaliação de qualidade e segurança dos agentes. |
 | hooks | Eventos de execução. |
-| memory | Conhecimento e estado persistente. |
+| memory | Conhecimento e estado persistente (desativado nesta versão). |
 | policies | Controle de permissões. |
-| rules | Restrições e convenções. |
-| sessions | Estado das sessões. |
-| skills | Procedimentos especializados. |
+| rules | Restrições, convenções e regras de qualidade de contexto. |
+| sessions | Estado das sessões (desativado nesta versão). |
+| skills | Procedimentos especializados (descoberta, seleção, reconciliação e análise). |
 | tools | Operações disponíveis aos agentes. |
-| workflows | Orquestração de atividades. |
+| workflows | Orquestração de atividades (desativado nesta versão). |
 
 ## Configuração
 
-O arquivo config.yaml estabelece as configurações
+O arquivo [config.yaml](config.yaml) estabelece as configurações
 de referência do harness.
 
 ## Versão atual
 
-Workspace Foundation.
+Context Engineering (v0.2.0 — em desenvolvimento, Etapa 1: Infrastructure Setup).
 
-A versão 0.1.0 é predominantemente declarativa.
-
-O runtime próprio ainda não está implementado.
-
-As configurações de segurança não representam
-controles programáticos ativos nesta versão.
+- O carregamento progressivo, a descoberta técnica, a seleção de contexto e a
+  reconciliação são definidos de forma declarativa e procedural, com revisão
+  humana obrigatória.
+- O runtime próprio ainda não está implementado (`runtime_enabled: false`).
+- Memória operacional, workflows automáticos e integrações externas permanecem
+  desativados.
+- As configurações de segurança não representam controles programáticos ativos
+  nesta versão.

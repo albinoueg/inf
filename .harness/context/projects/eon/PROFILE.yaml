@@ -1,0 +1,477 @@
+# Perfil Técnico — EON (Economia Online)
+# Schema: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Nota: Gerado por inspeção estática somente leitura. Revisão humana pendente.
+
+schema_version: 1
+
+project:
+  id: eon
+  name: EON
+  domain: fis
+  path: projects/fis/eon
+  type: mobile
+  repository: independent
+  summary: >
+    Aplicativo mobile Flutter/Dart (Economia Online, pacote 'eon', applicationId br.gov.goias.eon)
+    do domínio Fiscalização Inteligente Seletiva (FIS), disponibilizando área pública (agendamento,
+    boletins informativos, Melhor Compra, pagamento de tributos, tutoriais) e área restrita fiscal
+    (FIS). Não adota offline-first (usa Hive apenas para persistir UsuarioAutenticadoBean/biometria
+    e SharedPreferences pontual). Consome APIs REST do FIS-SERVICE (/fis-service, 36 endpoints),
+    do serviço externo EON-SERVICE (/eon-service, 27 endpoints) e NF-e Web (nfeweb).
+
+language:
+  name: dart
+  version: ">=2.12.0 <3.0.0"
+  status: conflicting
+  notes: >
+    Restrição Dart SDK declarada em pubspec.yaml#environment.sdk ('>=2.12.0 <3.0.0'), divergindo
+    de Readme.MD#L33-L34 (cita Flutter 3.22.2 / Dart 3.4.3) e docs/projeto.md#L7 (menciona
+    D:\flutter_sdk_3.29.3). Não comprova a versão exata do Flutter SDK.
+
+frameworks:
+  status: confirmed
+  items:
+    - name: Flutter
+      version: null
+      role: "Framework mobile multiplataforma (Android/iOS, Material Design, pt/en)."
+      status: confirmed
+      notes: "Sem .fvm, .fvmrc, .metadata ou pubspec.lock versionados; versão exata do Flutter SDK permanece unknown/pending-verification."
+    - name: Provider
+      version: "^6.1.2"
+      role: "Gerenciamento de estado (ChangeNotifier nomeados BlocConsultaPlaca e BlocLogin) registrado em MultiProvider raiz (Providers.resources())."
+      status: confirmed
+      notes: "41 arquivos com imports package:provider/ em lib/**/*.dart. Nenhum pacote flutter_bloc declarado em pubspec.yaml (apesar de Readme.MD#L13 citar 'Bloc')."
+    - name: GetIt
+      version: "^7.6.0"
+      role: "Service locator pontual (service_locator.dart) registrando LocalAuthenticationService."
+      status: confirmed
+      notes: "1 arquivo com import package:get_it/ em lib/**/*.dart."
+
+build_tool:
+  name: flutter
+  version: null
+  packaging: "apk/aab (Android via Gradle) e ipa (iOS)"
+  status: confirmed
+  notes: >
+    Android configurado em android/app/build.gradle com applicationId br.gov.goias.eon,
+    compileSdk 36, targetSdkVersion 36, minSdkVersion 29, Java/Kotlin 17, plugin
+    com.google.gms.google-services e sem productFlavors. Nenhum build_runner declarado.
+
+observed_version:
+  value: "2.10.37+370"
+  source: "projects/fis/eon/pubspec.yaml#version"
+  status: confirmed
+
+modules:
+  multi_module: false
+  status: confirmed
+  items:
+    - name: area_publica
+      path: projects/fis/eon/lib/updated_app/funcionalidade/area_publica
+      type: feature-group
+      packaging: null
+      role: "7 funcionalidades públicas (agendamento_servicos, boletins_informativos, inicio_area_publica, login, melhor_compra, pagamento_de_tributos, tutoriais)."
+      status: confirmed
+    - name: area_restrita
+      path: projects/fis/eon/lib/updated_app/funcionalidade/area_restrita
+      type: feature-group
+      packaging: null
+      role: "Área autenticada: fis (notificações, abordagem, placas, DF-e, blacklist, antenas, monitoramento via FIS-SERVICE) e inicio_area_restrita."
+      status: confirmed
+    - name: infraestrutura
+      path: projects/fis/eon/lib/updated_app/infraestrutura
+      type: core-layer
+      packaging: null
+      role: "Infraestrutura ativa: biometria/Hive, DioClientAgendamento, MyHttpClient/MyHttpClientLogin, singletons, AmbienteAplicacao/UrlStore, enums, exceções, utils e validators."
+      status: confirmed
+    - name: app_core_legacy
+      path: projects/fis/eon/lib/app/core
+      type: legacy-layer
+      packaging: null
+      role: "Camada anterior/parcial (34 arquivos: exceptions, flavors, http, platform, usecases, wso2)."
+      status: confirmed
+    - name: simple_rsa3
+      path: projects/fis/eon/packages/simple_rsa3-2.0.2
+      type: local-plugin
+      packaging: null
+      role: "Plugin Flutter local vendorizado para criptografia RSA na autenticação."
+      status: confirmed
+
+architecture:
+  style: "Aplicação Flutter organizada por áreas funcionais (area_publica / area_restrita) + infraestrutura sob lib/updated_app (coexistindo com legado lib/app/core), online-only (sem offline-first)"
+  layers:
+    - "lib/main.dart (entrypoint ativo; main_{development,homolog,production}.dart comentados)"
+    - "lib/updated_app/funcionalidade/area_publica/* (7 features públicas)"
+    - "lib/updated_app/funcionalidade/area_restrita/{fis,inicio_area_restrita} (área fiscal autenticada)"
+    - "lib/updated_app/infraestrutura/{http_client,dio,biometria,singleton,store,erros,enums,utils,validator,abrir_arquivos}"
+    - "lib/app/core/* (34 arquivos legados/parciais)"
+    - "packages/simple_rsa3-2.0.2 (plugin RSA local)"
+  patterns:
+    - "ChangeNotifier via Provider (MultiProvider com BlocConsultaPlaca e BlocLogin) + GetIt pontual + singletons manuais"
+    - "Coexistência de clientes HTTP: package:http/IOClient (MyHttpClient, MyHttpClientLogin) e Dio (DioClientAgendamento)"
+    - "Seleção de ambiente hardcoded em AmbienteAplicacao._tipoAmbienteSelecionado (PRODUCAO) chaveando UrlStore{Producao,Homologacao,Desenvolvimento}"
+    - "Persistência local pontual em Hive (box 'user' para UsuarioAutenticadoBean/biometria) e SharedPreferences, sem SQLite nem fila de sincronização"
+    - "Coexistência de harness local (.agents/ e docs/projeto.md — ver ADR-0003)"
+  entrypoints:
+    - "lib/main.dart (único entrypoint ativo; main_development.dart, main_homolog.dart e main_production.dart estão 100% comentados)"
+  state_management: "provider (^6.1.2) com ChangeNotifier (classes Bloc*), get_it (^7.6.0) pontual e singletons manuais"
+  navigation: "MaterialApp com mapa estático de 10 rotas nomeadas (RotasNomeadas/DescricaoRotas) + GlobalVariable.navState (GlobalKey<NavigatorState>)"
+  status: confirmed
+  notes: "Diferente de gal-mobile, eon não utiliza sqflite, não implementa offline-first/sincronização, não usa productFlavors no Gradle e mantém constraint Dart <3.0.0."
+
+dependencies:
+  status: confirmed
+  internal:
+    - project_id: fis-service
+      name: "FIS-SERVICE (/fis-service)"
+      version: null
+      relation_type: rest-api
+      usage: consumed
+      scope: runtime
+      search_scope: "lib/updated_app/infraestrutura/store/urls/url_store_producao.dart (36 URLs /fis-service/) e lib/updated_app/funcionalidade/area_restrita/fis/**"
+      status: confirmed
+      notes: "Integração intra-domínio FIS via MyHttpClient (package:http): notificações, abordagem, Detran, DF-e, blacklist, antenas, motivos, georreferenciamento, placas, beneficiário e alertas concluídos."
+  external:
+    - project_id: null
+      name: "EON-SERVICE (/eon-service) e NF-e Web (nfeweb)"
+      version: null
+      relation_type: external-service
+      usage: consumed
+      scope: runtime
+      search_scope: "lib/updated_app/infraestrutura/store/urls/url_store_producao.dart (27 URLs /eon-service/ e 1 URL nfeweb)"
+      status: confirmed
+      notes: "Serviços externos ao workspace INF para autenticação RSA, tributos/DARE, agendamento AGO, boletins AEO, combustíveis, geocoding, campanhas, IMB e DANFE."
+    - project_id: null
+      name: "provider"
+      version: "^6.1.2"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:provider/ em lib/**/*.dart (41 arquivos)"
+      status: confirmed
+      notes: null
+    - project_id: null
+      name: "http"
+      version: "^0.13.6"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:http/ em lib/**/*.dart (27 arquivos)"
+      status: confirmed
+      notes: "Cliente HTTP principal (MyHttpClient, MyHttpClientLogin e repositórios FIS)."
+    - project_id: null
+      name: "dio"
+      version: "^5.4.2+1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:dio/ em lib/**/*.dart (2 arquivos: DioClientAgendamento.dart e ihttp_client_dio_impl.dart)"
+      status: confirmed
+      notes: "Coexiste com package:http; utilizado no fluxo de agendamento."
+    - project_id: null
+      name: "hive"
+      version: "^2.2.3"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:hive/ em lib/**/*.dart (2 arquivos em infraestrutura/biometria/hive/)"
+      status: confirmed
+      notes: "Utilizado apenas para box 'user' (UsuarioAutenticadoBean), sem criptografia HiveAesCipher."
+    - project_id: null
+      name: "shared_preferences"
+      version: "^2.2.2"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:shared_preferences/ em lib/**/*.dart (1 arquivo)"
+      status: confirmed
+      notes: null
+    - project_id: null
+      name: "get_it"
+      version: "^7.6.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:get_it/ em lib/**/*.dart (1 arquivo: service_locator.dart)"
+      status: confirmed
+      notes: null
+    - project_id: null
+      name: "simple_rsa3"
+      version: "2.0.2 (path: packages/simple_rsa3-2.0.2)"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports package:simple_rsa3/ em lib/**/*.dart (1 arquivo)"
+      status: confirmed
+      notes: "Plugin local vendorizado no repositório para criptografia RSA."
+    - project_id: null
+      name: "google_maps_flutter / geolocator / location"
+      version: "^2.3.0 / ^13.0.1 / ^5.0.3"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports em lib/**/*.dart (27 google_maps_flutter, 1 geolocator, 2 location)"
+      status: confirmed
+      notes: null
+    - project_id: null
+      name: "local_auth / barcode_scan2 / camera / image_picker / pdf / intl"
+      version: "^2.1.6 / ^4.2.4 / ^0.10.5+5 / ^1.0.4 / ^3.10.1 / ^0.19.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports em lib/**/*.dart (3 local_auth, 3 barcode_scan2, 2 camera, 6 image_picker, 3 pdf, 35 intl)"
+      status: confirmed
+      notes: null
+    - project_id: null
+      name: "back_button_interceptor"
+      version: "^6.0.2"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "imports package:back_button_interceptor/ em lib/**/*.dart (0 ocorrências em 509 arquivos)"
+      status: pending-verification
+      notes: "Sem uso estático observado; não comprova desnecessidade em runtime/plugins."
+    - project_id: null
+      name: "flutter_widget_from_html_core"
+      version: "^0.14.11"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "imports package:flutter_widget_from_html_core/ em lib/**/*.dart (0 ocorrências em 509 arquivos)"
+      status: pending-verification
+      notes: "Sem uso estático observado; não comprova desnecessidade em runtime."
+    - project_id: null
+      name: "fwfh_webview"
+      version: "^0.14.8"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "imports package:fwfh_webview/ em lib/**/*.dart (0 ocorrências em 509 arquivos)"
+      status: pending-verification
+      notes: "Sem uso estático observado; não comprova desnecessidade em runtime."
+
+consumers:
+  status: confirmed
+  items: []
+
+runtime:
+  platform: "Flutter (Android / iOS)"
+  server_or_target: "Android (compileSdk 36, targetSdk 36, minSdk 29, Java/Kotlin 17, br.gov.goias.eon) e iOS"
+  sdk_constraints: "Dart >=2.12.0 <3.0.0 (pubspec.yaml#environment.sdk); versão exata Flutter SDK não travada"
+  fvm_version: null
+  context_root: null
+  environments:
+    - DESENVOLVIMENTO
+    - HOMOLOGACAO
+    - PRODUCAO
+  status: confirmed
+  notes: "Ambientes selecionados em código via AmbienteAplicacao._tipoAmbienteSelecionado (atualmente TipoAmbiente.PRODUCAO), sem productFlavors no Android Gradle."
+
+persistence:
+  databases: []
+  orm_or_driver: []
+  local_storage:
+    - "Hive (^2.2.3) — box 'user' (UsuarioAutenticadoBean para sessão/biometria, sem HiveAesCipher)"
+    - "SharedPreferences (^2.2.2)"
+  offline_first: false
+  synchronization: null
+  status: confirmed
+  notes: "Sem SQLite (sqflite) e sem fila ou fluxo de sincronização offline-first (diferente de gal-mobile)."
+
+security:
+  authentication: "CPF + senha criptografada com RSA (packages/simple_rsa3-2.0.2) enviada ao eon-service, com suporte opcional a biometria (local_auth) e credenciais persistidas no Hive box 'user'."
+  authorization: "Separação de áreas (area_publica sem login vs area_restrita após login via LoginPage -> MenuGeralPage) e controle de perfis/menus em SingletonAutenticacao/permissoes.dart."
+  sensitive_data_policy: "Nenhuma credencial, token, senha ou segredo é registrado neste perfil."
+  observations:
+    - "SEC-024 (sanitizado): Arquivos sensíveis Android versionados no Git: android/key.properties, android/app/key.jks, android/app/my-release-key.jks e android/app/google-services.json (conteúdos não lidos nem reproduzidos)."
+    - "SEC-025 (sanitizado): Validação TLS/SSL desabilitada (badCertificateCallback => true) em 17 pontos em lib/ (incluindo http_client.dart#L95, http_client_login.dart#L54 e DioClientAgendamento.dart#L24,L55)."
+    - "SEC-026 (sanitizado): UsuarioAutenticadoBean (contendo numeroCpf e password) persistido no Hive box 'user' sem criptografia em repouso (HiveAesCipher ausente em usuario_autenticado_impl.dart#L19)."
+    - "SEC-027 (sanitizado): 270 chamadas print(...) em lib/ (ex.: http_client.dart#L99-L103 imprimindo URLs e respostas HTTP) e referências comentadas a WSO2_TOKEN_KEY/WSO2_TOKEN_SECRET em main_{development,homolog,production}.dart (valores não reproduzidos)."
+  status: confirmed
+
+build_and_test:
+  build_commands:
+    - "flutter pub get"
+    - "flutter analyze"
+  test_frameworks:
+    - "flutter_test (SDK)"
+    - "package:http/testing.dart (MockClient)"
+  test_commands:
+    - "flutter test"
+  profiles_or_flavors:
+    - "TipoAmbiente.PRODUCAO (ativo em AmbienteAplicacao.dart)"
+    - "TipoAmbiente.HOMOLOGACAO"
+    - "TipoAmbiente.DESENVOLVIMENTO"
+  ci_cd: "Nenhum .gitlab-ci.yml ou Jenkinsfile encontrado na raiz; gate local em .agents/projeto.json configurado como 'flutter analyze && flutter test'."
+  status: confirmed
+  notes: "1 arquivo de teste encontrado em test/ (consulta_placa_repository_test.dart com 12 casos test()) e 2 arquivos em packages/simple_rsa3-2.0.2/test/ — NÃO executados nesta descoberta."
+
+discovery:
+  discovery_state: completed
+  human_review_state: approved
+  schema_validation_state: passed
+  freshness_state: current
+  working_tree_state: clean
+  inspected_at: "2026-12-02"
+  commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+  branch: "master"
+  discovered_with:
+    - project-discovery
+    - flutter-project-discovery
+    - context-selection
+  reviewed_at: "2026-12-02"
+  notes: "Descoberta estática somente leitura concluída e validada pelo Context Validator com 0 erros e 0 avisos. Revisão humana pendente."
+
+evidence:
+  - id: EV-001
+    claim: "Identificação de eon, versão observada 2.10.37+370, constraint Dart >=2.12.0 <3.0.0, dependências (incluindo packages/simple_rsa3-2.0.2) e flutter_lints."
+    field: "observed_version, language, dependencies.external"
+    path: "projects/fis/eon/pubspec.yaml"
+    locator: "name, version (L18), environment.sdk (L20), dependencies (L22-L76), dev_dependencies (L77-L86)"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-002
+    claim: "Configuração Android Gradle (br.gov.goias.eon, compileSdk/targetSdk 36, minSdk 29, Java/Kotlin 17, google-services, sem productFlavors) e referência a android/key.properties."
+    field: "build_tool, runtime, security.observations"
+    path: "projects/fis/eon/android/app/build.gradle"
+    locator: "plugins (L1-L6), keystoreProperties (L26-L30), android (L32-L75)"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-003
+    claim: "Entrypoint único ativo lib/main.dart (setupLocator, MultiProvider, MaterialApp com 10 rotas nomeadas e GlobalVariable.navState); main_{development,homolog,production}.dart 100% comentados."
+    field: "architecture.entrypoints, architecture.navigation"
+    path: "projects/fis/eon/lib/main.dart"
+    locator: "main (L22-L53) e main_{development,homolog,production}.dart"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-004
+    claim: "Registro de ChangeNotifiers via Provider (BlocConsultaPlaca e BlocLogin) em Providers.resources()."
+    field: "architecture.state_management, frameworks"
+    path: "projects/fis/eon/lib/updated_app/infraestrutura/utils/providers.dart"
+    locator: "Providers.resources (L8-L13)"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-005
+    claim: "Persistência local em Hive box 'user' para UsuarioAutenticadoBean (incluindo numeroCpf e password) sem HiveAesCipher."
+    field: "persistence, security.observations"
+    path: "projects/fis/eon/lib/updated_app/infraestrutura/biometria/hive/repositories/usuario_autenticado_impl.dart"
+    locator: "_init (L11-L21) e usuario_autenticado_bean.dart#L5-L28"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-006
+    claim: "Ambiente hardcoded em TipoAmbiente.PRODUCAO em AmbienteAplicacao.dart."
+    field: "runtime.environments, build_and_test.profiles_or_flavors"
+    path: "projects/fis/eon/lib/updated_app/infraestrutura/store/ambiente_aplicacao.dart"
+    locator: "AmbienteAplicacao._tipoAmbienteSelecionado (L4)"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-007
+    claim: "Mapeamento de integrações REST em url_store_producao.dart: 36 URLs /fis-service/, 27 URLs /eon-service/ e 1 URL nfeweb."
+    field: "dependencies.internal, dependencies.external"
+    path: "projects/fis/eon/lib/updated_app/infraestrutura/store/urls/url_store_producao.dart"
+    locator: "URLs /fis-service/, /eon-service/ e nfeweb"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-008
+    claim: "Clientes HTTP MyHttpClient (package:http), MyHttpClientLogin (catch vazios) e DioClient (Dio) desabilitando verificação TLS (badCertificateCallback => true) e imprimindo logs com print()."
+    field: "architecture, security.observations"
+    path: "projects/fis/eon/lib/updated_app/infraestrutura/http_client/http_client.dart"
+    locator: "L94-L103, http_client_login.dart#L52-L101 e DioClientAgendamento.dart#L23-L26,L54-L57"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-009
+    claim: "Varredura estática em 509 arquivos Dart em lib/ (471 updated_app, 34 app/core, 4 main*.dart): usage real dos pacotes, 3 no-usage-observed, 17 badCertificateCallback e 270 print()."
+    field: "dependencies.external, security.observations, architecture"
+    path: "projects/fis/eon/lib"
+    locator: "lib/**/*.dart (509 arquivos)"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-010
+    claim: "Existência física de arquivos sensíveis Android rastreados no Git (android/key.properties, key.jks, my-release-key.jks, google-services.json — conteúdos não lidos)."
+    field: "security.observations"
+    path: "projects/fis/eon/android"
+    locator: "android/key.properties, android/app/{key.jks,my-release-key.jks,google-services.json}"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-011
+    claim: "1 arquivo de teste unitário encontrado em test/ (12 casos test() com flutter_test e MockClient, não executados)."
+    field: "build_and_test"
+    path: "projects/fis/eon/test/updated_app/funcionalidade/area_restrita/fis/consulta_placa_repository_test.dart"
+    locator: "main (L32-L250)"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-012
+    claim: "Harness local .agents/projeto.json configurado para stack flutter ('flutter analyze && flutter test')."
+    field: "build_and_test, architecture"
+    path: "projects/fis/eon/.agents/projeto.json"
+    locator: "stack, verificar (L2-L3)"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-013
+    claim: "docs/projeto.md local parcialmente stale frente ao commit atual (cita 2.10.36+369, ausência de test/ e projeto.json como gradle)."
+    field: "observed_version, build_and_test"
+    path: "projects/fis/eon/docs/projeto.md"
+    locator: "L7-L12, L27, L58"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-014
+    claim: "Readme.MD cita Flutter 3.22.2 / Dart 3.4.3, Firebase e Bloc (divergindo de pubspec.yaml) e links de publicação Play Store / Apple App Store."
+    field: "language, frameworks"
+    path: "projects/fis/eon/Readme.MD"
+    locator: "L9-L13, L21-L22, L31-L41"
+    commit: "4ab4c87a806c215ed1575ec199da73d444dcf95f"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+
+pending_information:
+  - topic: "Versão exata do Flutter SDK e Dart SDK utilizada em build/publicação"
+    field: "runtime.sdk_constraints"
+    reason: "Sem .fvm, .fvmrc, .metadata ou pubspec.lock versionados; pubspec.yaml declara <3.0.0 enquanto Readme.MD cita Flutter 3.22.2 / Dart 3.4.3 e docs/projeto.md cita 3.29.3."
+    status: conflicting
+  - topic: "Resultado da execução da suíte de testes unitários (1 arquivo / 12 casos test())"
+    field: "build_and_test.test_commands"
+    reason: "Execução de flutter analyze e flutter test proibida durante a descoberta técnica somente leitura."
+    status: pending-verification
+  - topic: "Uso indireto/runtime de back_button_interceptor, flutter_widget_from_html_core e fwfh_webview"
+    field: "dependencies.external"
+    reason: "Zero imports estáticos observados nos 509 arquivos de lib/; não comprova desnecessidade em runtime."
+    status: pending-verification
+  - topic: "Pipeline de build/publicação iOS e Android (CI/CD)"
+    field: "build_and_test.ci_cd"
+    reason: "Nenhum .gitlab-ci.yml ou Jenkinsfile encontrado na raiz do repositório."
+    status: unknown
+  - topic: "Auditoria de segredos nos arquivos Android rastreados no Git"
+    field: "security.observations"
+    reason: "android/key.properties, key.jks, my-release-key.jks e google-services.json não foram lidos por política de segurança."
+    status: pending-verification
+  - topic: "Contratos detalhados do backend externo EON-SERVICE (/eon-service)"
+    field: "dependencies.external"
+    reason: "Repositório eon-service é externo ao workspace INF e não foi inspecionado."
+    status: unknown

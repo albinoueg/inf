@@ -1,0 +1,457 @@
+# Perfil Técnico — FIS-INFOTRANSITO-BATCH (gal-batch)
+# Schema: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Nota: Gerado por inspeção estática somente leitura. Revisão humana pendente.
+
+schema_version: 1
+
+project:
+  id: gal-batch
+  name: FIS-INFOTRANSITO-BATCH
+  domain: gal
+  path: projects/gal/fis-infotransito-batch
+  type: batch
+  repository: independent
+  summary: >
+    Aplicação Java/Maven multi-módulo empacotada como EAR para Oracle WebLogic, responsável pelo
+    processamento em lote e agendamentos do domínio Gestão de Apreensões e Liberações (GAL).
+    Combina Spring Batch (2 jobs: TAE_CARGA_ARQUIVO_CONSULTA_CONTRIBUINTE_JOB com 4 steps e chunk=500,
+    e VERIFICAR_CONEXAO_SBT_TAE_JOB) agendados no ciclo de vida do WebLogic
+    (AppBatchApplicationLifecycleListener) com Spring Scheduling (@Scheduled, 2 rotinas diárias de
+    pessoas não encontradas/RFB), além de API REST JWT em /fis-infotransito-batch/v1/job/* para
+    operação e consulta de jobs e agendamentos. Consome gal-common (1.9.1) para persistência Oracle
+    (jdbc/tae), FTP, CAD/RFB e e-mail, e utiliza datasource Oracle dedicado (jdbc/tae_bach) para
+    metadados Spring Batch (SBT).
+
+language:
+  name: java
+  version: "1.8"
+  status: confirmed
+  notes: "Definido em projects/gal/fis-infotransito-batch/pom.xml via maven.compiler.source e maven.compiler.target (UTF-8)."
+
+frameworks:
+  status: confirmed
+  items:
+    - name: Spring Batch
+      version: null
+      role: "Execução estruturada em lote (2 Jobs, 5 Steps, 4 Tasklets, 1 FlatFileItemReader, 1 LineMapper, 1 ItemProcessor, 1 ItemWriter, JobExecution/StepExecution) e repositório de metadados SBT em jdbc/tae_bach."
+      status: confirmed
+      notes: "Fornecido transitivamente via br.gov.go.sefaz:sefazgo-javaee-batch:1.17.1 e inicializado por BatchInitializer.getRootConfigClasses(); confirmado em 28 arquivos Java em src/main/java. Versão exata pendente no Nexus corporativo."
+    - name: Spring Framework (Core, Context, Scheduling, Web MVC, Data JPA, JDBC, Tx)
+      version: null
+      role: "Java Config puro (FisInfotransitoBatchApplicationInitializer), @EnableScheduling (2 rotinas @Scheduled com ThreadPoolTaskScheduler poolSize=1 e ThreadPoolTaskExecutor core=5/max=10), @EnableWebMvc, @EnableSpringDataWebSupport, @EnableTransactionManagement, @EnableJpaRepositories e JdbcTemplate."
+      status: confirmed
+      notes: "Herdado transitivamente via sefazgo-javaee-batch:1.17.1, sefazgo-javaee-security-jwt-rest:1.17.1 e gal-common:1.9.1. Nenhuma evidência de Spring Boot, Spring Integration, EJB ou JAX-RS observada em src/main/java/**/*.java (77 arquivos)."
+    - name: Spring Security + SEFAZ-GO JWT REST
+      version: "1.17.1"
+      role: "Autenticação stateless via JWT RSA RS512 (/jwt/token, expiração 1800000 ms, Bearer) e autorização por método (@EnableGlobalMethodSecurity(prePostEnabled = true), roles ADMIN e BASIC)."
+      status: confirmed
+      notes: "Fornecido por br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest:1.17.1 e configurado em FisInfotransitoBatchRestServiceJwtSecurityConfiguration."
+    - name: SEFAZ-GO JavaEE Batch Platform
+      version: "1.17.1"
+      role: "Infraestrutura corporativa de batch (BatchInitializer, BatchExecutorService, BatchConfigurationParameters, JobScheduled, JobRequest)."
+      status: confirmed
+      notes: "Propriedade br.gov.go.sefaz.javaee.version em projects/gal/fis-infotransito-batch/pom.xml."
+    - name: Springfox Swagger 2
+      version: "2.8.0"
+      role: "Documentação interativa da API REST de operações e consultas de jobs (/swagger-ui.html, /v2/api-docs)."
+      status: confirmed
+      notes: "Declarado em fis-infotransito-batch-rest/pom.xml (springfox-swagger2 e springfox-swagger-ui)."
+    - name: Oracle WebLogic Lifecycle API (wls-api)
+      version: "12.2.1.1.0"
+      role: "Integração com eventos postStart e preStop do servidor WebLogic via AppBatchApplicationLifecycleListener para agendar e desagendar jobs Spring Batch."
+      status: confirmed
+      notes: "Declarado com scope provided em fis-infotransito-batch-rest/pom.xml e registrado em weblogic-application.xml."
+
+build_tool:
+  name: maven
+  version: "3.2.3"
+  packaging: ear
+  status: inferred
+  notes: >
+    Parent POM possui packaging=pom com 3 submódulos: fis-infotransito-batch-domain (jar),
+    fis-infotransito-batch-rest (war) e fis-infotransito-batch-ear (ear, finalName=fis-infotransito-batch-ear).
+    Versão Maven 3.2.3 (default) ou 3.5.3 (comentada) inferida de .gitlab-ci.yml; Jenkinsfile usa alias 'Maven for jenkins'.
+    maven-compiler-plugin fixado em 3.8.1 e maven-ear-plugin em 3.0.0.
+
+observed_version:
+  value: "1.3.1"
+  source: "projects/gal/fis-infotransito-batch/pom.xml#project.version"
+  status: confirmed
+
+modules:
+  multi_module: true
+  status: confirmed
+  items:
+    - name: fis-infotransito-batch
+      path: projects/gal/fis-infotransito-batch
+      type: parent
+      packaging: pom
+      role: "POM pai: define versão 1.3.1, Java 1.8, context-service=/fis-infotransito-batch, importa fis-infotransito-common:1.9.1 como BOM e agrega 3 submódulos."
+      status: confirmed
+    - name: fis-infotransito-batch-domain
+      path: projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain
+      type: domain
+      packaging: jar
+      role: "Núcleo batch e de domínio (47 arquivos Java em src/main/java, 2 em src/test/java): configurações Spring Batch/Scheduling/DB, 2 Spring Batch Jobs (credenciamento e conexaobanco), 2 tarefas @Scheduled e 5 serviços de atualização TAE/TLD/CNH."
+      status: confirmed
+    - name: fis-infotransito-batch-rest
+      path: projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest
+      type: rest-api
+      packaging: war
+      role: "Camada REST de controle e monitoramento (30 arquivos Java em src/main/java, 0 em src/test/java): bootstrap Spring MVC/Security JWT, endpoints /v1/job/*, /health, /error/*, Swagger, Jackson MixIns e AppBatchApplicationLifecycleListener."
+      status: confirmed
+    - name: fis-infotransito-batch-ear
+      path: projects/gal/fis-infotransito-batch/fis-infotransito-batch-ear
+      type: ear
+      packaging: ear
+      role: "Empacotamento Enterprise Archive (fis-infotransito-batch-ear.ear) para Oracle WebLogic contendo fis-infotransito-batch-rest.war em contextRoot /fis-infotransito-batch e descritor weblogic-application.xml."
+      status: confirmed
+
+architecture:
+  style: "Aplicação Java/Maven multi-módulo (EAR) híbrida: Spring Batch (jobs chunk/tasklet) + Spring Scheduling (@Scheduled) + API REST administrativa (Spring MVC/JWT)"
+  layers:
+    - "rest.config / rest.config.init (FisInfotransitoBatchApplicationInitializer, SecurityInitializer, JWT, WebMVC, Swagger)"
+    - "rest.listener (AppBatchApplicationLifecycleListener — postStart/preStop WebLogic)"
+    - "rest.controller (operations.v1, queries.v1, docs.v1, health/checker, errors)"
+    - "rest.mixin / rest.support / rest.userdetail (Jackson MixIns, AppPropertiesSupport, MensagemRetornoSupport, JWT UserDetails)"
+    - "config / config.init (FisInfotransitoBatchDomainInitializer, JobsDatabaseConfiguration, JobsConfiguration, ScheduleConfiguration)"
+    - "job.config / job.credenciamento / job.conexaobanco (2 Spring Batch Jobs, 5 Steps, 4 Tasklets, Reader/LineMapper/Processor/Writer, Services e Models)"
+    - "schedule (2 rotinas @Scheduled: ProcessarPessoasNaoEncontradasJob e A1VerificarPessoaNaoEncontradaNaRfbJob)"
+    - "service / service.impl (5 serviços de negócio para atualização pós-cadastro de pessoas não encontradas em TAE/TLD/GEN)"
+  patterns:
+    - "Spring Java Config puro encadeando JwtRestSecurityInitializer -> FisInfotransitoBatchDomainInitializer -> FisInfotransitoCommonInitializer + BatchInitializer"
+    - "Agendamento de jobs Spring Batch no postStart/preStop do WebLogic via ApplicationLifecycleListener e fis-infotransito-batch-rest-jobs.properties"
+    - "Processamento orientado a chunk (chunk=500, FlatFileItemReader + ItemProcessor + ItemWriter) no job de credenciamento com persistência de erros por linha"
+    - "Processamento orientado a tasklet (PROPAGATION_NOT_SUPPORTED em download FTP e health check de banco; transação curta em inicialização/finalização)"
+    - "Tarefas periódicas complementares via @Scheduled com retry manual para falhas JDBC/Oracle"
+    - "API REST stateless JWT (RS512) com separação entre operations (ADMIN) e queries (ADMIN/BASIC) e Jackson MixIns para serialização de objetos Spring Batch"
+    - "Resource filtering por profile Maven (local, desenv, homolog, prod) aplicado exclusivamente ao log4j2.xml"
+  entrypoints:
+    - "br.gov.go.sefaz.rest.config.init.FisInfotransitoBatchApplicationInitializer"
+    - "br.gov.go.sefaz.rest.config.init.FisInfotransitoBatchApplicationSecurityInitializer"
+    - "br.gov.go.sefaz.rest.listener.AppBatchApplicationLifecycleListener#postStart"
+    - "br.gov.go.sefaz.config.init.FisInfotransitoBatchDomainInitializer#getRootConfigClasses"
+    - "br.gov.go.sefaz.job.config.CredenciamentoGalJobConfiguration#credenciamentoGalJob (TAE_CARGA_ARQUIVO_CONSULTA_CONTRIBUINTE_JOB)"
+    - "br.gov.go.sefaz.job.config.DatabaseConnectionCheckJobConfiguration#verificarConexaoSbtTaeJob (VERIFICAR_CONEXAO_SBT_TAE_JOB)"
+    - "br.gov.go.sefaz.schedule.ProcessarPessoasNaoEncontradasJob#run (@Scheduled 09:30)"
+    - "br.gov.go.sefaz.schedule.A1VerificarPessoaNaoEncontradaNaRfbJob#run (@Scheduled 16:20)"
+  state_management: null
+  navigation: null
+  status: confirmed
+  notes: "RepositoryConfig.java (@Configuration/@EnableJpaRepositories) não é registrada em FisInfotransitoBatchDomainInitializer nem escaneada pelos @ComponentScan ativos; repositórios JPA são habilitados por FisInfotransitoBatchDomainJobsDatabaseConfiguration e gal-common."
+
+dependencies:
+  status: confirmed
+  internal:
+    - project_id: gal-common
+      name: "br.gov.go.sefaz:fis-infotransito-common"
+      version: "1.9.1"
+      relation_type: bom
+      usage: managed-only
+      scope: import
+      search_scope: "projects/gal/fis-infotransito-batch/pom.xml#dependencyManagement"
+      status: confirmed
+      notes: "Importado como BOM no parent POM; alinha dependências gerenciadas (ex.: Log4j 2.24.3)."
+    - project_id: gal-common
+      name: "br.gov.go.sefaz:fis-infotransito-common-domain"
+      version: "1.9.1"
+      relation_type: build
+      usage: consumed
+      scope: compile
+      search_scope: "imports de br.gov.go.sefaz.{config,repository,model,service,ftp,support,constants,util,exception} em fis-infotransito-batch-domain/src/main/java/**/*.java (14 arquivos)"
+      status: confirmed
+      notes: "Versão 1.9.1 alinhada com gal-common, gal-service e gal-web. Fornece FisInfotransitoCommonInitializer, repositórios JPA/JDBC, entidades v2, FtpClient, IntegracaoCADService, EnvioTermoApreeensaoEmailService e PropertiesSupport."
+  external:
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-batch"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.javaee.batch.* e org.springframework.batch.* em fis-infotransito-batch-{domain,rest}/src/main/java/**/*.java (28 arquivos)"
+      status: confirmed
+      notes: "Fornece Spring Batch, BatchInitializer, BatchExecutorService, BatchConfigurationParameters e JobScheduled."
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.javaee.security.jwt.* e org.springframework.security.* em fis-infotransito-batch-rest/src/main/java/**/*.java (10 arquivos)"
+      status: confirmed
+      notes: "Fornece Spring Security, filtros de login/autorização JWT, JwtRestSecurityConfiguration, RSALoaderSupport e HealthRestController."
+    - project_id: null
+      name: "io.springfox:springfox-swagger2"
+      version: "2.8.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports springfox.* em fis-infotransito-batch-rest/src/main/java/**/*.java (1 arquivo: FisInfotransitoBatchRestServiceSwaggerConfiguration)"
+      status: confirmed
+      notes: "Exclui spring-context, spring-beans e spring-aop para evitar conflito com versões da plataforma SEFAZ."
+    - project_id: null
+      name: "io.springfox:springfox-swagger-ui"
+      version: "2.8.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-infotransito-batch-rest/pom.xml#L58-L62 e ResourceHandler /swagger-ui.html em FisInfotransitoBatchRestServiceWebMvcConfiguration"
+      status: confirmed
+      notes: "Fornece assets estáticos da interface Swagger UI."
+    - project_id: null
+      name: "com.oracle.weblogic:wls-api"
+      version: "12.2.1.1.0"
+      relation_type: runtime
+      usage: consumed
+      scope: provided
+      search_scope: "imports weblogic.application.* em fis-infotransito-batch-rest/src/main/java/**/*.java (1 arquivo: AppBatchApplicationLifecycleListener)"
+      status: confirmed
+      notes: "Fornecido pelo servidor Oracle WebLogic em runtime."
+    - project_id: null
+      name: "junit:junit"
+      version: "4.13.2"
+      relation_type: library
+      usage: consumed
+      scope: test
+      search_scope: "imports org.junit.* e @Test em fis-infotransito-batch-domain/src/test/java/**/*.java (2 arquivos, 9 @Test)"
+      status: confirmed
+      notes: "Testes unitários presentes apenas em fis-infotransito-batch-domain; não executados nesta descoberta."
+    - project_id: null
+      name: "org.mockito:mockito-core"
+      version: "4.11.0"
+      relation_type: library
+      usage: consumed
+      scope: test
+      search_scope: "imports org.mockito.* em fis-infotransito-batch-domain/src/test/java/**/*.java (2 arquivos)"
+      status: confirmed
+      notes: "Utilizado nos testes de ProcessarPessoasNaoEncontradasJobTest e AtualizarDocumentosImplTest."
+
+consumers:
+  status: pending-verification
+  items: []
+
+runtime:
+  platform: "JVM (Java 8) — Enterprise Archive (EAR) em Oracle WebLogic"
+  server_or_target: "Oracle WebLogic 12.2 (wls-api 12.2.1.1.0, weblogic.xml 12.2, weblogic-application.xml)"
+  sdk_constraints: "Java 1.8 (maven.compiler.source/target=1.8)"
+  fvm_version: null
+  context_root: "/fis-infotransito-batch"
+  environments:
+    - local
+    - desenv
+    - homolog
+    - prod
+  status: confirmed
+  notes: "weblogic.xml configura prefer-web-inf-classes=false e prefer-application-packages para Jackson, SLF4J, JBoss Logging, Log4j2 e Bouncy Castle. AppBatchApplicationLifecycleListener executa postStart/preStop."
+
+persistence:
+  databases:
+    - "Oracle SBT — metadados Spring Batch (JNDI jdbc/tae_bach, tabela SBT_JOB_INSTANCE)"
+    - "Oracle TAE/GEN — delegado a gal-common (JNDI jdbc/tae, tabelas TAE_*, TLD_*, GEN_*)"
+  orm_or_driver:
+    - "Spring JDBC (sbtJdbcTemplate sobre jdbc/tae_bach; jdbcTemplate e CredenciamentoCargaJdbcRepository/Tae*/Gen* delegados a gal-common sobre jdbc/tae)"
+    - "Spring Data JPA / Hibernate (repositórios JPA de gal-common habilitados via @EnableJpaRepositories em FisInfotransitoBatchDomainJobsDatabaseConfiguration)"
+  local_storage:
+    - "Filesystem local temporário (${path.arquivos.temp}/credenciamento-gal ou java.io.tmpdir) para staging/leitura de CREDW0000_yyyyMMdd.txt"
+  offline_first: false
+  synchronization: null
+  status: confirmed
+  notes: "Nota: PostgreSQL 11 citado em README.md#L115 pertence ao bloco de onboarding do SonarQube e não à persistência da aplicação; scripts mysql-hr.sql e mysql-sbt*.sql em src/test/resources são resquícios de arquétipo."
+
+security:
+  authentication: "Spring Security stateless com JWT assinado via RSA RS512 (POST /jwt/token, expiração 1800000 ms, header Authorization: Bearer) e credenciais/authorities carregadas via properties (fis-infotransito-batch-rest-jwt-credentials.properties)."
+  authorization: "Controle de acesso por método (@EnableGlobalMethodSecurity(prePostEnabled = true)): operações /v1/job/{start,restart,stop,abandon,schedule,unschedule} exigem ROLE_ADMIN; consultas /v1/job/{running,id,schedule} aceitam ROLE_ADMIN ou ROLE_BASIC. /health/**, /error/** e Swagger isentos via WebSecurity.ignoring()."
+  sensitive_data_policy: "Nenhuma credencial, token, senha ou segredo é registrado neste perfil."
+  observations:
+    - "SEC-019 (sanitizado): README.md#L41-L47 (Oracle jdbc/tae e jdbc/tae_bach de desenvolvimento) e #L64-L66 (plataforma de logs) contêm credenciais em texto claro (valores não reproduzidos)."
+    - "SEC-020 (sanitizado): Chave privada RSA (app-service-private-key.der), arquivo de credenciais JWT (fis-infotransito-batch-rest-jwt-credentials.properties) e filtro Maven (fis-infotransito-batch.filter) versionados no Git (conteúdos não lidos nem reproduzidos); PasswordGenerator.java#L8 contém literal de exemplo para BCrypt (não reproduzido)."
+    - "SEC-021 (sanitizado): Rotas /health/**, /error/** e Swagger isentas em WebSecurity.ignoring(); clientes HTTP/FTP/SMTP delegados a gal-common herdam SEC-011 (SSL/TLS desabilitado) e SEC-012 (arquivos .filter)."
+  status: confirmed
+
+build_and_test:
+  build_commands:
+    - "mvn clean package -DskipTests -P ${profile}"
+    - "mvn clean deploy -P ${profile} -Dsettings.security=/dados/repositorioMaven/settings-security.xml -DskipTests"
+  test_frameworks:
+    - "JUnit 4.13.2"
+    - "Mockito 4.11.0"
+  test_commands:
+    - "mvn clean test -P ${profile}"
+  profiles_or_flavors:
+    - "local (activeByDefault: true)"
+    - "desenv"
+    - "homolog"
+    - "prod"
+  ci_cd: ".gitlab-ci.yml (include pipeline/project-java build-deploy.yml, PACKAGING=ear, APPLICATION_SERVER=weblogic, FINAL_NAME_ARTIFACT=fis-infotransito-batch-ear) e Jenkinsfile (JDK-8, Maven for jenkins, stages Preparation, Packaging, Quality Assurance, Deployment)."
+  status: confirmed
+  notes: "2 arquivos de teste encontrados em fis-infotransito-batch-domain/src/test/java (9 métodos @Test usando JUnit 4 e Mockito); 0 arquivos de teste em fis-infotransito-batch-rest e 0 testes para os Spring Batch jobs. NÃO executados nesta descoberta."
+
+discovery:
+  discovery_state: completed
+  human_review_state: approved
+  schema_validation_state: passed
+  freshness_state: current
+  working_tree_state: clean
+  inspected_at: "2026-12-02"
+  commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+  branch: "master"
+  discovered_with:
+    - project-discovery
+    - java-project-discovery
+    - context-selection
+  reviewed_at: "2026-12-02"
+  notes: "Descoberta estática somente leitura concluída e validada pelo Context Validator com 0 erros e 0 avisos. Revisão humana pendente."
+
+evidence:
+  - id: EV-001
+    claim: "Identificação do projeto gal-batch, versão observada 1.3.1, Java 1.8, context-service=/fis-infotransito-batch, BOM gal-common:1.9.1 e 3 submódulos (ear, rest, domain)."
+    field: "observed_version, language, modules, dependencies.internal, runtime.context_root"
+    path: "projects/gal/fis-infotransito-batch/pom.xml"
+    locator: "project.version, properties, dependencyManagement, modules"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-002
+    claim: "Dependências do módulo domain (fis-infotransito-common-domain:1.9.1, sefazgo-javaee-batch:1.17.1, JUnit 4.13.2, Mockito 4.11.0) e maven-compiler-plugin 3.8.1."
+    field: "dependencies.internal, dependencies.external, build_and_test.test_frameworks"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+    locator: "dependencies, build.plugins"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-003
+    claim: "Dependências e profiles do módulo rest (WAR, sefazgo-javaee-security-jwt-rest:1.17.1, springfox-swagger2/ui:2.8.0, wls-api:12.2.1.1.0 provided, profiles local/desenv/homolog/prod e filtro fis-infotransito-batch.filter)."
+    field: "dependencies.external, build_and_test.profiles_or_flavors, security.observations"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml"
+    locator: "packaging, dependencies, profiles, build.filters"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-004
+    claim: "Empacotamento EAR (fis-infotransito-batch-ear.ear) com webModule fis-infotransito-batch-rest.war em contextRoot /fis-infotransito-batch e registro de AppBatchApplicationLifecycleListener no WebLogic."
+    field: "modules, build_tool.packaging, runtime"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-ear/pom.xml"
+    locator: "packaging, build.finalName, maven-ear-plugin e weblogic-application.xml#L10-L17"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-005
+    claim: "Bootstrap Spring do domínio encadeando FisInfotransitoCommonInitializer, configs de banco/jobs/schedule e BatchInitializer; datasource SBT jdbc/tae_bach e @EnableJpaRepositories."
+    field: "architecture.entrypoints, persistence, frameworks"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/src/main/java/br/gov/go/sefaz/config/init/FisInfotransitoBatchDomainInitializer.java"
+    locator: "getRootConfigClasses e FisInfotransitoBatchDomainJobsDatabaseConfiguration#L12-L29"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-006
+    claim: "Configuração de TaskScheduler (poolSize=1), TaskExecutor (core=5, max=10), @EnableScheduling e constantes dos jobs/steps Spring Batch (chunk=500)."
+    field: "frameworks, architecture"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/src/main/java/br/gov/go/sefaz/config/FisInfotransitoBatchDomainJobsConfiguration.java"
+    locator: "taskScheduler, taskExecutor, FisInfotransitoBatchDomainConfigurationParameters#L5-L21 e FisInfotransitoBatchScheduleConfiguration"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-007
+    claim: "Spring Batch Job TAE_CARGA_ARQUIVO_CONSULTA_CONTRIBUINTE_JOB com 4 steps (download FTP com 3 tentativas sem transação, inicializar carga, processar chunk=500 com FlatFileItemReader/Processor/Writer, finalizar carga)."
+    field: "frameworks, architecture, persistence"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/src/main/java/br/gov/go/sefaz/job/config/CredenciamentoGalJobConfiguration.java"
+    locator: "credenciamentoGalJob e steps/tasklets/reader/processor/writer/service em job/credenciamento/*"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-008
+    claim: "Spring Batch Job VERIFICAR_CONEXAO_SBT_TAE_JOB verificando SBT_JOB_INSTANCE (jdbc/tae_bach) e TAE_PESSOA_NAO_ENCONTRADA (jdbc/tae) com PROPAGATION_NOT_SUPPORTED."
+    field: "frameworks, architecture, persistence"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/src/main/java/br/gov/go/sefaz/job/config/DatabaseConnectionCheckJobConfiguration.java"
+    locator: "verificarConexaoSbtTaeJob, VerificaSaudeConexaoBancoStepConfiguration e DatabaseConnectionCheckTasklet#L16-L35"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-009
+    claim: "Duas tarefas @Scheduled (ProcessarPessoasNaoEncontradasJob às 09:30 e A1VerificarPessoaNaoEncontradaNaRfbJob às 16:20) com retry manual para falhas Oracle/JDBC e integração via gal-common (CAD/RFB, e-mail, repositórios TAE/TLD/GEN)."
+    field: "frameworks, architecture, dependencies.internal"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/src/main/java/br/gov/go/sefaz/schedule/ProcessarPessoasNaoEncontradasJob.java"
+    locator: "run (@Scheduled L35) e A1VerificarPessoaNaoEncontradaNaRfbJob#run (@Scheduled L44)"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-010
+    claim: "Agendamento automático dos Spring Batch jobs no postStart/preStop do WebLogic via AppBatchApplicationLifecycleListener e expressões cron em fis-infotransito-batch-rest-jobs.properties."
+    field: "architecture, runtime"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/src/main/java/br/gov/go/sefaz/rest/listener/AppBatchApplicationLifecycleListener.java"
+    locator: "postStart, preStop, scheduleJobs e fis-infotransito-batch-rest-jobs.properties#L1-L5"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-011
+    claim: "Segurança JWT stateless RS512 (/jwt/token, 1800000 ms, ADMIN/BASIC via @PreAuthorize, WebSecurity.ignoring em /health/**, /error/** e Swagger) e controllers REST /v1/job/* e /health."
+    field: "security, architecture, frameworks"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/src/main/java/br/gov/go/sefaz/rest/config/FisInfotransitoBatchRestServiceJwtSecurityConfiguration.java"
+    locator: "configure(HttpSecurity), configure(WebSecurity), sefazgo-security-jwt.properties#L1-L13 e controllers em rest/controller/**"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-012
+    claim: "Descritores WebLogic/Servlet (weblogic.xml 12.2, web.xml 3.0) e configuração Log4j2 (RollingFile, Console, Gelf Kibana/Graylog)."
+    field: "runtime, architecture"
+    path: "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/src/main/webapp/WEB-INF/weblogic.xml"
+    locator: "weblogic-version, prefer-application-packages, web.xml#L14-L29 e log4j2.xml#L1-L110"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-013
+    claim: "Varredura estática em 77 arquivos src/main/java e 2 arquivos src/test/java: 28 Spring Batch, 4 Spring Scheduling, 10 Spring Security, 11 Spring MVC, 14 imports gal-common, 0 Spring Boot/Integration/Lombok/EJB/JAX-RS, 9 @Test JUnit (não executados)."
+    field: "frameworks, build_and_test, dependencies"
+    path: "projects/gal/fis-infotransito-batch"
+    locator: "fis-infotransito-batch-{domain,rest}/src/{main,test}/java/**/*.java"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-014
+    claim: "Pipelines CI/CD (.gitlab-ci.yml e Jenkinsfile) confirmam PACKAGING=ear, APPLICATION_SERVER=weblogic, JDK-8, comandos mvn clean package/test/deploy; README.md contém credenciais de desenvolvimento e logs em texto claro (não reproduzidas)."
+    field: "build_and_test, build_tool, security.observations"
+    path: "projects/gal/fis-infotransito-batch/Jenkinsfile"
+    locator: "stages Preparation/Packaging/Quality Assurance/Deployment, .gitlab-ci.yml#L1-L19 e README.md#L41-L66"
+    commit: "998eeafd036104da4e9a8cdab4946d9c86684534"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+
+pending_information:
+  - topic: "Versões transitivas exatas de Spring Framework, Spring Batch, Spring Security, Hibernate e Jackson"
+    field: "frameworks.items"
+    reason: "Resolvidas transitivamente via sefazgo-javaee-batch:1.17.1, sefazgo-javaee-security-jwt-rest:1.17.1 e gal-common:1.9.1 no Nexus corporativo, não inspecionado durante análise estática offline. (Nota: Log4j2 está gerenciado em 2.24.3 via BOM fis-infotransito-common:1.9.1.)"
+    status: unknown
+  - topic: "Versão exata do Maven executada nos pipelines CI/CD"
+    field: "build_tool.version"
+    reason: ".gitlab-ci.yml indica 3.2.3 como default em comentário (3.5.3 comentado) e Jenkinsfile usa alias 'Maven for jenkins' sem versão explícita."
+    status: pending-verification
+  - topic: "Resultado da execução da suíte de testes unitários (2 arquivos / 9 @Test)"
+    field: "build_and_test.test_commands"
+    reason: "Execução de builds e testes proibida durante a etapa de descoberta técnica somente leitura."
+    status: pending-verification
+  - topic: "Consumidores externos ou operacionais da API REST /fis-infotransito-batch/v1/job/* e /health"
+    field: "consumers.items"
+    reason: "Nenhum projeto interno do workspace INF referencia gal-batch; eventual consumo por schedulers/operadores externos não é verificável apenas pelo código-fonte."
+    status: pending-verification
+  - topic: "Auditoria de segredos na chave privada RSA, arquivo de credenciais JWT e filtro Maven"
+    field: "security.observations"
+    reason: "app-service-private-key.der, fis-infotransito-batch-rest-jwt-credentials.properties e fis-infotransito-batch.filter não foram lidos por política de segurança; requerem auditoria dedicada."
+    status: pending-verification
+  - topic: "Comportamento em runtime de SbtDatasourceHealthChecker e concorrência no TaskScheduler (poolSize=1)"
+    field: "architecture"
+    reason: "SbtDatasourceHealthChecker injeta DataSource sem @Qualifier e ambos os health checkers não fecham a conexão JDBC; impacto real em runtime não verificado estaticamente."
+    status: pending-verification

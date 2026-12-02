@@ -14,39 +14,70 @@ Auxiliar no desenvolvimento, manutenção, análise,
 documentação e revisão das aplicações, respeitando
 as regras de negócio, arquitetura e dependências.
 
-## 3. Fontes de contexto
+## 3. Fontes de contexto e carregamento progressivo
 
-Antes de iniciar uma atividade, consultar:
+O INF Harness utiliza **carregamento progressivo** (*progressive disclosure*)
+orientado pelo **Context Repository** (`.harness/context/`) e pela skill
+`context-selection`.
 
-- workspace.yaml
-- .harness/config.yaml
-- docs/ARCHITECTURE.md
-- docs/DEPENDENCIES.md
+Antes de iniciar uma atividade, consultar a camada mínima global:
 
-Consultar adicionalmente, quando relevante:
+- `workspace.yaml`
+- `.harness/config.yaml`
+- `.harness/context/index.yaml`
 
-- docs/BUSINESS-DOMAIN.md
-- docs/INTEGRATIONS.md
-- docs/GLOSSARY.md
-- docs/adr/
+Consultar sob demanda, conforme a atividade:
+
+- `docs/ARCHITECTURE.md`
+- `docs/DEPENDENCIES.md`
+- `docs/BUSINESS-DOMAIN.md`
+- `docs/INTEGRATIONS.md`
+- `docs/GLOSSARY.md`
+- `docs/adr/` (incluindo `ADR-0001`, `ADR-0002` e `ADR-0003` para coexistência com harnesses locais)
+- `docs/findings/` (achados técnicos e observações sanitizadas de segurança)
+- Perfis e documentos da aplicação em `.harness/context/projects/{project_id}/`
+  (quando já descobertos).
+- Regras aplicáveis em `.harness/rules/` (incluindo `security.md`, `git.md`,
+  `cross-project.md` e `context-quality.md`).
 
 Não carregar indiscriminadamente todos os arquivos.
 
-Selecionar o contexto de acordo com a atividade.
+Selecionar o contexto de acordo com a atividade, projeto principal,
+domínio, dependências e consumidores.
 
 ## 4. Hierarquia de instruções
 
 As instruções são organizadas em três níveis:
 
-1. Global: INF/AGENTS.md.
-2. Domínio: projects/{domain}/AGENTS.md.
-3. Projeto: projects/{domain}/{project}/AGENTS.md.
+1. Global: `AGENTS.md` (raiz INF).
+2. Domínio: `projects/{domain}/AGENTS.md`.
+3. Projeto: `.harness/context/projects/{project_id}/AGENTS.md`
+   (Context Repository central) e, quando existente no repositório
+   da aplicação, `projects/{domain}/{project}/AGENTS.md`.
 
 As instruções locais podem especializar as globais,
 mas não podem flexibilizar restrições de segurança.
 
 Em caso de conflito relevante, informar o
 desenvolvedor antes de prosseguir.
+
+## 4.1 Qualidade de contexto, evidências e revisão humana
+
+- Seguir `.harness/rules/context-quality.md` em toda atividade de
+  descoberta, documentação ou reconciliação.
+- Toda informação técnica relevante no Context Repository deve ser
+  sustentada por evidências rastreáveis (`path` e `locator`) e registrar
+  data e commit de inspeção quando disponíveis.
+- Não inventar informações desconhecidas; utilizar explicitamente os
+  estados `confirmed`, `inferred`, `pending-verification`, `unknown`,
+  `conflicting` ou `stale`.
+- Utilizar `project-discovery` (com `java-project-discovery` ou
+  `flutter-project-discovery`) para descoberta técnica e
+  `context-reconciliation` para detectar contexto obsoleto ou conflitante.
+- Todo conhecimento técnico gerado ou atualizado no Context Repository
+  exige **revisão humana** antes de ser considerado aprovado.
+- Manter o conhecimento técnico exclusivamente no repositório central INF,
+  sem criar ou modificar arquivos dentro dos repositórios das aplicações.
 
 ## 5. Análise inicial
 

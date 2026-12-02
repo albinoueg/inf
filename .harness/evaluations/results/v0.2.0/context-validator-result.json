@@ -1,0 +1,28 @@
+﻿{
+  "passed": true,
+  "schema_valid": true,
+  "template_valid": true,
+  "workspace_structure_valid": true,
+  "index_structure_valid": true,
+  "discovered_projects": [
+    "fis-service",
+    "gal-mobile"
+  ],
+  "not_started_projects": [
+    "eon",
+    "fis",
+    "fis-batch",
+    "gal-batch",
+    "gal-common",
+    "gal-service",
+    "gal-web"
+  ],
+  "validated_profiles": {
+    "fis-service": "passed",
+    "gal-mobile": "passed"
+  },
+  "error_count": 0,
+  "warning_count": 0,
+  "evidence_path_disclaimer": "A verificaþÒo de caminhos de evidÛncia confirma apenas existÛncia fÝsica e seguranþa do caminho; nÒo comprova veracidade semÔntica das afirmaþ§es.",
+  "issues": []
+}

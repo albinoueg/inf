@@ -32,6 +32,7 @@ Consultar:
 - AGENTS.md
 - workspace.yaml
 - .harness/config.yaml
+- .harness/context/index.yaml
 
 ### 2. Identificar o domínio
 
@@ -52,11 +53,12 @@ Utilizar workspace.yaml para identificar:
 
 ### 4. Carregar contexto especializado
 
-Consultar:
+Aplicar carregamento progressivo (ver skill `context-selection`), consultando apenas o necessário:
 
 - AGENTS.md do domínio.
-- AGENTS.md da aplicação, quando existente.
-- Documentação relevante.
+- Perfil e documentos da aplicação em `.harness/context/projects/{project_id}/` (quando já descobertos).
+- AGENTS.md interno da aplicação, quando existente.
+- Documentação global relevante.
 
 ### 5. Validar informações
 

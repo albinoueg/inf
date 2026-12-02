@@ -3,6 +3,65 @@
 Todas as alterações relevantes na infraestrutura central do **INF Harness**
 e na documentação compartilhada do ecossistema **INF** são registradas neste arquivo.
 
+## [0.2.0] — Context Engineering
+
+### Added
+
+- Context Repository centralizado.
+- Catálogo de contexto das nove aplicações.
+- JSON Schema Draft 2020-12 para perfis técnicos.
+- Templates padronizados de documentação.
+- Skill project-discovery.
+- Skill java-project-discovery.
+- Skill flutter-project-discovery.
+- Skill context-selection.
+- Skill context-reconciliation.
+- Regra context-quality.
+- Context Validator em Python.
+- Suíte automatizada de testes do validador.
+- Estados independentes de descoberta, revisão, validação e atualidade.
+- Rastreabilidade de evidências por arquivo, localizador e commit.
+- Registro de descobertas técnicas e de segurança.
+- ADR-0002 — Context Management.
+- ADR-0003 — Local Harness Coexistence.
+- Contexto técnico das nove aplicações do INF.
+
+### Changed
+
+- Carregamento progressivo de contexto.
+- Hierarquia de instruções.
+- Classificação de dependências.
+- Estratégia de reconciliação de conhecimento.
+- Avaliações de descoberta e qualidade.
+- Documentação arquitetural compartilhada.
+
+### Security
+
+- Validação offline com abordagem fail-closed.
+- Sanitização de mensagens de erro.
+- Rejeição de propriedades YAML e JSON duplicadas.
+- Validação segura de caminhos.
+- Proteção contra path traversal.
+- Preservação das restrições globais de segurança.
+
+### Validation
+
+- Nove aplicações documentadas.
+- Perfis técnicos submetidos à validação formal.
+- Avaliações de descoberta, seleção e reconciliação de contexto.
+- Testes automatizados do Context Validator.
+- Revisão humana do conhecimento produzido.
+
+### Limitations
+
+- Runtime próprio ainda não implementado.
+- Seleção de contexto executada por procedimentos declarativos.
+- Reconciliação supervisionada.
+- Ausência de orquestração automática.
+- Memória operacional e integrações externas ainda desabilitadas.
+
+---
+
 ## [0.1.1] — 2026-12-01 — Context Reconciliation
 
 Reconciliação do catálogo do workspace, das instruções de domínio e da

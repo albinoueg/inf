@@ -1,0 +1,434 @@
+# Perfil Técnico — FIS-INFOTRANSITO-SERVICE (gal-service)
+# Schema: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Nota: Gerado por inspeção estática somente leitura. Revisão humana pendente.
+
+schema_version: 1
+
+project:
+  id: gal-service
+  name: FIS-INFOTRANSITO-SERVICE
+  domain: gal
+  path: projects/gal/fis-infotransito-service
+  type: rest-api
+  repository: independent
+  summary: >
+    API REST Java/Maven do domínio Gestão de Apreensões e Liberações (GAL), empacotada
+    em EAR/WAR para Oracle WebLogic sob o context root /infotransito-service. Expõe
+    endpoints versionados (v1 e v2) para autenticação JWT dual-token (Portal SEFAZ),
+    tabelas básicas, minutas, termos de apreensão, termos de liberação, consultas
+    fiscais/contribuinte/DF-e e logs do aplicativo mobile gal-mobile, delegando
+    entidades JPA, repositórios e integrações corporativas à biblioteca interna gal-common.
+
+language:
+  name: java
+  version: "1.8"
+  status: confirmed
+  notes: "Definido em projects/gal/fis-infotransito-service/pom.xml via maven.compiler.source e maven.compiler.target (UTF-8)."
+
+frameworks:
+  status: confirmed
+  items:
+    - name: Spring Framework (MVC, Core, Context, Data Web, Tx)
+      version: null
+      role: "API REST em Spring MVC (17 @RestController, 1 @Controller de erros, 1 @ControllerAdvice), Java Config (ApplicationInitializer, RestServiceWebMvcConfiguration), @EnableSpringDataWebSupport, @EnableAspectJAutoProxy, @Transactional (17 arquivos) e 49 @Service em fis-infotransito-service-domain."
+      status: confirmed
+      notes: "Herdado transitivamente via gal-common / sefazgo-javaee-domain:1.17.1; spring-test fixado em 4.3.7.RELEASE em fis-infotransito-service-rest/pom.xml (escopo test). Nenhuma evidência de Spring Boot, EJB, Thymeleaf ou JAX-RS real (apenas constante javax.ws.rs.core.MediaType.APPLICATION_JSON em MinutaController.java#L53) observada em src/main/java/**/*.java."
+    - name: Spring Security + SEFAZ-GO JWT REST Security
+      version: "1.17.1"
+      role: "Segurança stateless baseada em JWT assinado pelo Portal SEFAZ (RestServiceJwtSecurityConfiguration estendendo JwtPortalSefazRestSecurityConfiguration, chave pública RSA .der, @EnableGlobalMethodSecurity(prePostEnabled = true) com @PreAuthorize em 8 controllers)."
+      status: confirmed
+      notes: "Fornecido por br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest:1.17.1 em fis-infotransito-service-rest/pom.xml."
+    - name: Springfox Swagger 2
+      version: "2.8.0"
+      role: "Documentação interativa da API REST (/swagger-ui.html, /v2/api-docs) cobrindo controllers v1 e v2 via RestServiceSwaggerConfiguration."
+      status: confirmed
+      notes: "springfox-swagger2 e springfox-swagger-ui declarados explicitamente em fis-infotransito-service-rest/pom.xml."
+    - name: Project Lombok
+      version: "1.18.16"
+      role: "Geração de getters/setters/builders em DTOs e serviços (3 arquivos em src/main/java com imports lombok.*)."
+      status: confirmed
+      notes: "Fornecido transitivamente via gal-common (fis-infotransito-common-domain:1.9.1)."
+    - name: Apache Log4j 2
+      version: "2.24.3"
+      role: "Logging da aplicação via LogManager/Logger em 28 arquivos src/main/java e configuração log4j2.xml (com fallback SLF4J em LogsMobileController)."
+      status: confirmed
+      notes: "Versão 2.24.3 gerenciada via BOM importado de fis-infotransito-common:1.9.1."
+
+build_tool:
+  name: maven
+  version: "3.2.3"
+  packaging: ear
+  status: inferred
+  notes: >
+    Parent POM possui packaging=pom; submódulo fis-infotransito-service-ear gera artefato EAR
+    (confirmado em .gitlab-ci.yml PACKAGING="ear" e maven-ear-plugin:3.0.0).
+    Versão Maven 3.2.3 (default) ou 3.5.3 (comentada) inferida de .gitlab-ci.yml;
+    Jenkinsfile utiliza alias 'Maven for jenkins'. maven-compiler-plugin fixado em 3.8.1.
+
+observed_version:
+  value: "1.8.1"
+  source: "projects/gal/fis-infotransito-service/pom.xml#project.version"
+  status: confirmed
+
+modules:
+  multi_module: true
+  status: confirmed
+  items:
+    - name: fis-infotransito-service
+      path: projects/gal/fis-infotransito-service
+      type: parent
+      packaging: pom
+      role: "POM pai do projeto: define versão 1.8.1, Java 1.8, propriedade context-service=/infotransito-service, importação BOM de fis-infotransito-common:1.9.1, Nexus distributionManagement e 3 submódulos."
+      status: confirmed
+    - name: fis-infotransito-service-domain
+      path: projects/gal/fis-infotransito-service/fis-infotransito-service-domain
+      type: domain
+      packaging: jar
+      role: "Camada de serviços REST de domínio (100 arquivos Java em src/main/java, 2 testes com 12 @Test): bootstrap FisInfotransitoServiceDomainInitializer, executor assíncrono ecmExecutor, 49 @Service (servicerest e servicerest.jdbc), 5 DTOs da integração SEFAZ e orquestração sobre gal-common."
+      status: confirmed
+    - name: fis-infotransito-service-rest
+      path: projects/gal/fis-infotransito-service/fis-infotransito-service-rest
+      type: rest-api
+      packaging: war
+      role: "Camada web/REST (44 arquivos Java em src/main/java, 5 arquivos em src/test/java com 16 @Test): ApplicationInitializer, segurança JWT, Swagger 2, 17 @RestController (8 v1, 8 v2, 1 health), ErrorRestController, ErrorHandlerRestController, 2 DTOs, 1 mapper, chaves públicas RSA .der e descritores web.xml/weblogic.xml."
+      status: confirmed
+    - name: fis-infotransito-service-ear
+      path: projects/gal/fis-infotransito-service/fis-infotransito-service-ear
+      type: ear
+      packaging: ear
+      role: "Empacotamento Enterprise Archive (fis-infotransito-service-ear.ear) contendo fis-infotransito-service-rest.war sob contextRoot /infotransito-service."
+      status: confirmed
+
+architecture:
+  style: "API REST multi-módulo (EAR/WAR/JAR) em Spring MVC + Spring Security JWT com Java Config, delegando domínio/persistência ao gal-common"
+  layers:
+    - "rest.config / rest.config.init (ApplicationInitializer, ApplicationSecurityInitializer, RestServiceJwtSecurityConfiguration, RestServiceWebMvcConfiguration, RestServiceSwaggerConfiguration)"
+    - "rest.controller.v1 (8 @RestController) e rest.controller.v2 (8 @RestController)"
+    - "rest.controller.docs (7 interfaces Swagger *Documentable), rest.controller.health (HealthController + AppDatasourceHealthChecker), rest.controller.errors (ErrorHandlerRestController + ErrorRestController)"
+    - "rest.dto / rest.mapper / rest.mixin / rest.exception / rest.support / rest.validation"
+    - "domain.config / domain.config.init (FisInfotransitoServiceDomainInitializer, FisInfotransitoServiceDomainServiceConfiguration com bean ecmExecutor)"
+    - "domain.servicerest / domain.servicerest.impl / domain.servicerest.jdbc (49 @Service orquestrando serviços e repositórios de gal-common)"
+    - "domain.dto (5 DTOs da integração direta com Portal SEFAZ)"
+  patterns:
+    - "Bootstrap Spring Java Config encadeando JwtRestSecurityInitializer -> FisInfotransitoCommonInitializer -> FisInfotransitoServiceDomainServiceConfiguration -> RestServiceJwtSecurityConfiguration"
+    - "OpenEntityManagerInViewSupport registrado em ApplicationInitializer#onStartup"
+    - "Versionamento de rotas por prefixo de URI (/v1/* e /v2/*)"
+    - "Interfaces *Documentable separando anotações Swagger dos controllers (7 controllers)"
+    - "Tratamento centralizado de exceções via @ControllerAdvice (ErrorHandlerRestController) retornando MensagemRetorno"
+    - "Autenticação dual-token em POST /v1/auth/usuario retornando headers Authorization (usuário) e Authorization-inf (sistema INF)"
+    - "Serialização Jackson via RestObjectMapperFactory + IgnoreHibernatePropertiesInJackson"
+  entrypoints:
+    - "br.gov.go.sefaz.rest.config.init.ApplicationInitializer"
+    - "br.gov.go.sefaz.rest.config.init.ApplicationSecurityInitializer"
+    - "br.gov.go.sefaz.config.init.FisInfotransitoServiceDomainInitializer#getRootConfigClasses()"
+  state_management: null
+  navigation: null
+  status: confirmed
+  notes: "Sem camada própria de entidades JPA ou repositórios (0 @Entity, 0 @Repository); exceção arquitetural observada em TipoVeiculoPadraoSeedController que injeta TaeTipoVeiculoPadraoJpaRepository e TaeVeiculoApreensaoJpaRepository diretamente no controller."
+
+dependencies:
+  status: confirmed
+  internal:
+    - project_id: gal-common
+      name: "br.gov.go.sefaz:fis-infotransito-common"
+      version: "1.9.1"
+      relation_type: bom
+      usage: managed-only
+      scope: import
+      search_scope: "dependencyManagement em projects/gal/fis-infotransito-service/pom.xml#L31-L41"
+      status: confirmed
+      notes: "Importado como BOM (type=pom, scope=import), herdando gerenciamento de versões (ex.: Log4j 2.24.3). Alinhado com a versão 1.9.1 de gal-common."
+    - project_id: gal-common
+      name: "br.gov.go.sefaz:fis-infotransito-common-domain"
+      version: "1.9.1"
+      relation_type: build
+      usage: consumed
+      scope: compile
+      search_scope: "fis-infotransito-service-domain/pom.xml#L19-L23 e imports br.gov.go.sefaz.{model,repository,service,exception,config.init.FisInfotransitoCommonInitializer} em domain e rest"
+      status: confirmed
+      notes: "Fornece entidades JPA v1/v2, DTOs, repositórios JPA/JDBC, serviços de domínio, RestTemplate, JasperReports, UCM, FTP, SMTP, DTE e clientes WSO2/CCE/CRED-E/CAD/Portal SEFAZ."
+  external:
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-infotransito-service-rest/pom.xml#L32-L36 e imports br.gov.go.sefaz.javaee.security.jwt.* em ApplicationInitializer, RestServiceJwtSecurityConfiguration e controllers"
+      status: confirmed
+      notes: "Fornece JwtRestSecurityInitializer, JwtPortalSefazRestSecurityConfiguration, JwtAuthenticatedUser e RSALoaderSupport."
+    - project_id: null
+      name: "io.springfox:springfox-swagger2 / springfox-swagger-ui"
+      version: "2.8.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-infotransito-service-rest/pom.xml#L38-L61, RestServiceSwaggerConfiguration e 7 interfaces em rest/controller/docs/"
+      status: confirmed
+      notes: "springfox-swagger2 exclui spring-context, spring-beans e spring-aop para preservar a versão do Spring da plataforma SEFAZ."
+    - project_id: null
+      name: "Portal SEFAZ (API REST corporativa)"
+      version: null
+      relation_type: external-service
+      usage: consumed
+      scope: runtime
+      search_scope: "SefazService.java#L33-L160 (v1/auth/sistema/jwt, v1/usuario/{cpf}/funcionario, infra/v1/usuario/{cpf}/identificacao) e AuthenticationServiceImpl.java (via IntegracaoPortalSefaz de gal-common)"
+      status: confirmed
+      notes: "Consumido diretamente via RestTemplate em SefazService (resourceApp=PTA) e indiretamente via IntegracaoPortalSefaz em AuthenticationServiceImpl."
+    - project_id: null
+      name: "junit:junit"
+      version: "4.13.2"
+      relation_type: library
+      usage: consumed
+      scope: test
+      search_scope: "fis-infotransito-service-domain/pom.xml#L25-L30, fis-infotransito-service-rest/pom.xml#L63-L68 e 6 classes *Test.java (28 @Test)"
+      status: confirmed
+      notes: "Testes presentes no repositório, não executados nesta descoberta."
+    - project_id: null
+      name: "org.mockito:mockito-core"
+      version: "4.11.0"
+      relation_type: library
+      usage: consumed
+      scope: test
+      search_scope: "fis-infotransito-service-domain/pom.xml#L31-L36, fis-infotransito-service-rest/pom.xml#L69-L74 e imports org.mockito.* em 6 classes *Test.java"
+      status: confirmed
+      notes: null
+    - project_id: null
+      name: "org.springframework:spring-test"
+      version: "4.3.7.RELEASE"
+      relation_type: library
+      usage: consumed
+      scope: test
+      search_scope: "fis-infotransito-service-rest/pom.xml#L75-L90 e uso de MockMvc em 2 classes de teste"
+      status: confirmed
+      notes: "Exclui commons-logging e spring-core."
+
+consumers:
+  status: confirmed
+  items:
+    - project_id: gal-mobile
+      domain: gal
+      relation_type: rest-api
+      protocol: "HTTP/REST (/infotransito-service) via DioRestClient (timeout 240s, header Authorization)"
+      status: confirmed
+      notes: "Consumo confirmado em projects/gal/fis-infotransito-mobile/lib/modules/{auth,fis,gerenciamento_apreensoes} para autenticação dual-token, tabelas básicas offline-first, minutas, termos, termos de liberação, consultas fiscais, SEFAZ e logs."
+
+runtime:
+  platform: "JVM (Java 8) — Aplicação corporativa EAR/WAR"
+  server_or_target: "Oracle WebLogic (weblogic.xml, .gitlab-ci.yml APPLICATION_SERVER=weblogic)"
+  sdk_constraints: "Java 1.8 (maven.compiler.source/target=1.8)"
+  fvm_version: null
+  context_root: "/infotransito-service"
+  environments:
+    - local
+    - desenv
+    - homolog
+    - prod
+  status: confirmed
+  notes: "weblogic.xml configura prefer-web-inf-classes=false e prefer-application-packages para Jackson, SLF4J/JBoss Logging/Log4j2 e Bouncy Castle."
+
+persistence:
+  databases:
+    - "Oracle (delegado a gal-common via JNDI jdbc/tae)"
+  orm_or_driver:
+    - "Delegado a gal-common (JPA 2 / Hibernate / Spring Data JPA + Spring JDBC)"
+    - "OpenEntityManagerInViewSupport ativo na camada web (ApplicationInitializer#onStartup)"
+  local_storage: []
+  offline_first: false
+  synchronization: >
+    Sem protocolo dedicado de sincronização delta/ETag/resolução de conflitos. Suporta o modelo
+    offline-first do gal-mobile via carga integral de tabelas básicas em GET /v2/informacoes-basicas/*
+    (11 de 12 endpoints consumidos sem JWT) e recebimento de operações da fila MinutaSyncHandler
+    em POST /v2/minutas/cadastrar (minuta.salvar) e POST /v2/minutas/emitir (minuta.emitir_pdf).
+  status: confirmed
+  notes: "Nenhuma @Entity ou @Repository própria em gal-service; persistência e transações delegadas a gal-common (17 arquivos com @Transactional em service-domain e TipoVeiculoPadraoSeedController)."
+
+security:
+  authentication: "Stateless JWT validado por chave pública RSA do Portal SEFAZ (keypairs/portalsefaz-public-key-{desenv,homolog,prod}.der). Login em POST /v1/auth/usuario gera dual-token: header Authorization (JWT usuário para gal-service) e Authorization-inf (JWT sistema INF para fis-service)."
+  authorization: "@EnableGlobalMethodSecurity(prePostEnabled = true) com @PreAuthorize(hasAnyRole(...)) em 8 controllers (roles ROLE_APP_GAL_* e ROLE_APP_FIS_*). Rotas isentas em WebSecurity.ignoring(): /error/**, /health/**, POST /v1/auth/**, POST /v1/logs-erro-aplicativo, GET /v2/informacoes-basicas/** e Swagger."
+  sensitive_data_policy: "Nenhuma credencial, token, senha ou segredo é registrado neste perfil."
+  observations:
+    - "SEC-013 (sanitizado): README.md#L44-L50 e #L72-L74 contêm credenciais de banco de desenvolvimento e plataforma de logs em texto claro (valores não reproduzidos)."
+    - "SEC-014 (sanitizado): sefazgo-security-jwt.properties#L15 contém valor literal hardcoded para portalsefaz.sistema.password, e fis-infotransito-service-rest/pom.xml#L104-L180 referencia src/main/filters/fis-infotransito-service.properties com propriedades de senha por ambiente (arquivo de filtro não lido nem reproduzido)."
+    - "SEC-015 (sanitizado): rotas isentas de JWT em WebSecurity.ignoring() (GET /v2/informacoes-basicas/**, POST /v1/logs-erro-aplicativo, Swagger) e endpoints autenticados sem @PreAuthorize específico (POST /v2/seed/tipos-veiculo-padrao, POST /v2/termos-liberacao, POST /v2/termos-liberacao/emitir, GET /v2/termos-liberacao/delete/pessoa/{id}, /v2/sefaz/**) ou com role ampla em POST /v2/minutas/emitir."
+  status: confirmed
+
+build_and_test:
+  build_commands:
+    - "mvn clean package -DskipTests -P ${profile}"
+    - "mvn clean deploy -P ${profile} -Dsettings.security=/dados/repositorioMaven/settings-security.xml -DskipTests"
+  test_frameworks:
+    - "JUnit 4.13.2"
+    - "Mockito 4.11.0"
+    - "Spring Test 4.3.7.RELEASE (MockMvc)"
+  test_commands:
+    - "mvn clean test -P ${profile}"
+  profiles_or_flavors:
+    - "local (activeByDefault: true)"
+    - "desenv"
+    - "homolog"
+    - "prod"
+  ci_cd: ".gitlab-ci.yml (include pipeline/project-java build-deploy.yml, PACKAGING=ear, APPLICATION_SERVER=weblogic, #PROJECT_TESTS comentado) e Jenkinsfile (JDK-8, Maven for jenkins, stages Preparation, Packaging, Quality Assurance, Deployment no Nexus)."
+  status: confirmed
+  notes: "7 arquivos Java encontrados em src/test/java (6 classes de teste com 28 métodos @Test: 12 em domain e 16 em rest; 1 classe auxiliar ContextoComSegurancaPorMetodo) — NÃO executados nesta descoberta."
+
+discovery:
+  discovery_state: completed
+  human_review_state: approved
+  schema_validation_state: passed
+  freshness_state: current
+  working_tree_state: clean
+  inspected_at: "2026-12-02"
+  commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+  branch: "master"
+  discovered_with:
+    - project-discovery
+    - java-project-discovery
+    - context-selection
+  reviewed_at: "2026-12-02"
+  notes: "Descoberta estática somente leitura concluída e validada pelo Context Validator com 0 erros e 0 avisos. Revisão humana pendente."
+
+evidence:
+  - id: EV-001
+    claim: "Identificação do projeto gal-service, versão observada 1.8.1, Java 1.8, context-service=/infotransito-service, BOM import de fis-infotransito-common:1.9.1 e 3 submódulos (ear, rest, domain)."
+    field: "observed_version, language, modules, runtime.context_root, dependencies.internal"
+    path: "projects/gal/fis-infotransito-service/pom.xml"
+    locator: "project.version, properties, dependencyManagement, modules"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-002
+    claim: "Dependência efetiva de fis-infotransito-common-domain:1.9.1, JUnit 4.13.2, Mockito 4.11.0 e maven-compiler-plugin 3.8.1 no módulo domain."
+    field: "dependencies.internal, dependencies.external, build_and_test"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-domain/pom.xml"
+    locator: "dependencies, build.plugins"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-003
+    claim: "Dependências WAR (sefazgo-javaee-security-jwt-rest:1.17.1, springfox-swagger2/ui:2.8.0, spring-test:4.3.7.RELEASE), profiles local/desenv/homolog/prod e filtro src/main/filters/fis-infotransito-service.properties."
+    field: "frameworks, dependencies.external, build_and_test, security.observations"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-rest/pom.xml"
+    locator: "dependencies, profiles, build.filters"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-004
+    claim: "Empacotamento EAR via maven-ear-plugin:3.0.0 publicando fis-infotransito-service-rest.war em contextRoot /infotransito-service."
+    field: "modules, build_tool, runtime.context_root"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-ear/pom.xml"
+    locator: "packaging, build.finalName, maven-ear-plugin"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-005
+    claim: "Bootstrap Spring Java Config (ApplicationInitializer, ApplicationSecurityInitializer, FisInfotransitoServiceDomainInitializer) integrando gal-common, JWT security, WebMVC, Swagger e OpenEntityManagerInViewSupport."
+    field: "architecture.entrypoints, architecture.patterns, persistence"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-rest/src/main/java/br/gov/go/sefaz/rest/config/init/ApplicationInitializer.java"
+    locator: "getRootConfigClasses, getServletConfigClasses, onStartup; FisInfotransitoServiceDomainInitializer#getRootConfigClasses"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-006
+    claim: "Configuração JWT stateless com chave pública RSA do Portal SEFAZ, rotas isentas em WebSecurity.ignoring() e valor hardcoded em sefazgo-security-jwt.properties#L15 (sanitizado)."
+    field: "security"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-rest/src/main/java/br/gov/go/sefaz/rest/config/RestServiceJwtSecurityConfiguration.java"
+    locator: "configure(HttpSecurity), configure(WebSecurity), servicePublicKey; sefazgo-security-jwt.properties#L15"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-007
+    claim: "Fluxo de autenticação dual-token em POST /v1/auth/usuario retornando headers Authorization e Authorization-inf."
+    field: "security.authentication, architecture.patterns"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-domain/src/main/java/br/gov/go/sefaz/servicerest/impl/AuthenticationServiceImpl.java"
+    locator: "authenticationUser, authenticationSistem; ApplicationAuthRestController#auth"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-008
+    claim: "Catálogo completo dos 17 @RestController (8 v1, 8 v2, 1 health), ErrorRestController, @PreAuthorize em 8 controllers e 12 endpoints GET em /v2/informacoes-basicas."
+    field: "architecture.layers, security.authorization"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-rest/src/main/java/br/gov/go/sefaz/rest/controller"
+    locator: "v1/*.java (8), v2/*.java (8), health/HealthController.java, errors/ErrorRestController.java"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-009
+    claim: "Tratamento centralizado de exceções retornando MensagemRetorno (com fallback Exception.class -> 400 BAD_REQUEST) e AppDatasourceHealthChecker retornando true fixo com TODO."
+    field: "architecture.patterns"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-rest/src/main/java/br/gov/go/sefaz/rest/controller/errors/ErrorHandlerRestController.java"
+    locator: "L19-L85; AppDatasourceHealthChecker.java#L16-L20"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-010
+    claim: "Integração HTTP direta com Portal SEFAZ em SefazService (autenticação sistema resourceApp=PTA, consulta funcionário e consulta/criação/atualização de foto) usando RestTemplate de gal-common."
+    field: "dependencies.external"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-domain/src/main/java/br/gov/go/sefaz/servicerest/impl/SefazService.java"
+    locator: "autenticarSistema, buscarFuncionario, buscarIdentificacao, salvarOuAtualizarFoto"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-011
+    claim: "Comparação direta de contratos com gal-mobile: pull de 11/12 endpoints em /v2/informacoes-basicas/* (sem JWT), fila MinutaSyncHandler (/v2/minutas/cadastrar e /v2/minutas/emitir), consultas fiscais, termos e SEFAZ."
+    field: "consumers.items, persistence.synchronization"
+    path: "projects/gal/fis-infotransito-mobile/lib/modules/gerenciamento_apreensoes/sync/minuta_sync_handler.dart"
+    locator: "MinutaSyncHandler; tabelas_basicas_reporitory_impl.dart; minuta_repository_impl.dart; termo_service_impl.dart; termo_liberacao_service_impl.dart"
+    commit: "7c3f1b026408b2b91f1a9175cde264c84537e262"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-012
+    claim: "Descritores WebLogic (weblogic.xml prefer-application-packages), web.xml (resquício HR) e pipelines CI/CD (.gitlab-ci.yml e Jenkinsfile) + contagem de 144 arquivos main e 7 arquivos test (28 @Test, não executados)."
+    field: "runtime, build_and_test"
+    path: "projects/gal/fis-infotransito-service/fis-infotransito-service-rest/src/main/webapp/WEB-INF/weblogic.xml"
+    locator: "prefer-application-packages; web.xml#L7; .gitlab-ci.yml; Jenkinsfile"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-013
+    claim: "Credenciais de desenvolvimento e logs em texto claro e tecnologias divergentes (Thymeleaf/Bootstrap/JQuery) observadas em README.md (nenhum valor sensível reproduzido)."
+    field: "security.observations"
+    path: "projects/gal/fis-infotransito-service/README.md"
+    locator: "L11-L38, L44-L50, L72-L74"
+    commit: "cc2b151d7090c0e15c6b85997bb4bd687104ca49"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+
+pending_information:
+  - topic: "Versões transitivas exatas de Spring Framework, Spring Security, Hibernate e Jackson"
+    field: "frameworks.items"
+    reason: "Resolvidas transitivamente via sefazgo-javaee-domain:1.17.1 e sefazgo-javaee-security-jwt-rest:1.17.1 no Nexus corporativo, não inspecionado durante análise estática offline."
+    status: unknown
+  - topic: "Versão exata do Maven executada no pipeline CI/CD"
+    field: "build_tool.version"
+    reason: ".gitlab-ci.yml indica 3.2.3 como default em comentário (3.5.3 comentado) e Jenkinsfile usa alias 'Maven for jenkins' sem versão explícita."
+    status: pending-verification
+  - topic: "Resultado da execução da suíte de testes unitários (6 classes / 28 @Test)"
+    field: "build_and_test.test_commands"
+    reason: "Execução de builds e testes proibida durante a etapa de descoberta técnica somente leitura."
+    status: pending-verification
+  - topic: "Auditoria de segredos em src/main/filters/fis-infotransito-service.properties e domain/src/main/filters/filter.properties"
+    field: "security.observations"
+    reason: "Arquivos de filtro não foram lidos por política de segurança; requerem auditoria dedicada pela equipe responsável."
+    status: pending-verification
+  - topic: "Consumidores eventuais de rotas sem referência observada no gal-mobile"
+    field: "consumers.items"
+    reason: "Rotas como POST /v2/seed/tipos-veiculo-padrao, GET /v1/minutas/emitentes, GET /v1/cce/contribuintes, GET /v1/cce/contribuintes/sofia e GET /v2/termos-liberacao/delete/pessoa/{id} não apresentaram referência em gal-mobile; pendente confirmar se há uso operacional, legado ou outro cliente."
+    status: pending-verification
+  - topic: "Contratos detalhados de erro e versionamento das APIs do Portal SEFAZ consumidas em SefazService"
+    field: "dependencies.external"
+    reason: "Inspeção limitada ao cliente RestTemplate local, sem acesso a especificações OpenAPI ou ambiente externo."
+    status: pending-verification

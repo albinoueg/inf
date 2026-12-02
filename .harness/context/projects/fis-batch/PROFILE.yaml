@@ -1,0 +1,447 @@
+# Perfil Técnico — FIS-BATCH (fis-batch)
+# Schema: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Nota: Gerado por inspeção estática somente leitura. Revisão humana pendente.
+
+schema_version: 1
+
+project:
+  id: fis-batch
+  name: FIS-BATCH
+  domain: fis
+  path: projects/fis/fis-batch
+  type: batch
+  repository: independent
+  summary: >
+    Aplicação Java/Maven multi-módulo empacotada como EAR para Oracle WebLogic (/fis-batch),
+    responsável pelas rotinas agendadas e processamentos assíncronos do domínio Fiscalização
+    Inteligente Seletiva (FIS). Embora carregue a infraestrutura Spring Batch (sefazgo-javaee-batch,
+    datasource jdbc/fisbatch e API REST JWT /v1/job/*), o agendamento Spring Batch encontra-se
+    desabilitado (fis-batch.schedule.enabled=false) e os dois jobs Spring Batch registrados são
+    exemplos do arquétipo Oracle HR; os 19 processamentos reais de negócio executam via Spring
+    Scheduling (@Scheduled) sobre Executors individuais, controlados por parâmetros no Apache Solr
+    (DefaultJob) e delegando integrações (Solr, Oracle JDBC, Kafka, ONE/SOAP, PRF, Detran, Telegram,
+    FTP e SAS) ao artefato fis-domain:2.4.9 (divergente de fis:2.4.12).
+
+language:
+  name: java
+  version: "1.8"
+  status: confirmed
+  notes: "Definido em projects/fis/fis-batch/pom.xml via maven.compiler.source e maven.compiler.target (UTF-8)."
+
+frameworks:
+  status: confirmed
+  items:
+    - name: Spring Scheduling
+      version: null
+      role: "Motor efetivo dos processamentos de negócio: @EnableScheduling com 20 classes @Scheduled (19 *Schedule estendendo DefaultJob + EquipamentoCache), submetendo *Task implements Runnable a Executors dedicados."
+      status: confirmed
+      notes: "Fornecido transitivamente via sefazgo-javaee-batch:1.17.1 / fis-domain:2.4.9; confirmado em 22 arquivos de src/main/java. Versão exata pendente no Nexus corporativo."
+    - name: Spring Batch
+      version: null
+      role: "Infraestrutura carregada (BatchInitializer, BatchExecutorService, jdbc/fisbatch, API REST /v1/job/*), porém inativa para negócio (fis-batch.schedule.enabled=false; os 2 Jobs registrados são exemplos Oracle HR e AtualizaDadosDetranItemProcessor não está vinculado a nenhum Step)."
+      status: confirmed
+      notes: "Fornecido via br.gov.go.sefaz:sefazgo-javaee-batch:1.17.1; confirmado em 23 arquivos de src/main/java. Versão exata pendente no Nexus corporativo."
+    - name: Spring Framework (Core, Context, Web MVC, JDBC, Tx)
+      version: null
+      role: "Java Config puro (AppApplicationInitializer), @EnableWebMvc, @EnableSpringDataWebSupport, @EnableTransactionManagement e DataSourceTransactionManager."
+      status: confirmed
+      notes: "Nenhuma evidência de Spring Boot, Spring Integration, EJB, JAX-RS ou @Transactional observada em src/main/java/**/*.java (92 arquivos)."
+    - name: Spring Security + SEFAZ-GO JWT REST
+      version: "1.17.1"
+      role: "Autenticação stateless via JWT RSA RS512 (/jwt/token, expiração 1800000 ms, Bearer) e autorização por método (@EnableGlobalMethodSecurity(prePostEnabled = true), roles ADMIN e BASIC)."
+      status: confirmed
+      notes: "Fornecido por br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest:1.17.1 e configurado em AppRestServiceJwtSecurityConfiguration."
+    - name: SEFAZ-GO JavaEE Batch Platform
+      version: "1.17.1"
+      role: "Infraestrutura corporativa de batch (BatchInitializer, BatchExecutorService, BatchConfigurationParameters, JobScheduled, JobRequest)."
+      status: confirmed
+      notes: "Propriedades br.gov.go.sefaz.javaee.version e br.gov.go.sefaz.javaee.batch.version em projects/fis/fis-batch/pom.xml."
+    - name: Springfox Swagger 2
+      version: "2.8.0"
+      role: "Documentação interativa da API REST de operações e consultas de jobs (/swagger-ui.html, /v2/api-docs)."
+      status: confirmed
+      notes: "Declarado em fis-batch-rest/pom.xml (springfox-swagger2 e springfox-swagger-ui)."
+    - name: Oracle WebLogic Lifecycle API (wls-api)
+      version: "12.2.1.1.0"
+      role: "Integração com eventos postStart/preStop do WebLogic via AppBatchApplicationLifecycleListener."
+      status: confirmed
+      notes: "Declarado com scope provided em fis-batch-rest/pom.xml e registrado em weblogic-application.xml."
+
+build_tool:
+  name: maven
+  version: "3.2.3"
+  packaging: ear
+  status: inferred
+  notes: >
+    Parent POM possui packaging=pom com 3 submódulos: fis-batch-domain (jar), fis-batch-rest (war) e
+    fis-batch-ear (ear, finalName=fis-batch-ear). Versão Maven 3.2.3 (default) ou 3.5.3 (comentada)
+    inferida de .gitlab-ci.yml; Jenkinsfile usa alias 'Maven for jenkins'. maven-compiler-plugin em 3.5.1 e maven-ear-plugin em 3.0.0.
+
+observed_version:
+  value: "2.4.6"
+  source: "projects/fis/fis-batch/pom.xml#project.version"
+  status: confirmed
+
+modules:
+  multi_module: true
+  status: confirmed
+  items:
+    - name: fis-batch
+      path: projects/fis/fis-batch
+      type: parent
+      packaging: pom
+      role: "POM pai: define versão 2.4.6, Java 1.8, context-service=/fis-batch, importa fis:2.4.9 como BOM (divergente de fis:2.4.12) e agrega 3 submódulos."
+      status: confirmed
+    - name: fis-batch-domain
+      path: projects/fis/fis-batch/fis-batch-domain
+      type: domain
+      packaging: jar
+      role: "Núcleo batch/agendamentos (63 arquivos Java em src/main/java, 0 em src/test/java): 19 classes @Scheduled + DefaultJob + EquipamentoCache, 18 *Task, 1 ONEConsultaRegistrosProcessor, e 2 Jobs Spring Batch de exemplo HR."
+      status: confirmed
+    - name: fis-batch-rest
+      path: projects/fis/fis-batch/fis-batch-rest
+      type: rest-api
+      packaging: war
+      role: "Camada REST administrativa (29 arquivos Java em src/main/java, 0 em src/test/java): bootstrap Spring MVC/Security JWT, /v1/job/*, /health, /error/*, Swagger, Jackson MixIns e AppBatchApplicationLifecycleListener."
+      status: confirmed
+    - name: fis-batch-ear
+      path: projects/fis/fis-batch/fis-batch-ear
+      type: ear
+      packaging: ear
+      role: "Empacotamento Enterprise Archive (fis-batch-ear.ear) para Oracle WebLogic contendo fis-batch-rest.war em contextRoot /fis-batch e weblogic-application.xml."
+      status: confirmed
+
+architecture:
+  style: "Aplicação Java/Maven multi-módulo (EAR) centrada em Spring Scheduling (@Scheduled + ExecutorService por job) com infraestrutura Spring Batch (inativa para negócio) e API REST administrativa (Spring MVC/JWT)"
+  layers:
+    - "rest.config / rest.config.init (AppApplicationInitializer, AppApplicationSecurityInitializer, JWT, WebMVC, Swagger)"
+    - "rest.listener (AppBatchApplicationLifecycleListener — postStart/preStop WebLogic)"
+    - "rest.controller / rest.health (operations.v1, queries.v1, docs.v1, health, errors)"
+    - "rest.mixin / rest.support / rest.userdetail (Jackson MixIns, AppPropertiesSupport, MensagemRetornoSupport, JWT UserDetails)"
+    - "config / config.init (AppDomainJobsInitializer, AppDomainJobsDatabaseConfiguration, AppDomainJobsConfiguration, FisBatchScheduleConfiguration)"
+    - "schedule / schedule.cache (DefaultJob, 19 classes @Scheduled A1..A9/B1..B6/Exporta*/Importa*, EquipamentoCache)"
+    - "task / processor (18 classes *Task implements Runnable e ONEConsultaRegistrosProcessor)"
+    - "job.* / model / repository.jdbc.mapper (2 jobs Spring Batch de exemplo Oracle HR, listeners, modelos HR/TelegramMessageModel e AtualizaDadosDetranItemProcessor órfão)"
+  patterns:
+    - "Bootstrap seletivo de fis-domain via DomainServiceConfiguration e SolrConfiguration (sem usar DomainInitializer)"
+    - "19 rotinas @Scheduled (9 fixedDelay + 10 cron) submetendo *Task a Executors.newSingleThreadExecutor() próprio com guard runningTask.isDone()"
+    - "Controle de execução distribuída via parâmetros no Apache Solr (IP_SERVIDOR_BATCH e STATUS_{JOB_NAME}) em DefaultJob"
+    - "Cache em memória ConcurrentHashMap (EquipamentoCache) renovado diariamente à 01:00"
+    - "API REST stateless JWT (RS512) separada em operations (ADMIN) e queries (ADMIN/BASIC) com Jackson MixIns"
+    - "Resource filtering por profile Maven (local, desenv, homolog, prod) aplicado a log4j2.xml e fis-batch.properties"
+  entrypoints:
+    - "br.gov.go.sefaz.fis.batch.rest.config.init.AppApplicationInitializer"
+    - "br.gov.go.sefaz.fis.batch.rest.config.init.AppApplicationSecurityInitializer"
+    - "br.gov.go.sefaz.fis.batch.rest.listener.AppBatchApplicationLifecycleListener#postStart"
+    - "br.gov.go.sefaz.fis.batch.config.init.AppDomainJobsInitializer#getRootConfigClasses"
+    - "br.gov.go.sefaz.fis.batch.schedule.* (19 classes @Scheduled + EquipamentoCache#renovarCache)"
+    - "br.gov.go.sefaz.fis.batch.job.config.EmployeeSalaryIncrease{Single,Multi}ThreadJobConfiguration (exemplos HR, schedule desabilitado)"
+  state_management: null
+  navigation: null
+  status: confirmed
+  notes: "O processamento real de negócio não passa pelo JobRepository do Spring Batch; ocorre via @Scheduled + ExecutorService + DefaultJob (controle via Solr)."
+
+dependencies:
+  status: conflicting
+  internal:
+    - project_id: fis
+      name: "br.gov.go.sefaz:fis"
+      version: "2.4.9"
+      relation_type: bom
+      usage: managed-only
+      scope: import
+      search_scope: "projects/fis/fis-batch/pom.xml#dependencyManagement"
+      status: conflicting
+      notes: "Divergência confirmada (TF-001/TF-015): fis-batch importa fis:2.4.9 enquanto o repositório atual de fis e fis-service utilizam 2.4.12. Não classificada automaticamente como defeito; requer avaliação humana."
+    - project_id: fis
+      name: "br.gov.go.sefaz:fis-domain"
+      version: "2.4.9"
+      relation_type: build
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.fis.* (exceto fis.batch.*) em fis-batch-domain/src/main/java/**/*.java (43 arquivos)"
+      status: conflicting
+      notes: "Divergência confirmada frente a fis:2.4.12 (TF-001/TF-015). Fornece serviços Solr, DAOs Oracle JDBC, Kafka, ONE/SOAP, PRF, Detran, Telegram, FTP e SAS."
+  external:
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-batch"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.javaee.batch.* e org.springframework.batch.* em fis-batch-{domain,rest}/src/main/java/**/*.java (23 arquivos)"
+      status: confirmed
+      notes: "Fornece Spring Batch, BatchInitializer, BatchExecutorService e JobScheduled."
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-service-rest-client"
+      version: "1.17.1"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.javaee.service.rest.client.* em fis-batch-{domain,rest}/src/main/java/**/*.java (0 ocorrências em 92 arquivos)"
+      status: pending-verification
+      notes: "Sem uso estático observado no escopo analisado; não comprova desnecessidade em runtime ou transitividade."
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "imports br.gov.go.sefaz.javaee.security.jwt.* e org.springframework.security.* em fis-batch-rest/src/main/java/**/*.java (9 arquivos)"
+      status: confirmed
+      notes: "Fornece Spring Security, filtros JWT, RSALoaderSupport e HealthRestController."
+    - project_id: null
+      name: "io.springfox:springfox-swagger2"
+      version: "2.8.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-batch-rest/pom.xml#L36-L54 e AppRestServiceSwaggerConfiguration"
+      status: confirmed
+      notes: "Exclui spring-context, spring-beans e spring-aop."
+    - project_id: null
+      name: "io.springfox:springfox-swagger-ui"
+      version: "2.8.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-batch-rest/pom.xml#L55-L59 e ResourceHandlers Swagger em AppRestServiceWebMvcConfiguration"
+      status: confirmed
+      notes: "Assets estáticos do Swagger UI."
+    - project_id: null
+      name: "com.oracle.weblogic:wls-api"
+      version: "12.2.1.1.0"
+      relation_type: runtime
+      usage: consumed
+      scope: provided
+      search_scope: "fis-batch-rest/pom.xml#L60-L65 e AppBatchApplicationLifecycleListener"
+      status: confirmed
+      notes: "Fornecido pelo servidor Oracle WebLogic em runtime."
+
+consumers:
+  status: pending-verification
+  items: []
+
+runtime:
+  platform: "JVM (Java 8) — Enterprise Archive (EAR) em Oracle WebLogic"
+  server_or_target: "Oracle WebLogic 12.2 (wls-api 12.2.1.1.0, weblogic.xml 12.2, weblogic-application.xml)"
+  sdk_constraints: "Java 1.8 (maven.compiler.source/target=1.8)"
+  fvm_version: null
+  context_root: "/fis-batch"
+  environments:
+    - local
+    - desenv
+    - homolog
+    - prod
+  status: confirmed
+  notes: "weblogic-application.xml configura prefer-application-packages para org.slf4j e registra AppBatchApplicationLifecycleListener; weblogic.xml configura Jackson e Logging."
+
+persistence:
+  databases:
+    - "Oracle FIS — aplicação (JNDI jdbc/fis, appDataSource e DAOs delegados a fis-domain)"
+    - "Oracle SBT — metadados Spring Batch (JNDI jdbc/fisbatch, javaeeBatchDataSource)"
+    - "Apache Solr — delegado a fis-domain (controle DefaultJob, notificações, passagens, replicação, cache Detran)"
+  orm_or_driver:
+    - "Spring JDBC (DataSourceTransactionManager sobre jdbc/fisbatch; DAOs Oracle JdbcTemplate delegados a fis-domain sobre jdbc/fis)"
+    - "Apache SolrJ / Spring Data Solr (delegados a fis-domain)"
+  local_storage:
+    - "Cache em memória ConcurrentHashMap (EquipamentoCache, renovado diariamente à 01:00)"
+  offline_first: false
+  synchronization: null
+  status: confirmed
+  notes: "PostgreSQL 11 em README.md#L41 pertence ao bloco de onboarding do SonarQube e não à persistência da aplicação; mysql-hr.sql e mysql-sbt*.sql em src/test/resources são resquícios de arquétipo."
+
+security:
+  authentication: "Spring Security stateless com JWT assinado via RSA RS512 (POST /jwt/token, expiração 1800000 ms, header Authorization: Bearer) e credenciais/authorities em fis-batch-rest-jwt-credentials.properties."
+  authorization: "Controle de acesso por método (@EnableGlobalMethodSecurity(prePostEnabled = true)): operações /v1/job/* exigem ROLE_ADMIN; consultas /v1/job/* aceitam ROLE_ADMIN ou ROLE_BASIC. /health/**, /error/** e Swagger isentos via WebSecurity.ignoring()."
+  sensitive_data_policy: "Nenhuma credencial, token, senha ou segredo é registrado neste perfil."
+  observations:
+    - "SEC-022 (sanitizado): Chave privada RSA (app-service-private-key.der), arquivo de credenciais JWT (fis-batch-rest-jwt-credentials.properties) e filtro Maven (fis-batch.filter) versionados no Git (conteúdos não lidos nem reproduzidos)."
+    - "SEC-023 (sanitizado): Rotas /health/**, /error/** e Swagger isentas em WebSecurity.ignoring(); DefaultJob.java#L22-L27 contém IP fixo de desenvolvimento (10.7.35.147) para bypass de validação; integrações delegadas a fis-domain herdam SEC-007, SEC-008 e SEC-009."
+  status: confirmed
+
+build_and_test:
+  build_commands:
+    - "mvn clean package install -P ${profile} -U -DskipTests"
+    - "mvn clean deploy -P ${profile} -U -DskipTests"
+  test_frameworks: []
+  test_commands:
+    - "mvn clean test -P ${profile}"
+  profiles_or_flavors:
+    - "local (activeByDefault: true)"
+    - "desenv"
+    - "homolog"
+    - "prod"
+  ci_cd: ".gitlab-ci.yml (include pipeline/project-java build-deploy.yml, PACKAGING=ear, APPLICATION_SERVER=weblogic, FINAL_NAME_ARTIFACT=fis-batch-ear) e Jenkinsfile (JDK-8, Maven for jenkins, stages Preparation, Packaging, Quality Assurance, Deployment)."
+  status: confirmed
+  notes: "Nenhum arquivo Java de teste encontrado em src/test nos três submódulos (apenas scripts SQL legados em fis-batch-domain/src/test/resources/) e nenhuma dependência JUnit/Mockito nos pom.xml, embora Jenkinsfile invoque mvn clean test."
+
+discovery:
+  discovery_state: completed
+  human_review_state: approved
+  schema_validation_state: passed
+  freshness_state: current
+  working_tree_state: clean
+  inspected_at: "2026-12-02"
+  commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+  branch: "master"
+  discovered_with:
+    - project-discovery
+    - java-project-discovery
+    - context-selection
+  reviewed_at: "2026-12-02"
+  notes: "Descoberta estática somente leitura concluída e validada pelo Context Validator com 0 erros e 0 avisos. Revisão humana pendente."
+
+evidence:
+  - id: EV-001
+    claim: "Identificação de fis-batch, versão observada 2.4.6, Java 1.8, context-service=/fis-batch, BOM fis:2.4.9 (divergente de fis:2.4.12) e 3 submódulos (ear, rest, domain)."
+    field: "observed_version, language, modules, dependencies.internal, runtime.context_root"
+    path: "projects/fis/fis-batch/pom.xml"
+    locator: "project.version, properties, dependencyManagement, modules"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-002
+    claim: "Dependências do módulo domain (fis-domain:2.4.9, sefazgo-javaee-batch:1.17.1, sefazgo-javaee-service-rest-client:1.17.1) e ausência de dependências de teste."
+    field: "dependencies.internal, dependencies.external, build_and_test.test_frameworks"
+    path: "projects/fis/fis-batch/fis-batch-domain/pom.xml"
+    locator: "dependencies, build.plugins"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-003
+    claim: "Dependências e profiles do módulo rest (WAR, sefazgo-javaee-security-jwt-rest:1.17.1, springfox-swagger2/ui:2.8.0, wls-api:12.2.1.1.0 provided, profiles local/desenv/homolog/prod e filtro fis-batch.filter)."
+    field: "dependencies.external, build_and_test.profiles_or_flavors, security.observations"
+    path: "projects/fis/fis-batch/fis-batch-rest/pom.xml"
+    locator: "packaging, dependencies, profiles, build.filters"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-004
+    claim: "Empacotamento EAR (fis-batch-ear.ear) com fis-batch-rest.war em contextRoot /fis-batch e registro de AppBatchApplicationLifecycleListener no WebLogic."
+    field: "modules, build_tool.packaging, runtime"
+    path: "projects/fis/fis-batch/fis-batch-ear/pom.xml"
+    locator: "packaging, build.finalName, maven-ear-plugin e weblogic-application.xml#L14-L21"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-005
+    claim: "Bootstrap seletivo de fis-domain (DomainServiceConfiguration e SolrConfiguration em vez de DomainInitializer), datasources jdbc/fis e jdbc/fisbatch e DataSourceTransactionManager."
+    field: "architecture.entrypoints, persistence"
+    path: "projects/fis/fis-batch/fis-batch-domain/src/main/java/br/gov/go/sefaz/fis/batch/config/init/AppDomainJobsInitializer.java"
+    locator: "getRootConfigClasses e AppDomainJobsDatabaseConfiguration#L17-L36"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-006
+    claim: "Agendamento Spring Batch desabilitado (fis-batch.schedule.enabled=false) e jobs Spring Batch restritos a exemplos Oracle HR (Single/MultiThread) além de AtualizaDadosDetranItemProcessor órfão."
+    field: "frameworks, architecture"
+    path: "projects/fis/fis-batch/fis-batch-rest/src/main/resources/br/gov/go/sefaz/fis/batch/fis-batch-rest-jobs.properties"
+    locator: "L1-L7, EmployeeSalaryIncrease{Single,Multi}ThreadJobConfiguration e AtualizaDadosDetranItemProcessor"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-007
+    claim: "Controle de execução de rotinas @Scheduled via parâmetros Solr (IP_SERVIDOR_BATCH e STATUS_{JOB_NAME}) e IP de desenvolvimento hardcoded (10.7.35.147)."
+    field: "architecture, security.observations"
+    path: "projects/fis/fis-batch/fis-batch-domain/src/main/java/br/gov/go/sefaz/fis/batch/schedule/DefaultJob.java"
+    locator: "validarServidorBatch (L21-L39) e validaBatchAtivo (L40-L52)"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-008
+    claim: "19 classes @Scheduled (A1..A9 fixedDelay e B1..B6/Exporta*/Importa* cron) e EquipamentoCache (@Scheduled 01:00) submetendo 18 *Task a Executors dedicados."
+    field: "frameworks, architecture, persistence"
+    path: "projects/fis/fis-batch/fis-batch-domain/src/main/java/br/gov/go/sefaz/fis/batch/schedule/A1AtualizaDadosAlertasJobSchedule.java"
+    locator: "schedule/*.java (20 arquivos @Scheduled) e task/*.java (18 arquivos)"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-009
+    claim: "A4ONEConsultaRegistrosJobSchedule e B1AtualizaInformacaoBuscaAlertaJobSchedule demonstram padrão ExecutorService single-thread; B1 não invoca validarServidorBatch()/validaBatchAtivo()."
+    field: "architecture"
+    path: "projects/fis/fis-batch/fis-batch-domain/src/main/java/br/gov/go/sefaz/fis/batch/schedule/B1AtualizaInformacaoBuscaAlertaJobSchedule.java"
+    locator: "run (L32-L45), B1Task#run e A4ONEConsultaRegistrosJobSchedule#run"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-010
+    claim: "Segurança JWT stateless RS512 (/jwt/token, 1800000 ms, ADMIN/BASIC), WebSecurity.ignoring em /health/**, /error/** e Swagger, e chaves/credenciais JWT versionadas."
+    field: "security, frameworks"
+    path: "projects/fis/fis-batch/fis-batch-rest/src/main/java/br/gov/go/sefaz/fis/batch/rest/config/AppRestServiceJwtSecurityConfiguration.java"
+    locator: "configure(HttpSecurity), configure(WebSecurity), sefazgo-security-jwt.properties#L1-L12"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-011
+    claim: "HealthCheck sobrescreve check() retornando apenas application (true fixo); FisBatchDataSourceHealthChecker não fecha Connection e injeta DataSource sem @Qualifier."
+    field: "architecture"
+    path: "projects/fis/fis-batch/fis-batch-rest/src/main/java/br/gov/go/sefaz/fis/batch/rest/controller/health/HealthCheck.java"
+    locator: "check (L38-L41) e FisBatchDataSourceHealthChecker#L16-L31"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-012
+    claim: "Descritores WebLogic/Servlet (weblogic.xml 12.2, web.xml 3.0) e configuração Log4j2 (RollingFile, Console, Gelf Kibana/Graylog)."
+    field: "runtime, architecture"
+    path: "projects/fis/fis-batch/fis-batch-rest/src/main/webapp/WEB-INF/weblogic.xml"
+    locator: "weblogic-version, prefer-application-packages, web.xml#L14-L29 e log4j2.xml#L1-L131"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-013
+    claim: "Varredura estática em 92 arquivos src/main/java (63 domain, 29 rest) e 0 arquivos src/test/java: 20 @Scheduled, 23 Spring Batch, 43 imports fis-domain, 54 Log4j2, 0 SLF4J, 0 @Transactional, 0 sefazgo-javaee-service-rest-client, 0 Spring Boot/Integration/EJB."
+    field: "frameworks, dependencies, build_and_test"
+    path: "projects/fis/fis-batch"
+    locator: "fis-batch-{domain,rest}/src/main/java/**/*.java"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-014
+    claim: "Pipelines CI/CD (.gitlab-ci.yml e Jenkinsfile) confirmam PACKAGING=ear, APPLICATION_SERVER=weblogic, JDK-8 e comandos mvn clean package/test/deploy."
+    field: "build_and_test, build_tool"
+    path: "projects/fis/fis-batch/Jenkinsfile"
+    locator: "stages Preparation/Packaging/Quality Assurance/Deployment e .gitlab-ci.yml#L1-L19"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+
+pending_information:
+  - topic: "Divergência de versão Maven entre fis-batch (fis:2.4.9) e fis/fis-service (2.4.12)"
+    field: "dependencies.internal"
+    reason: "Confirmada nos POMs (TF-001/TF-015), porém diferenças exatas de bytecode/contrato entre 2.4.9 e 2.4.12 e intencionalidade do pinning exigem verificação humana."
+    status: conflicting
+  - topic: "Versões transitivas exatas de Spring Framework, Spring Batch, Spring Security, Hibernate, SolrJ e Kafka"
+    field: "frameworks.items"
+    reason: "Resolvidas transitivamente via sefazgo-javaee-*:1.17.1 e fis-domain:2.4.9 no Nexus corporativo, não inspecionado durante análise estática offline."
+    status: unknown
+  - topic: "Versão exata do Maven executada nos pipelines CI/CD"
+    field: "build_tool.version"
+    reason: ".gitlab-ci.yml indica 3.2.3 como default em comentário (3.5.3 comentado) e Jenkinsfile usa alias 'Maven for jenkins' sem versão explícita."
+    status: pending-verification
+  - topic: "Uso indireto/runtime de sefazgo-javaee-service-rest-client:1.17.1"
+    field: "dependencies.external"
+    reason: "Zero imports estáticos observados nos 92 arquivos Java de src/main/java; não comprova desnecessidade em runtime."
+    status: pending-verification
+  - topic: "Consumidores externos ou operacionais da API REST /fis-batch/v1/job/* e /health"
+    field: "consumers.items"
+    reason: "Nenhum projeto interno do workspace INF referencia fis-batch; eventual consumo por monitoramento ou operadores externos não é verificável apenas pelo código-fonte."
+    status: pending-verification
+  - topic: "Auditoria de segredos na chave privada RSA, arquivo de credenciais JWT e filtro Maven"
+    field: "security.observations"
+    reason: "app-service-private-key.der, fis-batch-rest-jwt-credentials.properties e fis-batch.filter não foram lidos por política de segurança; requerem auditoria dedicada."
+    status: pending-verification

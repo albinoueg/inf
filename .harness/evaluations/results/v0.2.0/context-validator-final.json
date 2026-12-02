@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "schema_valid": true,
+  "template_valid": true,
+  "workspace_structure_valid": true,
+  "index_structure_valid": true,
+  "discovered_projects": [
+    "eon",
+    "fis",
+    "fis-batch",
+    "fis-service",
+    "gal-batch",
+    "gal-common",
+    "gal-mobile",
+    "gal-service",
+    "gal-web"
+  ],
+  "not_started_projects": [],
+  "validated_profiles": {
+    "eon": "passed",
+    "fis": "passed",
+    "fis-batch": "passed",
+    "fis-service": "passed",
+    "gal-batch": "passed",
+    "gal-common": "passed",
+    "gal-mobile": "passed",
+    "gal-service": "passed",
+    "gal-web": "passed"
+  },
+  "error_count": 0,
+  "warning_count": 0,
+  "evidence_path_disclaimer": "A verificação de caminhos de evidência confirma apenas existência física e segurança do caminho; não comprova veracidade semântica das afirmações.",
+  "issues": []
+}

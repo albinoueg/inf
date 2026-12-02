@@ -1,16 +1,16 @@
 # Rules — Regras compartilhadas
 
-> INF Harness v0.1.0 — Workspace Foundation
+> INF Harness v0.2.0 (em desenvolvimento) — Context Engineering
 
 ## 1. Responsabilidade
 
-Centralizar restrições e convenções de desenvolvimento aplicáveis ao ecossistema INF, evitando duplicação entre repositórios.
+Centralizar restrições e convenções de desenvolvimento e de qualidade de contexto aplicáveis ao ecossistema INF, evitando duplicação entre repositórios.
 
 ## 2. Organização
 
-Organizar regras por abrangência: globais, tecnológicas e específicas de domínio quando necessário. Cada regra deve indicar escopo, obrigações e exceções autorizadas.
+Organizar regras por abrangência: globais, qualidade de contexto, tecnológicas e específicas de domínio quando necessário. Cada regra deve indicar escopo, obrigações e exceções autorizadas.
 
-Estrutura de referência (arquivos futuros são ilustrativos):
+Estrutura atual (diretórios futuros são ilustrativos):
 
 ```text
 rules/
@@ -18,6 +18,7 @@ rules/
   security.md
   git.md
   cross-project.md
+  context-quality.md
   # Futuramente:
   java/
   flutter/
@@ -26,15 +27,21 @@ rules/
 
 ## 3. Diretrizes
 
-Consultar `security.md`, `git.md` e `cross-project.md` conforme a atividade. Instruções locais podem especializar regras gerais, mas não flexibilizar segurança. Em caso de conflito relevante, comunicar ao desenvolvedor. Rules não substituem verificações programáticas.
+Consultar `security.md`, `git.md`, `cross-project.md` e `context-quality.md` conforme a atividade. Instruções locais podem especializar regras gerais, mas não flexibilizar segurança. Em caso de conflito relevante, comunicar ao desenvolvedor. Rules não substituem verificações programáticas.
 
-## 4. Status na v0.1.0
+## 4. Status na v0.2.0 (em desenvolvimento)
 
-Três regras iniciais previstas: segurança, Git e análise entre projetos. A seleção e leitura das regras são explícitas nesta versão.
+Quatro regras compartilhadas ativas de forma declarativa:
+
+- [security.md](security.md) — restrições obrigatórias de segurança e conteúdo não confiável.
+- [git.md](git.md) — controle de operações Git em múltiplos repositórios.
+- [cross-project.md](cross-project.md) — análise de impacto e coordenação entre aplicações.
+- [context-quality.md](context-quality.md) — evidências, atualidade, incerteza, rastreabilidade, minimização de contexto, segurança e resolução de conflitos.
 
 ## 5. Referências internas
 
 - [Instruções globais do INF](../../AGENTS.md)
 - [Configuração do harness](../config.yaml)
+- [Context Repository](../context/README.md)
 - [Catálogo do workspace](../../workspace.yaml)
 - [Arquitetura do ecossistema](../../docs/ARCHITECTURE.md)

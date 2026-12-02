@@ -134,28 +134,23 @@ flowchart TB
 
 ## 7. Tecnologias
 
-### Backend (confirmado nos POMs raiz)
+Os detalhes completos e evidências por aplicação residem no Context Repository (`.harness/context/projects/{project_id}/`).
 
-- Java 8 (`1.8`)
-- Maven (projetos multi-módulo com empacotamento EAR)
-- Plataforma corporativa JavaEE SEFAZ-GO (`1.17.1`)
-- Indícios de Oracle WebLogic (`12.2.1.1.0`) nos projetos batch
-- Uso efetivo de Spring / Spring Batch: pendente de confirmação nos POMs dos submódulos
+### Backend Java (confirmado na descoberta técnica das 7 aplicações Java)
 
-### Mobile (confirmado nos `pubspec.yaml`)
+- **Java 8 (`1.8`)** e **Maven** multi-módulo (6 aplicações empacotadas em **EAR** para **Oracle WebLogic** e 1 biblioteca **JAR**, `gal-common`).
+- **Plataforma corporativa SEFAZ-GO JavaEE (`1.17.1`)** com **Spring Framework** via Java Config puro (Spring MVC, Spring JDBC, Spring Data JPA/Solr, Spring Security, Spring Scheduling) — nenhuma aplicação usa Spring Boot em produção.
+- **Spring Batch:** ativo no `gal-batch` (2 jobs: credenciamento `chunk=500` e verificação de conexão) e carregado como infraestrutura inativa para negócio no `fis-batch` (`fis-batch.schedule.enabled=false`, com 19 rotinas reais em `@Scheduled` + `ExecutorService` controladas via Solr).
+- **Persistência:** Oracle Database (`jdbc/fis`, `jdbc/fisbatch` e `jdbc/javaee_*` no domínio FIS; `jdbc/tae` e `jdbc/tae_bach` no domínio GAL) e Apache Solr (domínio FIS).
+- **Segurança:** JWT stateless com chaves RSA/PortalSEFAZ nos serviços REST/batch e cookie pré-autenticado PortalSEFAZ/X.509 nas aplicações web (`fis` e `gal-web`).
 
-- Dart (`>=2.12.0 <3.0.0` no EON; `>=3.7.0-0 <4.0.0` no GAL-MOBILE)
-- Flutter (`dio`, `http`, `provider`; `sqflite` no GAL-MOBILE; `hive` no EON)
+### Mobile Flutter (confirmado em `eon` e `gal-mobile`)
 
-As versões exatas do Flutter SDK e demais detalhes de frameworks
-devem ser confirmadas nos arquivos de build e CI de cada aplicação.
+- **Dart / Flutter:** `eon` (`>=2.12.0 <3.0.0`, online-only com `provider`, `http`/`dio` e `hive` para sessão/biometria) e `gal-mobile` (`>=3.7.0-0 <4.0.0`, offline-first com `provider`, `dio`, `sqflite` v15 com 33 DAOs/15 migrations e fila `SqliteSyncQueue`).
 
 ## 8. Informações pendentes
 
-- Versões exatas do Flutter SDK utilizadas em build/CI.
-- Confirmação do uso de Spring / Spring Batch nos POMs dos submódulos.
-- Bancos de dados, schemas e estratégias de persistência por aplicação.
-- Contratos REST detalhados e estratégias de autenticação/autorização.
-- Ambientes de implantação e pipelines CI/CD.
-- Levantamento completo de integrações externas fora do workspace INF.
-- Eventuais dependências adicionais ainda não mapeadas.
+- Versões exatas do Flutter SDK utilizadas em build/CI (`eon` e `gal-mobile` não versionam `.fvm` ou `pubspec.lock`).
+- Versões transitivas exatas de Spring Framework, Hibernate e Spring Security resolvidas via `sefazgo-javaee-*:1.17.1` no Nexus corporativo.
+- Versão exata do Oracle WebLogic em execução nos ambientes corporativos.
+- Definição do template corporativo de pipeline GitLab CI (`pipeline/project-java/build-deploy.yml`, externo ao workspace INF).

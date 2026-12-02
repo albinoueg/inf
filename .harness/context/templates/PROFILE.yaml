@@ -1,0 +1,122 @@
+# Template de Perfil Técnico — INF Harness Context Repository
+# Compatível com: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Regras:
+# - Não preencher informações desconhecidas com suposições.
+# - Utilizar estados separados em 'discovery' e knowledgeStatus nos fatos individuais:
+#   confirmed | inferred | pending-verification | unknown | conflicting | stale
+# - Para dependências, usar usage: managed-only | consumed | no-usage-observed | transitive | unknown
+#   e documentar 'search_scope' sempre que aplicável.
+# - Não registrar credenciais, tokens, senhas ou valores sensíveis.
+
+schema_version: 1
+
+project:
+  id: unknown # Substituir pelo id canônico em workspace.yaml (ex.: fis, fis-service, eon)
+  name: unknown
+  domain: unknown # fis | gal | unknown
+  path: unknown # Caminho relativo à raiz INF (ex.: projects/fis/fis)
+  type: unknown # web | rest-api | batch | mobile | library | unknown
+  repository: independent
+  summary: null
+
+language:
+  name: unknown # java | dart | unknown
+  version: null
+  status: unknown
+  notes: null
+
+frameworks:
+  status: unknown
+  items: []
+
+build_tool:
+  name: unknown # maven | flutter | gradle | unknown
+  version: null
+  packaging: null
+  status: unknown
+  notes: null
+
+observed_version:
+  value: null # Versão da aplicação (não confundir com versão do SDK/framework)
+  source: null
+  status: unknown
+
+modules:
+  multi_module: null
+  status: unknown
+  items: []
+
+architecture:
+  style: null
+  layers: []
+  patterns: []
+  entrypoints: []
+  state_management: null
+  navigation: null
+  status: unknown
+  notes: null
+
+dependencies:
+  status: unknown
+  internal: []
+  external: []
+
+consumers:
+  status: unknown
+  items: []
+
+runtime:
+  platform: null
+  server_or_target: null
+  sdk_constraints: null
+  fvm_version: null
+  context_root: null
+  environments: []
+  status: unknown
+  notes: null
+
+persistence:
+  databases: []
+  orm_or_driver: []
+  local_storage: []
+  offline_first: null
+  synchronization: null
+  status: unknown
+  notes: null
+
+security:
+  authentication: null
+  authorization: null
+  sensitive_data_policy: "Nenhuma credencial, token, senha ou segredo é registrado neste perfil."
+  observations: []
+  status: unknown
+
+build_and_test:
+  build_commands: []
+  test_frameworks: []
+  test_commands: []
+  profiles_or_flavors: []
+  ci_cd: null
+  status: unknown
+  notes: null
+
+discovery:
+  discovery_state: not-started # not-started | in-progress | completed | partial
+  human_review_state: pending # pending | in-review | approved | changes-requested
+  schema_validation_state: not-run # not-run | passed | failed
+  freshness_state: unknown # current | needs-revalidation | stale | unknown
+  working_tree_state: unknown # clean | dirty | unknown
+  inspected_at: null
+  commit: null
+  branch: null
+  discovered_with: []
+  reviewed_at: null
+  notes: "Template neutro — substituir após descoberta técnica fundamentada em evidências."
+
+evidence: []
+
+pending_information:
+  - topic: "Descoberta técnica inicial"
+    field: null
+    reason: "Perfil ainda não preenchido por inspeção estática do repositório da aplicação."
+    status: pending-verification

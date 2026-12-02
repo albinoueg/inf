@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/schemas/project-profile.schema.json",
+  "title": "INF Harness Project Technical Profile",
+  "description": "Schema JSON Draft 2020-12 para validação dos perfis técnicos YAML (PROFILE.yaml) das aplicações do ecossistema INF (REF-002, REF-003, REF-004).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "language",
+    "frameworks",
+    "build_tool",
+    "observed_version",
+    "modules",
+    "architecture",
+    "dependencies",
+    "consumers",
+    "runtime",
+    "persistence",
+    "security",
+    "build_and_test",
+    "discovery",
+    "evidence",
+    "pending_information"
+  ],
+  "$defs": {
+    "knowledgeStatus": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "inferred",
+        "pending-verification",
+        "unknown",
+        "conflicting",
+        "stale"
+      ],
+      "description": "Estado de confiabilidade dos fatos individuais."
+    },
+    "discoveryState": {
+      "type": "string",
+      "enum": ["not-started", "in-progress", "completed", "partial"],
+      "description": "Estado de execução da descoberta técnica."
+    },
+    "humanReviewState": {
+      "type": "string",
+      "enum": ["pending", "in-review", "approved", "changes-requested"],
+      "description": "Estado da revisão humana do contexto gerado."
+    },
+    "schemaValidationState": {
+      "type": "string",
+      "enum": ["not-run", "passed", "failed"],
+      "description": "Estado da validação formal contra este JSON Schema via Context Validator."
+    },
+    "freshnessState": {
+      "type": "string",
+      "enum": ["current", "needs-revalidation", "stale", "unknown"],
+      "description": "Estado de atualidade do perfil em relação às evidências atuais."
+    },
+    "workingTreeState": {
+      "type": "string",
+      "enum": ["clean", "dirty", "unknown"],
+      "description": "Estado da working tree Git no momento da inspeção."
+    },
+    "nullableString": {
+      "type": ["string", "null"]
+    },
+    "nullableBoolean": {
+      "type": ["boolean", "null"]
+    },
+    "frameworkEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "$ref": "#/$defs/nullableString" },
+        "role": { "$ref": "#/$defs/nullableString" },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "moduleEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "path", "status"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "type": { "$ref": "#/$defs/nullableString" },
+        "packaging": { "$ref": "#/$defs/nullableString" },
+        "role": { "$ref": "#/$defs/nullableString" },
+        "status": { "$ref": "#/$defs/knowledgeStatus" }
+      }
+    },
+    "dependencyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "relation_type", "usage", "status"],
+      "properties": {
+        "project_id": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Identificador do projeto no workspace.yaml quando for dependência interna do INF."
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "$ref": "#/$defs/nullableString" },
+        "relation_type": {
+          "type": "string",
+          "enum": ["build", "rest-api", "database", "runtime", "library", "bom", "external-service", "unknown"]
+        },
+        "usage": {
+          "type": "string",
+          "enum": ["managed-only", "consumed", "no-usage-observed", "transitive", "unknown"],
+          "description": "Diferencia dependências gerenciadas (BOM), consumidas, sem uso estático observado (não prova desnecessidade em runtime), transitivas e desconhecidas."
+        },
+        "scope": { "$ref": "#/$defs/nullableString" },
+        "search_scope": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Escopo das buscas estáticas que fundamentaram a classificação de usage (ex.: imports em lib/**/*.dart)."
+        },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "consumerEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "relation_type", "status"],
+      "properties": {
+        "project_id": { "type": "string", "minLength": 1 },
+        "domain": {
+          "type": "string",
+          "enum": ["fis", "gal", "external", "unknown"]
+        },
+        "relation_type": {
+          "type": "string",
+          "enum": ["build", "rest-api", "database", "runtime", "unknown"]
+        },
+        "protocol": { "$ref": "#/$defs/nullableString" },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "evidenceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "claim", "path", "locator", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Afirmação técnica ou campo do perfil sustentado por esta evidência."
+        },
+        "field": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Caminho do campo no PROFILE.yaml (ex.: language.version, dependencies.internal)."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Caminho do arquivo inspecionado relativo à raiz do workspace INF."
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Localizador pertinente no arquivo (ex.: propriedade XML, chave YAML, classe, método ou seção)."
+        },
+        "commit": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Hash do commit inspecionado, quando disponível."
+        },
+        "inspected_at": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Data/hora da inspeção em formato ISO-8601 (YYYY-MM-DD ou YYYY-MM-DDTHH:MM:SSZ)."
+        },
+        "working_tree_state": {
+          "$ref": "#/$defs/workingTreeState",
+          "description": "Estado da working tree do repositório no momento da coleta da evidência."
+        },
+        "status": { "$ref": "#/$defs/knowledgeStatus" }
+      }
+    },
+    "pendingItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic", "reason", "status"],
+      "properties": {
+        "topic": { "type": "string", "minLength": 1 },
+        "field": { "$ref": "#/$defs/nullableString" },
+        "reason": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/knowledgeStatus" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "domain", "path", "type", "repository"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Identificador canônico da aplicação conforme workspace.yaml (ou 'unknown' no template)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "enum": ["fis", "gal", "unknown"]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Caminho do repositório da aplicação relativo à raiz INF (ex.: projects/fis/fis)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["web", "rest-api", "batch", "mobile", "library", "unknown"]
+        },
+        "repository": {
+          "type": "string",
+          "enum": ["independent", "unknown"]
+        },
+        "summary": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "status"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": ["java", "dart", "unknown"]
+        },
+        "version": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Versão ou restrição de linguagem observada (ex.: 1.8, >=3.7.0-0 <4.0.0, unknown)."
+        },
+        "status": {
+          "$ref": "#/$defs/knowledgeStatus"
+        },
+        "notes": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "frameworks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "items"],
+      "properties": {
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/frameworkEntry" }
+        }
+      }
+    },
+    "build_tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "packaging", "status"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": ["maven", "flutter", "gradle", "unknown"]
+        },
+        "version": { "$ref": "#/$defs/nullableString" },
+        "packaging": { "$ref": "#/$defs/nullableString" },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "observed_version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source", "status"],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Versão observada da aplicação (não confundir com versão de SDK/framework)."
+        },
+        "source": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Arquivo/propriedade onde a versão da aplicação foi observada (ex.: pom.xml#project.version, pubspec.yaml#version)."
+        },
+        "status": { "$ref": "#/$defs/knowledgeStatus" }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["multi_module", "status", "items"],
+      "properties": {
+        "multi_module": { "$ref": "#/$defs/nullableBoolean" },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/moduleEntry" }
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["style", "layers", "patterns", "entrypoints", "status"],
+      "properties": {
+        "style": { "$ref": "#/$defs/nullableString" },
+        "layers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "patterns": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "entrypoints": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "state_management": { "$ref": "#/$defs/nullableString" },
+        "navigation": { "$ref": "#/$defs/nullableString" },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "internal", "external"],
+      "properties": {
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "internal": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dependencyEntry" }
+        },
+        "external": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dependencyEntry" }
+        }
+      }
+    },
+    "consumers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "items"],
+      "properties": {
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/consumerEntry" }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "server_or_target", "sdk_constraints", "status"],
+      "properties": {
+        "platform": { "$ref": "#/$defs/nullableString" },
+        "server_or_target": { "$ref": "#/$defs/nullableString" },
+        "sdk_constraints": { "$ref": "#/$defs/nullableString" },
+        "fvm_version": { "$ref": "#/$defs/nullableString" },
+        "context_root": { "$ref": "#/$defs/nullableString" },
+        "environments": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "persistence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["databases", "orm_or_driver", "local_storage", "offline_first", "synchronization", "status"],
+      "properties": {
+        "databases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "orm_or_driver": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "local_storage": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "offline_first": { "$ref": "#/$defs/nullableBoolean" },
+        "synchronization": { "$ref": "#/$defs/nullableString" },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authentication", "authorization", "sensitive_data_policy", "status"],
+      "properties": {
+        "authentication": { "$ref": "#/$defs/nullableString" },
+        "authorization": { "$ref": "#/$defs/nullableString" },
+        "sensitive_data_policy": {
+          "type": "string",
+          "description": "Declaração explícita de sanitização (ex.: nenhuma credencial ou segredo registrado)."
+        },
+        "observations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": { "$ref": "#/$defs/knowledgeStatus" }
+      }
+    },
+    "build_and_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build_commands", "test_frameworks", "test_commands", "profiles_or_flavors", "ci_cd", "status"],
+      "properties": {
+        "build_commands": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "test_frameworks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "test_commands": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "profiles_or_flavors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ci_cd": { "$ref": "#/$defs/nullableString" },
+        "status": { "$ref": "#/$defs/knowledgeStatus" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discovery_state",
+        "human_review_state",
+        "schema_validation_state",
+        "freshness_state",
+        "working_tree_state",
+        "inspected_at",
+        "commit"
+      ],
+      "properties": {
+        "discovery_state": { "$ref": "#/$defs/discoveryState" },
+        "human_review_state": { "$ref": "#/$defs/humanReviewState" },
+        "schema_validation_state": { "$ref": "#/$defs/schemaValidationState" },
+        "freshness_state": { "$ref": "#/$defs/freshnessState" },
+        "working_tree_state": { "$ref": "#/$defs/workingTreeState" },
+        "inspected_at": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Data/hora da inspeção em ISO-8601 (null antes da descoberta)."
+        },
+        "commit": {
+          "$ref": "#/$defs/nullableString",
+          "description": "Hash do commit Git inspecionado no repositório da aplicação (null se indisponível)."
+        },
+        "branch": { "$ref": "#/$defs/nullableString" },
+        "discovered_with": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Skills utilizadas na descoberta."
+        },
+        "reviewed_at": { "$ref": "#/$defs/nullableString" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidenceEntry" },
+      "description": "Lista de evidências verificáveis que sustentam os fatos registrados neste perfil."
+    },
+    "pending_information": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pendingItem" },
+      "description": "Lacunas explicitamente registradas que ainda exigem verificação."
+    }
+  }
+}

@@ -1,0 +1,246 @@
+schema_version: 1
+
+metadata:
+  harness_version: "0.2.0"
+  status: released
+  description: >
+    Índice declarativo do Context Repository do INF Harness.
+    Referencia contextos globais, de domínio e de aplicação para suportar
+    carregamento progressivo sem duplicar o catálogo de dependências
+    mantido em workspace.yaml. Mantém separação semântica de estados (REF-004).
+
+path_conventions:
+  workspace_root: "."
+  context_root: ".harness/context"
+  notes: >
+    Entradas sob 'base: workspace_root' usam caminhos relativos à raiz do
+    workspace INF. Entradas sob 'base: context_root' usam caminhos relativos
+    a '.harness/context/'. O grafo completo de dependências permanece
+    centralizado exclusivamente em 'workspace.yaml'.
+
+schemas:
+  base: context_root
+  project_profile: schemas/project-profile.schema.json
+
+templates:
+  base: context_root
+  profile: templates/PROFILE.yaml
+  agents: templates/AGENTS.md
+  architecture: templates/ARCHITECTURE.md
+  conventions: templates/CONVENTIONS.md
+  integrations: templates/INTEGRATIONS.md
+  build_and_test: templates/BUILD-AND-TEST.md
+
+global:
+  base: workspace_root
+  always_load:
+    - AGENTS.md
+    - workspace.yaml
+    - .harness/config.yaml
+  core_docs:
+    - docs/ARCHITECTURE.md
+    - docs/DEPENDENCIES.md
+  on_demand_docs:
+    - docs/BUSINESS-DOMAIN.md
+    - docs/INTEGRATIONS.md
+    - docs/GLOSSARY.md
+    - docs/adr/ADR-0001-centralized-harness.md
+    - docs/adr/ADR-0002-context-management.md
+    - docs/adr/ADR-0003-local-harness-coexistence.md
+    - docs/findings/README.md
+    - docs/findings/TECHNICAL-FINDINGS.md
+    - docs/findings/SECURITY.md
+  rules:
+    - .harness/rules/security.md
+    - .harness/rules/git.md
+    - .harness/rules/cross-project.md
+    - .harness/rules/context-quality.md
+
+domains:
+  fis:
+    name: Fiscalização Inteligente Seletiva
+    instructions:
+      base: workspace_root
+      path: projects/fis/AGENTS.md
+    projects:
+      - fis
+      - fis-service
+      - fis-batch
+      - eon
+
+  gal:
+    name: Gestão de Apreensões e Liberações
+    instructions:
+      base: workspace_root
+      path: projects/gal/AGENTS.md
+    projects:
+      - gal-common
+      - gal-service
+      - gal-web
+      - gal-batch
+      - gal-mobile
+
+projects:
+  base: context_root
+  entries:
+    - id: fis
+      domain: fis
+      repository_path:
+        base: workspace_root
+        path: projects/fis/fis
+      context_dir: projects/fis
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/fis/PROFILE.yaml
+      documents:
+        agents: projects/fis/AGENTS.md
+        architecture: projects/fis/ARCHITECTURE.md
+        conventions: projects/fis/CONVENTIONS.md
+        integrations: projects/fis/INTEGRATIONS.md
+        build_and_test: projects/fis/BUILD-AND-TEST.md
+
+    - id: fis-service
+      domain: fis
+      repository_path:
+        base: workspace_root
+        path: projects/fis/fis-service
+      context_dir: projects/fis-service
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/fis-service/PROFILE.yaml
+      documents:
+        agents: projects/fis-service/AGENTS.md
+        architecture: projects/fis-service/ARCHITECTURE.md
+        conventions: projects/fis-service/CONVENTIONS.md
+        integrations: projects/fis-service/INTEGRATIONS.md
+        build_and_test: projects/fis-service/BUILD-AND-TEST.md
+
+    - id: fis-batch
+      domain: fis
+      repository_path:
+        base: workspace_root
+        path: projects/fis/fis-batch
+      context_dir: projects/fis-batch
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/fis-batch/PROFILE.yaml
+      documents:
+        agents: projects/fis-batch/AGENTS.md
+        architecture: projects/fis-batch/ARCHITECTURE.md
+        conventions: projects/fis-batch/CONVENTIONS.md
+        integrations: projects/fis-batch/INTEGRATIONS.md
+        build_and_test: projects/fis-batch/BUILD-AND-TEST.md
+
+    - id: eon
+      domain: fis
+      repository_path:
+        base: workspace_root
+        path: projects/fis/eon
+      context_dir: projects/eon
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/eon/PROFILE.yaml
+      documents:
+        agents: projects/eon/AGENTS.md
+        architecture: projects/eon/ARCHITECTURE.md
+        conventions: projects/eon/CONVENTIONS.md
+        integrations: projects/eon/INTEGRATIONS.md
+        build_and_test: projects/eon/BUILD-AND-TEST.md
+
+    - id: gal-common
+      domain: gal
+      repository_path:
+        base: workspace_root
+        path: projects/gal/fis-infotransito-common
+      context_dir: projects/gal-common
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/gal-common/PROFILE.yaml
+      documents:
+        agents: projects/gal-common/AGENTS.md
+        architecture: projects/gal-common/ARCHITECTURE.md
+        conventions: projects/gal-common/CONVENTIONS.md
+        integrations: projects/gal-common/INTEGRATIONS.md
+        build_and_test: projects/gal-common/BUILD-AND-TEST.md
+
+    - id: gal-service
+      domain: gal
+      repository_path:
+        base: workspace_root
+        path: projects/gal/fis-infotransito-service
+      context_dir: projects/gal-service
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/gal-service/PROFILE.yaml
+      documents:
+        agents: projects/gal-service/AGENTS.md
+        architecture: projects/gal-service/ARCHITECTURE.md
+        conventions: projects/gal-service/CONVENTIONS.md
+        integrations: projects/gal-service/INTEGRATIONS.md
+        build_and_test: projects/gal-service/BUILD-AND-TEST.md
+
+    - id: gal-web
+      domain: gal
+      repository_path:
+        base: workspace_root
+        path: projects/gal/fis-infotransito-web
+      context_dir: projects/gal-web
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/gal-web/PROFILE.yaml
+      documents:
+        agents: projects/gal-web/AGENTS.md
+        architecture: projects/gal-web/ARCHITECTURE.md
+        conventions: projects/gal-web/CONVENTIONS.md
+        integrations: projects/gal-web/INTEGRATIONS.md
+        build_and_test: projects/gal-web/BUILD-AND-TEST.md
+
+    - id: gal-batch
+      domain: gal
+      repository_path:
+        base: workspace_root
+        path: projects/gal/fis-infotransito-batch
+      context_dir: projects/gal-batch
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/gal-batch/PROFILE.yaml
+      documents:
+        agents: projects/gal-batch/AGENTS.md
+        architecture: projects/gal-batch/ARCHITECTURE.md
+        conventions: projects/gal-batch/CONVENTIONS.md
+        integrations: projects/gal-batch/INTEGRATIONS.md
+        build_and_test: projects/gal-batch/BUILD-AND-TEST.md
+
+    - id: gal-mobile
+      domain: gal
+      repository_path:
+        base: workspace_root
+        path: projects/gal/fis-infotransito-mobile
+      context_dir: projects/gal-mobile
+      discovery_state: completed
+      human_review_state: approved
+      schema_validation_state: passed
+      freshness_state: current
+      profile: projects/gal-mobile/PROFILE.yaml
+      documents:
+        agents: projects/gal-mobile/AGENTS.md
+        architecture: projects/gal-mobile/ARCHITECTURE.md
+        conventions: projects/gal-mobile/CONVENTIONS.md
+        integrations: projects/gal-mobile/INTEGRATIONS.md
+        build_and_test: projects/gal-mobile/BUILD-AND-TEST.md

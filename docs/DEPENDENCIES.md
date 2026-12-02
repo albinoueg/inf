@@ -107,12 +107,10 @@ Avaliar:
 
 ## 7. Status
 
-Dependências de compilação Maven e integrações REST
-internas verificadas estaticamente na versão 0.1.1
-do INF Harness.
+Dependências de compilação Maven, integrações REST internas e dependências de persistência reconciliadas na versão **0.2.0** do INF Harness (9 de 9 aplicações descobertas e validadas no Context Repository em `.harness/context/projects/`).
 
-Pendente de levantamento detalhado:
+Pendente de verificação contínua ou externa:
 
-- Dependências de banco de dados (schemas e tabelas compartilhadas).
-- Contratos REST detalhados (endpoints, payloads e autenticação).
-- Integrações externas fora do workspace INF.
+- Decisão humana sobre o pinning de versão `fis:2.4.9` no `fis-batch` frente a `fis:2.4.12` (`TF-001` / `TF-015`).
+- Validação campo a campo de payloads DTO em runtime por endpoint quando houver alterações de contrato.
+- Contratos detalhados de serviços externos fora do workspace INF (ex.: `eon-service`, Portal SEFAZ, WSO2, ONE).

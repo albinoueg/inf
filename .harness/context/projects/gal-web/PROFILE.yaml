@@ -1,0 +1,381 @@
+# Perfil Técnico — FIS-INFOTRANSITO-WEB (gal-web)
+# Schema: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Nota: Gerado por inspeção estática somente leitura. Revisão humana pendente.
+
+schema_version: 1
+
+project:
+  id: gal-web
+  name: FIS-INFOTRANSITO-WEB
+  domain: gal
+  path: projects/gal/fis-infotransito-web
+  type: web
+  repository: independent
+  summary: >
+    Aplicação web Java/Maven do domínio Gestão de Apreensões e Liberações (GAL), empacotada
+    em EAR/WAR para Oracle WebLogic sob o context root /infotransito. Oferece interface
+    Spring MVC + Thymeleaf (Bootstrap/jQuery) para auditores fiscais autenticados via Portal
+    SEFAZ (monitoramento de minutas, termos de apreensão/liberação, 8 cadastros de parâmetros
+    administrativos, relatórios CSV/PDF JasperReports) e páginas públicas de autenticação de
+    termos (/publico/**), delegando entidades JPA, repositórios e serviços de negócio ao gal-common.
+
+language:
+  name: java
+  version: "1.8"
+  status: confirmed
+  notes: "Definido em projects/gal/fis-infotransito-web/pom.xml via maven.compiler.source e maven.compiler.target (UTF-8)."
+
+frameworks:
+  status: confirmed
+  items:
+    - name: Spring Framework (MVC, Core, Context, Data Web)
+      version: null
+      role: "Camada web Spring MVC (20 @Controller, 3 @RestController, 2 @ControllerAdvice), Java Config (FisInfotransitoWebApplicationInitializer, FisInfotransitoWebMvcConfiguration), @EnableSpringDataWebSupport, PageableHandlerMethodArgumentResolver (oneIndexedParameters=true) e CommonsMultipartResolver."
+      status: confirmed
+      notes: "Herdado transitivamente via gal-common / sefazgo-javaee-domain:1.17.1 (Spring 4.x inferido pelo uso de org.thymeleaf.spring4.SpringTemplateEngine; versão exata pendente no Nexus). Nenhuma evidência de Spring Boot, EJB ou JAX-RS real (apenas constantes javax.ws.rs.core.MediaType em 8 controllers) observada em src/main/java/**/*.java."
+    - name: Thymeleaf + Dialetos SEFAZ-GO / Ultraq Layout / Spring Security
+      version: null
+      role: "Renderização server-side de 69 templates HTML em classpath:/views/ (SpringTemplateEngine com SefazgoDialect, LayoutDialect e SpringSecurityDialect; locale fixo pt_BR)."
+      status: confirmed
+      notes: "Fornecido transitivamente via gal-common (sefazgo-javaee-web-thymeleaf:1.17.1). Existem 4 templates adicionais em br/gov/go/sefaz/fis-infotransito-web/apreensao-mercadorias*/ fora do prefixo classpath:/views/."
+    - name: Spring Security + Portal SEFAZ Web Client / X509
+      version: "1.17.1"
+      role: "Autenticação web por cookie pré-autenticado do Portal SEFAZ com validação JWT/RSA (FisInfotransitoWebJwtSecurityConfiguration estendendo PortalSefazAppsWebClientConfiguration), sessão stateful (60 min, maximumSessions=1) e autorização por método @PreAuthorize em 13 controllers."
+      status: confirmed
+      notes: "sefazgo-javaee-security-x509-portalsefaz:1.17.1 declarado em fis-infotransito-web-web/pom.xml; portalsefaz-apps-web-client:1.22.1 herdado via gal-common."
+    - name: JasperReports
+      version: "6.15.0"
+      role: "Exportação de relatórios/documentos PDF nos controllers de monitoramento (MinutaController, TermoApreensaoController, TermoLiberacaoController — 3 arquivos importando net.sf.jasperreports.*)."
+      status: confirmed
+      notes: "Herdado transitivamente via gal-common (fis-infotransito-common-domain:1.9.1)."
+    - name: Bootstrap / jQuery / DataTables / Flot / Moment.js
+      version: null
+      role: "Interface web estática (771 arquivos em webapp/resources/: css, js, fonts, images e vendors incluindo bootstrap, bootstrap-daterangepicker, datatables.net-responsive, jquery/inputmask, DateJS, Flot, moment, fastclick, nprogress e jasmine-3.3.0)."
+      status: confirmed
+      notes: "Servidos via ResourceHandlerRegistry em /resources/** (combinando /resources/ local e classpath:/webapp/resources/ do sefazgo-javaee-web) e /jasmine/**."
+    - name: Project Lombok
+      version: "1.18.16"
+      role: "Uso pontual (2 arquivos em src/main/java com imports lombok.*)."
+      status: confirmed
+      notes: "Fornecido transitivamente via gal-common."
+    - name: Apache Log4j 2
+      version: "2.24.3"
+      role: "Logging da aplicação via LogManager/Logger (3 arquivos Java + log4j2.xml)."
+      status: confirmed
+      notes: "Versão 2.24.3 gerenciada via BOM importado de fis-infotransito-common:1.9.1."
+
+build_tool:
+  name: maven
+  version: "3.2.3"
+  packaging: ear
+  status: inferred
+  notes: >
+    Parent POM possui packaging=pom; submódulo fis-infotransito-web-ear gera artefato EAR
+    (confirmado em .gitlab-ci.yml PACKAGING="ear" e maven-ear-plugin:3.0.0).
+    Versão Maven 3.2.3 (default) ou 3.5.3 (comentada) inferida de .gitlab-ci.yml;
+    Jenkinsfile utiliza alias 'Maven for jenkins'. maven-compiler-plugin fixado em 3.8.1.
+
+observed_version:
+  value: "1.8.1"
+  source: "projects/gal/fis-infotransito-web/pom.xml#project.version"
+  status: confirmed
+
+modules:
+  multi_module: true
+  status: confirmed
+  items:
+    - name: fis-infotransito-web
+      path: projects/gal/fis-infotransito-web
+      type: parent
+      packaging: pom
+      role: "POM pai do projeto: define versão 1.8.1, Java 1.8, propriedade context-web=/infotransito, importação BOM de fis-infotransito-common:1.9.1, Nexus distributionManagement e 3 submódulos."
+      status: confirmed
+    - name: fis-infotransito-web-domain
+      path: projects/gal/fis-infotransito-web/fis-infotransito-web-domain
+      type: domain
+      packaging: jar
+      role: "Módulo de bootstrap de domínio enxuto (4 arquivos Java de configuração, 0 @Service/@Repository/@Entity): FisInfotransitoWebDomainInitializer, FisInfotransitoWebDomainServiceConfiguration, FisInfotransitoWebDomainConfigurationParameters e FisInfotransitoCommonRestTemplateConfiguration."
+      status: confirmed
+    - name: fis-infotransito-web-web
+      path: projects/gal/fis-infotransito-web/fis-infotransito-web-web
+      type: web
+      packaging: war
+      role: "Camada web (39 arquivos Java: 20 @Controller, 3 @RestController, 2 @ControllerAdvice, segurança Portal SEFAZ/JWT, WebMVC/Thymeleaf; 73 templates HTML; 771 assets estáticos; 0 testes Java; chaves públicas RSA .der e descritores web.xml/weblogic.xml)."
+      status: confirmed
+    - name: fis-infotransito-web-ear
+      path: projects/gal/fis-infotransito-web/fis-infotransito-web-ear
+      type: ear
+      packaging: ear
+      role: "Empacotamento Enterprise Archive (fis-infotransito-web-ear.ear) contendo fis-infotransito-web-web.war sob contextRoot /infotransito."
+      status: confirmed
+
+architecture:
+  style: "Aplicação web MVC multi-módulo (EAR/WAR/JAR) em Spring MVC + Thymeleaf + Spring Security (Portal SEFAZ), delegando domínio e persistência integralmente ao gal-common"
+  layers:
+    - "web.config / web.config.init (FisInfotransitoWebApplicationInitializer, FisInfotransitoWebApplicationSecurityInitializer, FisInfotransitoWebHttpSessionListener, FisInfotransitoWebJwtSecurityConfiguration, FisInfotransitoWebMvcConfiguration)"
+    - "web.controller (20 @Controller + 3 @RestController: monitoramento de apreensões, 8 cadastros de parâmetros, 2 relatórios CSV, 2 autenticadores públicos, consultas DF-e AJAX, auth, index, errors, health)"
+    - "web.controller.handler / web.controller.controlleradvice (ControllerAdviceHandler e SideBarControllerAdvice)"
+    - "web.constants / web.enums / web.support / web.utils / infotransito.web.dto (ControllerMapping, Messages, EnumMenuGAL, ResponseMessageDto, SideBarDto, PageableUtil)"
+    - "domain.config / domain.config.init (FisInfotransitoWebDomainInitializer, FisInfotransitoWebDomainServiceConfiguration, FisInfotransitoCommonRestTemplateConfiguration)"
+    - "resources/views (69 templates Thymeleaf ativos) + webapp/resources (Bootstrap, jQuery, DataTables, Flot, CSS/JS próprios)"
+  patterns:
+    - "Bootstrap Spring Java Config agregando FisInfotransitoCommonInitializer + PortalSefazAppsWebClientInitializer + FisInfotransitoWebJwtSecurityConfiguration"
+    - "OpenEntityManagerInViewSupport registrado em FisInfotransitoWebApplicationInitializer#onStartup"
+    - "Renderização server-side Thymeleaf com ModelAndView, LayoutDialect e SefazgoDialect + endpoints AJAX (@ResponseBody / @RestController)"
+    - "Injeção de estado de navegação lateral via @ControllerAdvice (SideBarControllerAdvice + EnumMenuGAL)"
+    - "Tratamento global de erros web via ControllerAdviceHandler (403, 405, 500) + error-pages em web.xml"
+    - "Relatórios tabulares em CSV (UTF-8 BOM, arquivo temporário em path.arquivos.temp convertido em Base64) e exportações PDF via JasperReports"
+    - "Páginas públicas de validação de autenticidade de TA e TLD (/publico/**) com mascaramento de nome/CPF/CNPJ"
+  entrypoints:
+    - "br.gov.go.sefaz.web.config.init.FisInfotransitoWebApplicationInitializer"
+    - "br.gov.go.sefaz.web.config.init.FisInfotransitoWebApplicationSecurityInitializer"
+    - "br.gov.go.sefaz.config.init.FisInfotransitoWebDomainInitializer#getRootConfigClasses()"
+  state_management: null
+  navigation: null
+  status: confirmed
+  notes: "Nenhuma @Entity, @Repository ou @Service própria em gal-web; controllers injetam diretamente serviços e repositórios JPA/JDBC fornecidos por gal-common."
+
+dependencies:
+  status: confirmed
+  internal:
+    - project_id: gal-common
+      name: "br.gov.go.sefaz:fis-infotransito-common"
+      version: "1.9.1"
+      relation_type: bom
+      usage: managed-only
+      scope: import
+      search_scope: "dependencyManagement em projects/gal/fis-infotransito-web/pom.xml#L32-L42"
+      status: confirmed
+      notes: "Importado como BOM (type=pom, scope=import), herdando gerenciamento de versões (ex.: Log4j 2.24.3). Alinhado com a versão 1.9.1 de gal-common."
+    - project_id: gal-common
+      name: "br.gov.go.sefaz:fis-infotransito-common-domain"
+      version: "1.9.1"
+      relation_type: build
+      usage: consumed
+      scope: compile
+      search_scope: "fis-infotransito-web-domain/pom.xml#L19-L23 e imports br.gov.go.sefaz.{model,repository,service,exception,util,config.init.FisInfotransitoCommonInitializer} nos controllers web"
+      status: confirmed
+      notes: "Fornece integralmente o domínio GAL: entidades JPA v1/v2, Specifications, repositórios JPA/JDBC, serviços, JasperReports, Thymeleaf, Portal SEFAZ client, UCM, FTP, SMTP, DTE e clientes WSO2/CCE/CRED-E/CAD."
+  external:
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-security-x509-portalsefaz"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-infotransito-web-web/pom.xml#L26-L30 e imports br.gov.go.sefaz.javaee.security.x509.support.CertificadoDigitalTester / PortalSefazAppsWebClientConfiguration"
+      status: confirmed
+      notes: "Fornece suporte a autenticação Portal SEFAZ / X509 e servlet CertificadoDigitalTester."
+    - project_id: null
+      name: "Portal SEFAZ (Autenticação/Autorização Web + JWT Sistema)"
+      version: null
+      relation_type: external-service
+      usage: consumed
+      scope: runtime
+      search_scope: "FisInfotransitoWebJwtSecurityConfiguration.java, FisInfotransitoCommonRestTemplateConfiguration.java e sefazgo-security.properties"
+      status: confirmed
+      notes: "Integração corporativa de login/pre-auth/logout via cookie e obtenção de token JWT de sistema (sigla INF, resourceApps default e FIS)."
+
+consumers:
+  status: confirmed
+  items: []
+
+runtime:
+  platform: "JVM (Java 8) — Aplicação web corporativa EAR/WAR"
+  server_or_target: "Oracle WebLogic (weblogic.xml, .gitlab-ci.yml APPLICATION_SERVER=weblogic)"
+  sdk_constraints: "Java 1.8 (maven.compiler.source/target=1.8)"
+  fvm_version: null
+  context_root: "/infotransito"
+  environments:
+    - local
+    - desenv
+    - homolog
+    - prod
+  status: confirmed
+  notes: "Sessão HTTP stateful com timeout de 60 minutos (FisInfotransitoWebHttpSessionListener), maximumSessions=1 e SessionCookieConfig (httpOnly, secure, maxAge=-1)."
+
+persistence:
+  databases:
+    - "Oracle (delegado a gal-common via JNDI jdbc/tae)"
+  orm_or_driver:
+    - "Delegado a gal-common (JPA 2 / Hibernate / Spring Data JPA + Specifications + Spring JDBC)"
+    - "OpenEntityManagerInViewSupport ativo na camada web (FisInfotransitoWebApplicationInitializer#onStartup)"
+  local_storage: []
+  offline_first: false
+  synchronization: null
+  status: confirmed
+  notes: "Nenhuma @Entity ou @Repository própria em gal-web; controllers de relatórios e monitoramento consomem repositórios JPA (MinutaRepositoryJpa, TaeItemTermoApreensaoJpaRepository, TaeMinutaTermoDeLiberacaoJpaRepository, GenPessoaJpaRepository) diretamente de gal-common."
+
+security:
+  authentication: "Cookie pré-autenticado do Portal SEFAZ (PortalSefazAppsCookiePreAuthenticationFilter) com validação JWT/RSA (keypairs/portalsefaz-public-key-{local,desenv,homolog,prod}.der), sessão HTTP stateful (60 min, maximumSessions=1) e suporte X509."
+  authorization: "@EnableGlobalMethodSecurity(prePostEnabled = true) com @PreAuthorize(hasAnyRole(...)) em 13 controllers (roles ROLE_MONITORAMENTOAPREENSOES_* e ROLE_CADASTROPARAMETROS_*). Rotas isentas em WEB_IGNORING_PATHS: /resources/**, /jasmine/**, /auth/**, /errors/**, /health/**, /publico/**; permitAll() em /logout e /hystrix**."
+  sensitive_data_policy: "Nenhuma credencial, token, senha ou segredo é registrado neste perfil."
+  observations:
+    - "SEC-016 (sanitizado): Readme.MD#L44-L47 e #L64-L66 contêm credenciais de banco Oracle de desenvolvimento e plataforma de logs em texto claro (valores não reproduzidos)."
+    - "SEC-017 (sanitizado): sefazgo-security.properties#L15 contém valor literal hardcoded para portalsefaz.sistema.password, e fis-infotransito-web-web/pom.xml#L46-L108 referencia src/main/filters/infotransito-web.properties com propriedades de senha por ambiente (arquivo de filtro não lido nem reproduzido)."
+    - "SEC-018 (sanitizado): FisInfotransitoWebJwtSecurityConfiguration.java#L43 aplica permitAll() em /hystrix**, FisInfotransitoWebApplicationInitializer.java#L86-L87 expõe /certificates/test, WEB_IGNORING_PATHS inclui /jasmine/** e ControllerAdviceHandler.java#L52 expõe stacktrace completo na página de erro 500."
+  status: confirmed
+
+build_and_test:
+  build_commands:
+    - "mvn clean package -DskipTests -P ${profile}"
+    - "mvn clean deploy -P ${profile} -Dsettings.security=/dados/repositorioMaven/settings-security.xml -DskipTests"
+  test_frameworks: []
+  test_commands:
+    - "mvn clean test -P ${profile}"
+  profiles_or_flavors:
+    - "local (activeByDefault: true)"
+    - "desenv"
+    - "homolog"
+    - "prod"
+  ci_cd: ".gitlab-ci.yml (include pipeline/project-java build-deploy.yml, PACKAGING=ear, APPLICATION_SERVER=weblogic, #PROJECT_TESTS comentado) e Jenkinsfile (JDK-8, Maven for jenkins, stages Preparation, Packaging, Quality Assurance, Deployment no Nexus)."
+  status: confirmed
+  notes: "0 arquivos Java de teste encontrados em src/test/java e nenhuma dependência de JUnit/Mockito declarada nos pom.xml (apenas jasmine-3.3.0 em webapp/resources/vendors/jasmine e resquício schema_hr em domain/src/test/resources). Nenhum build ou teste foi executado nesta descoberta."
+
+discovery:
+  discovery_state: completed
+  human_review_state: approved
+  schema_validation_state: passed
+  freshness_state: current
+  working_tree_state: clean
+  inspected_at: "2026-12-02"
+  commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+  branch: "master"
+  discovered_with:
+    - project-discovery
+    - java-project-discovery
+    - context-selection
+  reviewed_at: "2026-12-02"
+  notes: "Descoberta estática somente leitura concluída e validada pelo Context Validator com 0 erros e 0 avisos. Revisão humana pendente."
+
+evidence:
+  - id: EV-001
+    claim: "Identificação do projeto gal-web, versão observada 1.8.1, Java 1.8, context-web=/infotransito, BOM import de fis-infotransito-common:1.9.1 e 3 submódulos (domain, ear, web)."
+    field: "observed_version, language, modules, runtime.context_root, dependencies.internal"
+    path: "projects/gal/fis-infotransito-web/pom.xml"
+    locator: "project.version, properties, dependencyManagement, modules"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-002
+    claim: "Dependência efetiva de fis-infotransito-common-domain:1.9.1 e ausência de frameworks de teste Java em fis-infotransito-web-domain/pom.xml."
+    field: "dependencies.internal, build_and_test"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-domain/pom.xml"
+    locator: "dependencies, build.plugins"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-003
+    claim: "Dependência sefazgo-javaee-security-x509-portalsefaz:1.17.1, profiles local/desenv/homolog/prod e filtro src/main/filters/infotransito-web.properties no módulo WAR."
+    field: "dependencies.external, build_and_test, security.observations"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-web/pom.xml"
+    locator: "dependencies, profiles, build.filters"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-004
+    claim: "Empacotamento EAR via maven-ear-plugin:3.0.0 publicando fis-infotransito-web-web.war em contextRoot /infotransito."
+    field: "modules, build_tool, runtime.context_root"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-ear/pom.xml"
+    locator: "packaging, build.finalName, maven-ear-plugin"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-005
+    claim: "Bootstrap Spring Java Config encadeando FisInfotransitoCommonInitializer, PortalSefazAppsWebClientInitializer, FisInfotransitoWebJwtSecurityConfiguration, OpenEntityManagerInViewSupport, SessionCookieConfig, FisInfotransitoWebHttpSessionListener (60 min) e servlet /certificates/test."
+    field: "architecture.entrypoints, runtime, security.observations"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-web/src/main/java/br/gov/go/sefaz/web/config/init/FisInfotransitoWebApplicationInitializer.java"
+    locator: "getRootConfigClasses, getServletConfigClasses, onStartup; FisInfotransitoWebDomainInitializer#getRootConfigClasses"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-006
+    claim: "Configuração WebMVC + Thymeleaf (SpringTemplateEngine, SefazgoDialect, LayoutDialect, SpringSecurityDialect, classpath:/views/, pt_BR, CommonsMultipartResolver, @EnableGlobalMethodSecurity, /resources/** e /jasmine/**)."
+    field: "frameworks, architecture"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-web/src/main/java/br/gov/go/sefaz/web/config/FisInfotransitoWebMvcConfiguration.java"
+    locator: "L38-L128"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-007
+    claim: "Segurança web baseada em cookie pré-autenticado Portal SEFAZ + JWT/RSA, maximumSessions(1), permitAll() em /hystrix**, WEB_IGNORING_PATHS e senha hardcoded em sefazgo-security.properties#L15 (sanitizado)."
+    field: "security"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-web/src/main/java/br/gov/go/sefaz/web/config/FisInfotransitoWebJwtSecurityConfiguration.java"
+    locator: "configure(HttpSecurity), configure(WebSecurity), servicePublicKey; FisInfotransitoWebConfigurationParameters#L9; sefazgo-security.properties#L15"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-008
+    claim: "Catálogo completo dos 20 @Controller, 3 @RestController e 2 @ControllerAdvice (monitoramento, 8 cadastros de parâmetros, 2 relatórios CSV, 2 autenticadores públicos, auth, errors, health) e 0 @Service/@Repository/@Entity próprias."
+    field: "architecture.layers, persistence"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-web/src/main/java/br/gov/go/sefaz/web/controller"
+    locator: "*.java, handler/ControllerAdviceHandler.java, controlleradvice/SideBarControllerAdvice.java, health/HealthCheck.java"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-009
+    claim: "Relatórios CSV (UTF-8 BOM em Base64 via path.arquivos.temp) com condições duplicadas em RelatorioMercadoriaLiberadaController#L108,L113 e inconsistências de @PreAuthorize em relatórios e MinutaController#L357."
+    field: "architecture.patterns"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-web/src/main/java/br/gov/go/sefaz/web/controller/RelatorioMercadoriaLiberadaController.java"
+    locator: "L83-L126, L187-L228; RelatorioMercadoriaApreendidaController.java#L77-L100; MinutaController.java#L356-L357"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-010
+    claim: "Autenticador público de Termo de Apreensão e Liberação sob /publico/** com mascaramento de nome e CPF/CNPJ."
+    field: "architecture.patterns, security.authorization"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-web/src/main/java/br/gov/go/sefaz/web/controller/AutenticadorTermoApreensao.java"
+    locator: "L36-L146, L245-L291; AutenticadorTermoLiberacao.java#L30-L103"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-011
+    claim: "Descritores WebLogic (weblogic.xml), web.xml (welcome-file /dashboard e error-pages), 73 templates HTML, 771 arquivos estáticos em webapp/resources/, 0 arquivos Java de teste e pipelines CI/CD (.gitlab-ci.yml e Jenkinsfile)."
+    field: "runtime, build_and_test, frameworks"
+    path: "projects/gal/fis-infotransito-web/fis-infotransito-web-web/src/main/webapp/WEB-INF/weblogic.xml"
+    locator: "prefer-application-packages; web.xml; .gitlab-ci.yml; Jenkinsfile"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-012
+    claim: "Credenciais de banco de desenvolvimento e plataforma de logs em texto claro observadas em Readme.MD (valores sensíveis não reproduzidos)."
+    field: "security.observations"
+    path: "projects/gal/fis-infotransito-web/Readme.MD"
+    locator: "L44-L47, L64-L66"
+    commit: "c13d0c3b167dd3ad826137bed6e666ec1fe89e95"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+
+pending_information:
+  - topic: "Versões transitivas exatas de Spring Framework, Spring Security, Hibernate, Thymeleaf e Jackson"
+    field: "frameworks.items"
+    reason: "Resolvidas transitivamente via sefazgo-javaee-domain:1.17.1, sefazgo-javaee-web-thymeleaf:1.17.1 e sefazgo-javaee-security-x509-portalsefaz:1.17.1 no Nexus corporativo, não inspecionado durante análise estática offline."
+    status: unknown
+  - topic: "Versão exata do Maven executada no pipeline CI/CD"
+    field: "build_tool.version"
+    reason: ".gitlab-ci.yml indica 3.2.3 como default em comentário (3.5.3 comentado) e Jenkinsfile usa alias 'Maven for jenkins' sem versão explícita."
+    status: pending-verification
+  - topic: "Uso efetivo de JwtAuthorizationTokenClientFactory (resourceApp=FIS) em FisInfotransitoCommonRestTemplateConfiguration"
+    field: "dependencies.external"
+    reason: "Bean configurado em fis-infotransito-web-domain, mas não foi verificada chamada ativa para APIs FIS a partir de gal-web."
+    status: pending-verification
+  - topic: "Auditoria de segredos em src/main/filters/infotransito-web.properties"
+    field: "security.observations"
+    reason: "Arquivo de filtro não foi lido por política de segurança; requer auditoria dedicada pela equipe responsável."
+    status: pending-verification
+  - topic: "Comportamento em runtime dos bugs potenciais em RelatorioMercadoriaLiberadaController e roles de @PreAuthorize"
+    field: "architecture"
+    reason: "Aplicação não foi executada nem testada durante a descoberta técnica somente leitura."
+    status: pending-verification

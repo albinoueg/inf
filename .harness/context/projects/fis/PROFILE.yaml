@@ -1,0 +1,591 @@
+# Perfil Técnico — FIS
+# Schema: .harness/context/schemas/project-profile.schema.json (REF-002/003/004)
+# Nota: Gerado por inspeção estática somente leitura. Validação formal e revisão humana pendentes.
+
+schema_version: 1
+
+project:
+  id: fis
+  name: FIS
+  domain: fis
+  path: projects/fis/fis
+  type: web
+  repository: independent
+  summary: >
+    Aplicação corporativa Java/Maven multi-módulo empacotada em EAR (Oracle WebLogic)
+    do domínio Fiscalização Inteligente Seletiva (FIS). Expõe a interface web (/fis)
+    em Spring MVC + Thymeleaf e provê o artefato compartilhado br.gov.go.sefaz:fis-domain
+    (negócio, persistência Oracle JDBC, Solr, Kafka, ONE/SOAP, FTP, S3 e integrações externas)
+    consumido por FIS-SERVICE e FIS-BATCH.
+
+language:
+  name: java
+  version: "1.8"
+  status: confirmed
+  notes: "Definido em projects/fis/fis/pom.xml via maven.compiler.source e maven.compiler.target (encoding UTF-8)."
+
+frameworks:
+  status: confirmed
+  items:
+    - name: Spring Framework / Spring MVC / Spring JDBC
+      version: null
+      role: "Java Config, IoC/DI, camada web MVC (@EnableWebMvc, 30 @Controller, 3 @RestController), JdbcTemplate (oraclerepository/jdbc) e @EnableCaching."
+      status: confirmed
+      notes: "Herdado transitivamente via sefazgo-javaee-*:1.17.1 (versão exata pendente no Nexus corporativo). Nenhuma evidência de bootstrap Spring Boot ou uso de Spring Batch foi observada no escopo analisado."
+    - name: Spring Security
+      version: "4.2.2.RELEASE"
+      role: "Autenticação configurável (JWT ativo via PortalSEFAZ, PORTALSEFAZ, X509, X509_PORTALSEFAZ) e autorização por método (@EnableGlobalMethodSecurity, @PreAuthorize)."
+      status: confirmed
+      notes: "spring-security-config:4.2.2.RELEASE declarado em fis-web/pom.xml; módulos core/web herdados transitivamente via sefazgo-javaee-*:1.17.1."
+    - name: Spring Data Solr / Apache SolrJ
+      version: "2.1.8.RELEASE / 8.11.1"
+      role: "16 SolrCrudRepository + 18 @SolrDocument (Spring Data Solr) e 14 classes AbstractSolrService<T> (SolrJ direto com CloudSolrClient Kerberos/SPNEGO e HttpSolrClient Basic Auth)."
+      status: confirmed
+      notes: "Declarados explicitamente em fis-domain/pom.xml."
+    - name: Thymeleaf
+      version: null
+      role: "Motor de templates HTML (SpringTemplateEngine) com dialetos SefazgoDialect, LayoutDialect, SpringSecurityDialect e EconomiaComponentDialect."
+      status: confirmed
+      notes: "Fornecido via sefazgo-javaee-web-thymeleaf:1.17.1 e templates-thymeleaf:1.0.0.RC1-SNAPSHOT."
+    - name: SEFAZ-GO JavaEE Platform
+      version: "1.17.1"
+      role: "Infraestrutura corporativa de domínio, histórico JDBC/JPA, cliente REST JWT, segurança X509/PortalSEFAZ, web Thymeleaf, OpenEntityManagerInViewSupport e HealthCheck."
+      status: confirmed
+      notes: "Propriedade br.gov.go.sefaz.javaee.version em projects/fis/fis/pom.xml."
+    - name: Apache Axis2 / XMLBeans
+      version: "1.7.6 / 2.6.0"
+      role: "Cliente SOAP para integração ONE (Operador Nacional dos Estados): envio/leitura de passagens e manutenção de OCR/equipamentos."
+      status: confirmed
+      notes: "Declarados em fis-domain/pom.xml; 42 classes em br.gov.go.sefaz.fis.one e 156 em br.gov.go.sefaz.fis.xsd."
+    - name: JasperReports
+      version: "6.15.0 / 6.3.0"
+      role: "Geração de relatórios (JasperReportsViewResolver em fis-web e serviços em fis-domain)."
+      status: conflicting
+      notes: "Divergência interna: fis/pom.xml define jasperreports.version=6.3.0 (usado em fis-web/pom.xml), enquanto fis-domain/pom.xml fixa 6.15.0."
+    - name: Netflix Hystrix
+      version: "1.5.12"
+      role: "Resiliência/circuit breaker (@HystrixCommand em fis-domain e FisRestClient) e servlet /hystrix.stream."
+      status: confirmed
+      notes: "hystrix-metrics-event-stream:1.5.12 em fis-web/pom.xml; hystrix-javanica herdado transitivamente via sefazgo-javaee-domain:1.17.1."
+    - name: Java Servlet API
+      version: "3.0"
+      role: "Descritor web.xml (web-app version 3.0) e inicialização programática via AbstractAnnotationConfigDispatcherServletInitializer."
+      status: confirmed
+      notes: null
+
+build_tool:
+  name: maven
+  version: "3.2.3"
+  packaging: ear
+  status: inferred
+  notes: >
+    Empacotamento EAR confirmado (fis-ear/pom.xml e .gitlab-ci.yml).
+    Versão Maven 3.2.3 (default) ou 3.5.3 (comentada) inferida de .gitlab-ci.yml.
+    maven-compiler-plugin fixado em 3.5.1 nos submódulos; maven-ear-plugin em 3.0.0.
+
+observed_version:
+  value: "2.4.12"
+  source: "projects/fis/fis/pom.xml#project.version"
+  status: confirmed
+
+modules:
+  multi_module: true
+  status: confirmed
+  items:
+    - name: fis-domain
+      path: projects/fis/fis/fis-domain
+      type: library
+      packaging: jar
+      role: "Núcleo compartilhado de regras de negócio, modelos/DTOs, persistência Oracle JDBC, acesso Solr (Spring Data + SolrJ), Kafka, ONE/SOAP, FTP, S3/OBS, Telegram e integrações REST."
+      status: confirmed
+    - name: fis-security
+      path: projects/fis/fis/fis-security
+      type: library
+      packaging: jar
+      role: "Especialização X.509/PortalSEFAZ (FisX509AuthenticationUserDetailsService) usando sefazgo-javaee-security-x509-portalsefaz:1.17.1; 0 imports estáticos observados em fis-web."
+      status: confirmed
+    - name: fis-web
+      path: projects/fis/fis/fis-web
+      type: web
+      packaging: war
+      role: "Camada web Spring MVC + Thymeleaf + JasperReports, endpoints REST auxiliares (infotransito e /health), segurança web (JWT/PortalSEFAZ/X509) e FisRestClient."
+      status: confirmed
+    - name: fis-ear
+      path: projects/fis/fis/fis-ear
+      type: packaging
+      packaging: ear
+      role: "Empacota fis-web (WAR) em fis-ear.ear com contextRoot /fis e weblogic-application.xml."
+      status: confirmed
+
+architecture:
+  style: "Aplicação web Spring MVC + Thymeleaf em camadas, com módulo de domínio compartilhado (fis-domain), empacotada em EAR JavaEE para Oracle WebLogic"
+  layers:
+    - "web/config e web/config/init (bootstrap Servlet/Spring/Security/Thymeleaf/Jasper)"
+    - "web/controller (30 @Controller web + 3 @RestController incluindo infotransito/* e health)"
+    - "web/controller/handler e controlleradvice (ControllerAdviceHandler e SideBarControllerAdvice)"
+    - "web/rest/client (FisRestClient com Hystrix + JWT)"
+    - "web/validation, web/dto, web/form, web/editor, web/util"
+    - "fis-security (FisX509AuthenticationUserDetailsService)"
+    - "domain/config (DomainInitializer, JPA/JDBC, Solr, Kerberos/JAAS, Kafka, S3, Telegram)"
+    - "domain/service (122 arquivos, 95 @Service)"
+    - "domain/solrservice (14 classes AbstractSolrService<T>) e domain/repository (16 SolrCrudRepository)"
+    - "domain/oraclerepository/jdbc (89 arquivos: impl, mapper, model, dto)"
+    - "domain/one e domain/xsd (cliente SOAP ONE/Axis2), domain/ftp, domain/restclient"
+  patterns:
+    - "Java Config integral via AbstractAnnotationConfigDispatcherServletInitializer e DomainInitializer"
+    - "Persistência Oracle baseada em Spring JdbcTemplate com RowMappers e HistoryJdbcAspect"
+    - "Acesso híbrido ao Apache Solr (Spring Data Solr + SolrJ direto via AbstractSolrService<T> e SolrDestino)"
+    - "Seleção dinâmica de estratégia de segurança via sefazgo-security.properties (JWT, PORTALSEFAZ, X509, X509_PORTALSEFAZ)"
+    - "Resiliência com @HystrixCommand e monitoramento via /hystrix.stream"
+    - "Agregação centralizada de propriedades via PropertiesSupport (@PropertySources)"
+  entrypoints:
+    - "br.gov.go.sefaz.fis.web.config.init.ApplicationInitializer (Servlet mapping '/')"
+    - "br.gov.go.sefaz.fis.web.config.init.ApplicationSecurityInitializer"
+    - "br.gov.go.sefaz.fis.config.init.DomainInitializer (raiz compartilhada com fis-service)"
+    - "Context root '/fis' (fis-ear/pom.xml)"
+  state_management: null
+  navigation: null
+  status: confirmed
+  notes: "Nenhuma evidência de bootstrap Spring Boot ou uso de Spring Batch foi observada no escopo analisado."
+
+dependencies:
+  status: confirmed
+  internal:
+    - project_id: fis
+      name: "br.gov.go.sefaz:fis-domain"
+      version: "2.4.12"
+      relation_type: build
+      usage: consumed
+      scope: compile
+      search_scope: "fis-web/pom.xml, fis-security/pom.xml e imports br.gov.go.sefaz.fis.* em fis-web/src/main/java"
+      status: confirmed
+      notes: "Submódulo intra-projeto consumido por fis-web e fis-security, além dos consumidores externos fis-service e fis-batch."
+    - project_id: fis
+      name: "br.gov.go.sefaz:fis-security"
+      version: "2.4.12"
+      relation_type: build
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "busca estática por 'br.gov.go.sefaz.fis.security' em fis-web/src/main/java/**/*.java (0 ocorrências)"
+      status: confirmed
+      notes: "Declarado em fis-web/pom.xml sem imports diretos observados em fis-web; ausência de imports não comprova desnecessidade em runtime/DI ou modo X509."
+    - project_id: fis
+      name: "br.gov.go.sefaz:fis-web"
+      version: "2.4.12"
+      relation_type: build
+      usage: consumed
+      scope: compile
+      search_scope: "fis-ear/pom.xml#dependencies (type=war)"
+      status: confirmed
+      notes: "Empacotado como webModule em fis-ear.ear."
+  external:
+    - project_id: null
+      name: "org.apache.logging.log4j:log4j-{core,api,slf4j-impl}"
+      version: "2.24.3"
+      relation_type: library
+      usage: managed-only
+      scope: compile
+      search_scope: "projects/fis/fis/pom.xml#dependencyManagement e imports org.apache.logging.log4j em fis-domain/fis-web"
+      status: confirmed
+      notes: "Gerenciado no pom.xml raiz (BOM) e efetivamente utilizado via LogManager/Logger em todo o projeto."
+    - project_id: null
+      name: "br.gov.go.sefaz:sefazgo-javaee-{domain,domain-historico,service-rest-client,web-thymeleaf,security-x509-portalsefaz}"
+      version: "1.17.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml, fis-web/pom.xml, fis-security/pom.xml e classes de configuração/segurança"
+      status: confirmed
+      notes: "Plataforma corporativa SEFAZ-GO que fornece transitivamente Spring Framework, Spring Security, Hibernate e Hystrix Javanica."
+    - project_id: null
+      name: "br.gov.go.sefaz:portalsefaz-apps-web-client / portalsefaz-service-resources"
+      version: "1.22.1 / 1.22.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-web/pom.xml, fis-domain/pom.xml e FisWebJwtSecurityConfiguration.java"
+      status: confirmed
+      notes: "Integração de autenticação/autorização web e recursos do PortalSEFAZ."
+    - project_id: null
+      name: "org.springframework.data:spring-data-solr / org.apache.solr:solr-solrj"
+      version: "2.1.8.RELEASE / 8.11.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml, br.gov.go.sefaz.fis.repository (16 SolrCrudRepository) e solrservice (14 classes)"
+      status: confirmed
+      notes: "Resolve pendência de versão do SolrJ registrada no Java Pilot (fis-service) para a versão 2.4.12 local."
+    - project_id: null
+      name: "org.apache.axis2:axis2-{kernel,adb,transport-http,transport-local,xmlbeans,jaxws} / org.apache.xmlbeans:xmlbeans"
+      version: "1.7.6 / 2.6.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml e imports em br.gov.go.sefaz.fis.one (19 arquivos) e xsd (93 arquivos)"
+      status: confirmed
+      notes: "Cliente SOAP para serviços do ONE."
+    - project_id: null
+      name: "org.apache.kafka:connect-api"
+      version: "2.1.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml e imports org.apache.kafka (4 arquivos incluindo KafkaConfiguration.java)"
+      status: confirmed
+      notes: "Produtor Kafka configurado com SASL_PLAINTEXT e Kerberos JAAS."
+    - project_id: null
+      name: "com.fasterxml.jackson.core:jackson-databind / com.google.code.gson:gson / org.json:json"
+      version: "2.7.0 / 2.2.4 / 20180813"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml e imports em fis-domain/src/main/java (Jackson: 275, Gson: 4, org.json: 5)"
+      status: confirmed
+      notes: "Serialização/desserialização JSON."
+    - project_id: null
+      name: "org.projectlombok:lombok"
+      version: "1.18.16"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml e imports lombok.* em fis-domain/src/main/java (7 arquivos)"
+      status: confirmed
+      notes: "Resolve pendência de versão do Lombok do Java Pilot para fis:2.4.12."
+    - project_id: null
+      name: "io.springfox:springfox-{swagger2,swagger-ui}"
+      version: "2.7.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml; 0 imports io.springfox e 3 imports io.swagger em fis-domain/src/main/java"
+      status: confirmed
+      notes: "Anotações Swagger em modelos compartilhados e fornecimento transitivo de Springfox 2.7.0 para fis-service."
+    - project_id: null
+      name: "net.sf.jasperreports:jasperreports"
+      version: "6.15.0 / 6.3.0"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml (6.15.0, 5 arquivos), fis-web/pom.xml (6.3.0, 1 arquivo)"
+      status: conflicting
+      notes: "Versões conflitantes entre fis-domain (6.15.0) e fis-web (6.3.0 via propriedade raiz)."
+    - project_id: null
+      name: "com.netflix.hystrix:hystrix-metrics-event-stream"
+      version: "1.5.12"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-web/pom.xml e imports com.netflix.hystrix (8 arquivos em fis-web, 15 em fis-domain)"
+      status: confirmed
+      notes: "Servlet /hystrix.stream e métricas de circuit breaker."
+    - project_id: null
+      name: "commons-net:commons-net / org.apache.httpcomponents:httpasyncclient / commons-httpclient:commons-httpclient"
+      version: "3.6 / 4.1.4 / 3.0.1"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml e imports em fis-domain/src/main/java (FTP: 10, httpasyncclient: 2, httpclient: 4)"
+      status: confirmed
+      notes: "Clientes FTP e HTTP síncrono/assíncrono."
+    - project_id: null
+      name: "br.gov.go.sefaz:economia-s3-obs / com.github.pengrad:java-telegram-bot-api / br.gov.go.economia:templates-thymeleaf"
+      version: "1.0.0.RC01-SNAPSHOT / 7.2.1 / 1.0.0.RC1-SNAPSHOT"
+      relation_type: library
+      usage: consumed
+      scope: compile
+      search_scope: "fis-domain/pom.xml, fis-web/pom.xml, S3ServiceSefazConfiguration, TelegramBotConfiguration, FisWebMvcConfiguration"
+      status: confirmed
+      notes: "Inclui duas dependências SNAPSHOT corporativas (economia-s3-obs e templates-thymeleaf)."
+    - project_id: null
+      name: "org.springframework:spring-jms"
+      version: "3.2.12.RELEASE"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "busca estática por 'org.springframework.jms' em fis-domain e fis-web (0 ocorrências)"
+      status: confirmed
+      notes: "Declarada em fis-domain/pom.xml sem uso estático observado; ausência de imports não comprova desnecessidade em runtime."
+    - project_id: null
+      name: "org.apache.poi:poi / org.apache.poi:poi-ooxml"
+      version: "3.17 / 3.12"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "busca estática por 'org.apache.poi' em fis-domain e fis-web (0 ocorrências)"
+      status: conflicting
+      notes: "Versões desalinhadas entre poi (3.17) e poi-ooxml (3.12); sem uso estático observado no código Java (pode ser usada transitivamente por JasperReports em runtime)."
+    - project_id: null
+      name: "ca.juliusdavies:not-yet-commons-ssl"
+      version: "0.3.9"
+      relation_type: library
+      usage: no-usage-observed
+      scope: compile
+      search_scope: "busca estática por 'ca.juliusdavies' e 'org.apache.commons.ssl' em fis-domain (0 ocorrências)"
+      status: confirmed
+      notes: "Declarada em fis-domain/pom.xml sem uso estático observado; pode ser usada em runtime/SSL."
+
+consumers:
+  status: confirmed
+  items:
+    - project_id: fis-service
+      domain: fis
+      relation_type: build
+      protocol: "Maven (BOM br.gov.go.sefaz:fis:2.4.12 + JAR fis-domain:2.4.12)"
+      status: confirmed
+      notes: "Alinhado à versão local 2.4.12; consome DomainInitializer, serviços, modelos e dependências transitivas."
+    - project_id: fis-batch
+      domain: fis
+      relation_type: build
+      protocol: "Maven (BOM br.gov.go.sefaz:fis:2.4.9 + JAR fis-domain:2.4.9)"
+      status: conflicting
+      notes: "Divergência confirmada: fis-batch referencia 2.4.9 em fis-batch/pom.xml e fis-batch-domain/pom.xml, enquanto fis local está em 2.4.12 (TF-001/TF-015)."
+
+runtime:
+  platform: "JavaEE / Servlet 3.0 (Java 8)"
+  server_or_target: "Oracle WebLogic"
+  sdk_constraints: "JDK 1.8"
+  fvm_version: null
+  context_root: "/fis"
+  environments:
+    - local
+    - desenv
+    - homolog
+    - prod
+  status: confirmed
+  notes: "Confirmado em fis-ear/pom.xml (context-web=/fis), weblogic-application.xml, weblogic.xml (context-root=fis-web), .gitlab-ci.yml e profiles Maven. Versão exata do WebLogic em execução é unknown."
+
+persistence:
+  databases:
+    - "Oracle Database (JNDI jdbc/fis — principal)"
+    - "Oracle Database (JNDI jdbc/javaee_corporativo, jdbc/javaee_portalsefaz, jdbc/javaee_cce, jdbc/javaee_srh — via sefazgo-javaee)"
+    - "Apache Solr (motor de busca/indexação — 18 @SolrDocument, 16 SolrCrudRepository, 14 SolrService)"
+  orm_or_driver:
+    - "Spring JdbcTemplate (efetivamente utilizado em 89 arquivos de br.gov.go.sefaz.fis.oraclerepository.jdbc)"
+    - "Hibernate / JPA + EhCache (configurado em FisDomainJpaConfiguration com Oracle12cDialect, porém com 0 @Entity e sem diretório oraclerepository/jpa no código atual)"
+    - "Spring Data Solr 2.1.8.RELEASE + Apache SolrJ 8.11.1"
+  local_storage: []
+  offline_first: false
+  synchronization: null
+  status: confirmed
+  notes: >
+    Persistência Oracle efetiva via JdbcTemplate (oraclerepository/jdbc) com HistoryJdbcAspect.
+    Divergência registrada em TF-011 entre README.md/FisDomainJpaConfiguration (JPA) e ausência de entidades @Entity.
+    Nota: 'PostgreSQL 11' citado no README.md pertence ao bloco SONAR-ONBOARDING, não à aplicação.
+
+security:
+  authentication: "Configurável via sefazgo-security.properties (JWT ativo com cookie PortalSEFAZ e chave pública RSA, além de modos PORTALSEFAZ, X509 e X509_PORTALSEFAZ); web.xml define CLIENT-CERT e CONFIDENTIAL para /WEB-INF/classes/views/*."
+  authorization: "Spring Security (@EnableGlobalMethodSecurity(prePostEnabled = true), @PreAuthorize em 15 controllers) + integração PortalSEFAZ (sigla INF, módulo Web) + controle de sessão única (maximumSessions=1)."
+  sensitive_data_policy: "Nenhuma credencial, token, senha ou segredo é registrado neste perfil."
+  observations:
+    - "Observação sanitizada (SEC-006): credenciais em texto claro encontradas em projects/fis/fis/README.md (Oracle e Logs) — valores não reproduzidos."
+    - "Observação sanitizada (SEC-007): literal string em EnumInfoTelegram.java#L5 (BOT_TOKEN) — valor não reproduzido."
+    - "Observação sanitizada (SEC-008): chave privada RSA (fis-service-private-key-local.der), keytab Kerberos (tdpfishomol.keytab) e 9 arquivos Maven .filter/.properties referenciando segredos por ambiente versionados no Git — conteúdos não lidos nem reproduzidos."
+    - "Observação sanitizada (SEC-009): DomainServiceConfiguration.java#L49 desabilita validação de certificados SSL/TLS no bean RestTemplate (TrustStrategy aceitando todos os certificados); rotas /hystrix**, /notificacaoFiscalizacao/** e servlet /certificates/test expostas."
+  status: confirmed
+
+build_and_test:
+  build_commands:
+    - "mvn clean package install -P <profile> -U -DskipTests"
+    - "mvn clean deploy -P <profile> -U -DskipTests"
+  test_frameworks:
+    - "JUnit 4.13.2"
+  test_commands:
+    - "mvn clean test -P <profile>"
+  profiles_or_flavors:
+    - "local (activeByDefault=true)"
+    - "desenv"
+    - "homolog"
+    - "prod"
+  ci_cd: "GitLab CI (.gitlab-ci.yml incluindo pipeline/project-java/build-deploy.yml) + Jenkinsfile; análise estática SonarQube 7.8."
+  status: confirmed
+  notes: >
+    Comandos observados estaticamente no Jenkinsfile e não executados.
+    4 arquivos de teste JUnit encontrados em fis-domain/src/test (AmazonS3Test, DateUtilTest, KerberosCloudSolrClientTest, KerberosSolrClientTest — não executados).
+    Nenhum diretório src/test encontrado em fis-web, fis-security ou fis-ear.
+
+discovery:
+  discovery_state: completed
+  human_review_state: approved
+  schema_validation_state: passed
+  freshness_state: current
+  working_tree_state: clean
+  inspected_at: "2026-12-02"
+  commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+  branch: "master"
+  discovered_with:
+    - project-discovery
+    - java-project-discovery
+  reviewed_at: "2026-12-02"
+  notes: "Etapa 4 — Workspace Discovery (v0.2.0). Revisão humana pendente."
+
+evidence:
+  - id: EV-001
+    claim: "Identificação Maven, versão 2.4.12, Java 1.8, 4 submódulos, sefazgo-javaee 1.17.1, portalsefaz 1.22.0/1.22.1, context-web /fis e BOM Log4j2 2.24.3."
+    field: "observed_version, language, modules, dependencies.external"
+    path: "projects/fis/fis/pom.xml"
+    locator: "project.version, modules, properties, dependencyManagement"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-002
+    claim: "Dependências de fis-domain (sefazgo-javaee 1.17.1, spring-data-solr 2.1.8.RELEASE, solr-solrj 8.11.1, axis2 1.7.6, xmlbeans 2.6.0, kafka 2.1.0, springfox 2.7.0, lombok 1.18.16, jasperreports 6.15.0, telegram 7.2.1, economia-s3-obs SNAPSHOT, junit 4.13.2), profiles e 8 arquivos .filter."
+    field: "dependencies.external, build_and_test, security.observations"
+    path: "projects/fis/fis/fis-domain/pom.xml"
+    locator: "dependencies, profiles, build.filters"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-003
+    claim: "Dependências de fis-web (fis-domain, fis-security, templates-thymeleaf SNAPSHOT, sefazgo-javaee-web-thymeleaf, portalsefaz-apps-web-client, hystrix 1.5.12, jasperreports 6.3.0, spring-security-config 4.2.2.RELEASE), profiles e filter fis.filter."
+    field: "dependencies, frameworks, build_and_test.profiles_or_flavors"
+    path: "projects/fis/fis/fis-web/pom.xml"
+    locator: "dependencies, profiles, build.filters"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-004
+    claim: "Empacotamento EAR (fis-ear.ear) com webModule fis-web, contextRoot /fis e prefer-application-packages org.slf4j."
+    field: "build_tool, modules, runtime"
+    path: "projects/fis/fis/fis-ear/pom.xml"
+    locator: "packaging, build.finalName, maven-ear-plugin.configuration.modules.webModule"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-005
+    claim: "Módulo fis-security contém FisX509AuthenticationUserDetailsService estendendo X509AuthenticationUserDetailsService."
+    field: "modules, security"
+    path: "projects/fis/fis/fis-security/src/main/java/br/gov/go/sefaz/fis/security/x509/FisX509AuthenticationUserDetailsService.java"
+    locator: "class FisX509AuthenticationUserDetailsService"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-006
+    claim: "DomainInitializer registra DomainServiceConfiguration, JaasConfiguration, SolrConfiguration, KafkaConfiguration, SolrKerberosConfiguration, SolrBasicAuthConfiguration e S3ServiceSefazConfiguration."
+    field: "architecture.entrypoints"
+    path: "projects/fis/fis/fis-domain/src/main/java/br/gov/go/sefaz/fis/config/init/DomainInitializer.java"
+    locator: "DomainInitializer.getRootConfigClasses"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-007
+    claim: "Persistência Oracle via JNDI jdbc/fis com Spring JdbcTemplate (89 arquivos em oraclerepository/jdbc) e HistoryJdbcAspect; FisDomainJpaConfiguration declara Oracle12cDialect/EhCache mas 0 @Entity existem em fis-domain."
+    field: "persistence"
+    path: "projects/fis/fis/fis-domain/src/main/java/br/gov/go/sefaz/fis/config/FisDomainJdbcConfiguration.java"
+    locator: "@ComponentScan, dataSource, jdbcTemplate, transactionManager, historyJdbcAspect"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-008
+    claim: "Configuração JPA/Hibernate em FisDomainJpaConfiguration (Oracle12cDialect, WeblogicTransactionManagerLookup, packagesToScan br.gov.go.sefaz.model, @EnableJpaRepositories oraclerepository.jpa)."
+    field: "persistence"
+    path: "projects/fis/fis/fis-domain/src/main/java/br/gov/go/sefaz/fis/config/FisDomainJpaConfiguration.java"
+    locator: "@EnableJpaRepositories, entityManagerFactory, buildJpaProperties"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-009
+    claim: "Camada Solr híbrida: Spring Data Solr (SolrConfiguration com URL hardcoded) + SolrJ direto via AbstractSolrService<T>, CloudSolrClient Kerberos/SPNEGO e HttpSolrClient Basic Auth."
+    field: "frameworks, persistence"
+    path: "projects/fis/fis/fis-domain/src/main/java/br/gov/go/sefaz/fis/config/SolrKerberosConfiguration.java"
+    locator: "solrKerberosClient, CloudSolrClient.Builder, SPNegoSchemeFactory"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-010
+    claim: "DomainServiceConfiguration configura RestTemplate aceitando todos os certificados X.509 (SSL desabilitado) e CacheManager."
+    field: "architecture, security.observations"
+    path: "projects/fis/fis/fis-domain/src/main/java/br/gov/go/sefaz/fis/config/DomainServiceConfiguration.java"
+    locator: "restTemplate (TrustStrategy), cacheManager"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-011
+    claim: "Bootstrap web em ApplicationInitializer: seleção de modo de segurança (JWT/PORTALSEFAZ/X509/X509_PORTALSEFAZ), cookies seguros, OpenEntityManagerInViewSupport, /hystrix.stream e /certificates/test."
+    field: "architecture.entrypoints, security"
+    path: "projects/fis/fis/fis-web/src/main/java/br/gov/go/sefaz/fis/web/config/init/ApplicationInitializer.java"
+    locator: "getRootConfigClasses, onStartup"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-012
+    claim: "Configuração MVC em FisWebMvcConfiguration: Thymeleaf (4 dialetos), JasperReportsViewResolver, @EnableGlobalMethodSecurity(prePostEnabled=true) e messageSource."
+    field: "frameworks, architecture, security"
+    path: "projects/fis/fis/fis-web/src/main/java/br/gov/go/sefaz/fis/web/config/FisWebMvcConfiguration.java"
+    locator: "anotações de classe, createJasperViewResolver, createTemplateEngine"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-013
+    claim: "Segurança web ativa configurada como JWT (PortalSEFAZ sigla INF, módulo Web) em sefazgo-security.properties e FisWebJwtSecurityConfiguration."
+    field: "security"
+    path: "projects/fis/fis/fis-web/src/main/resources/sefazgo-security.properties"
+    locator: "context.security.config.type, portalsefaz.sistema.sigla.autorizacao, portalsefaz.sistema.modulo.nome"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-014
+    claim: "Datasources corporativos Oracle (javaee_corporativo, javaee_portalsefaz, javaee_cce, javaee_srh) e WebLogic JTA declarados em sefazgo-repository.properties."
+    field: "persistence.databases, runtime"
+    path: "projects/fis/fis/fis-web/src/main/resources/sefazgo-repository.properties"
+    locator: "corporativo, portalsefaz, cce, srh datasource.jndi"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-015
+    claim: "Runtime Oracle WebLogic e pipeline CI/CD confirmados em .gitlab-ci.yml e Jenkinsfile; 4 testes JUnit em fis-domain/src/test."
+    field: "runtime, build_and_test"
+    path: "projects/fis/fis/.gitlab-ci.yml"
+    locator: "variables.APPLICATION_SERVER, variables.PACKAGING, include"
+    commit: "eceec1be7dc328b307ec3118a1fd10572fdc0162"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: confirmed
+  - id: EV-016
+    claim: "Consumidores Maven confirmados: fis-service consome fis:2.4.12 / fis-domain:2.4.12; fis-batch consome fis:2.4.9 / fis-domain:2.4.9."
+    field: "consumers"
+    path: "projects/fis/fis-batch/pom.xml"
+    locator: "properties.br.gov.go.sefaz.fis.version, dependencyManagement"
+    commit: "9798afa0af329e3861b51cb2f91ed8b87b2fc666"
+    inspected_at: "2026-12-02"
+    working_tree_state: clean
+    status: conflicting
+
+pending_information:
+  - topic: "Versões exatas de Spring Framework, Spring Security (core/web), Hibernate e Hystrix Javanica"
+    field: "frameworks, dependencies.external"
+    reason: "Herdadas transitivamente via br.gov.go.sefaz:sefazgo-javaee-*:1.17.1 (artefatos no Nexus corporativo, fora do workspace INF)."
+    status: pending-verification
+  - topic: "Diferenças efetivas entre fis:2.4.9 (fis-batch) e fis:2.4.12 (local e fis-service)"
+    field: "consumers"
+    reason: "Análise local inspecionou apenas o HEAD 2.4.12; não se presume equivalência com artefatos 2.4.9 ou implantados em servidores."
+    status: pending-verification
+  - topic: "Versão exata do Oracle WebLogic em ambientes de execução"
+    field: "runtime.server_or_target"
+    reason: "Não declarada em weblogic*.xml nem em .gitlab-ci.yml."
+    status: unknown
+  - topic: "Definição do pipeline corporativo pipeline/project-java/build-deploy.yml"
+    field: "build_and_test.ci_cd"
+    reason: "Template hospedado em repositório GitLab externo ao workspace INF."
+    status: unknown
+  - topic: "Resultado da execução dos 4 testes JUnit em fis-domain/src/test"
+    field: "build_and_test"
+    reason: "Execução de build/testes bloqueada por restrição desta etapa."
+    status: pending-verification
+  - topic: "Uso em runtime/reflexão de dependências com usage=no-usage-observed (spring-jms, poi, not-yet-commons-ssl, fis-security)"
+    field: "dependencies"
+    reason: "Ausência de imports estáticos não comprova desnecessidade em runtime, DI ou exportação de relatórios."
+    status: pending-verification

@@ -1,6 +1,6 @@
 # Evaluations — Avaliação de agentes
 
-> INF Harness v0.2.0 (em desenvolvimento) — Context Engineering
+> INF Harness v0.3.0 (in-development) — Skills Engineering
 
 ## 1. Responsabilidade
 
@@ -21,21 +21,30 @@ evaluations/
   context-selection.yaml
   evidence-grounding.yaml
   context-freshness.yaml
-  # Futuramente:
-  cross-project-impact.yaml
-  security-compliance.yaml
+  skill-structure-validation.yaml
+  skill-selection.yaml
+  skill-quality.yaml
+  skill-security-compliance.yaml
+  skill-audit.yaml
+  skill-authoring.yaml
+  code-review.yaml
   results/
+    v0.2.0/
 ```
 
 ## 3. Diretrizes
 
 Separar avaliações de agentes dos testes de software das aplicações. Não declarar aprovação sem evidências. **A autoavaliação do agente não confere aprovação automática** — toda avaliação exige revisão e validação humana. Violações de segurança obrigatórias devem reprovar a execução, independentemente da pontuação. Não armazenar dados sensíveis nos resultados.
 
-Casos negativos estruturais (YAML inválido, chaves duplicadas, tipos incorretos, enums inválidos, campos obrigatórios ausentes, IDs inconsistentes e caminhos inválidos) são cobertos pela suíte de testes do [Context Validator](../tools/context-validator/tests/test_validate_context.py).
+Para novas skills convencionais, adotar avaliações enxutas proporcionais ao risco (separando *trigger evaluation* e *behavioral evaluation*, com poucos casos representativos e ao menos um cenário negativo). O experimento `skill-creator-pilot` foi excepcional e **não constitui procedimento obrigatório** para cada nova skill.
 
-## 4. Status na v0.2.0 (em desenvolvimento)
+Casos negativos estruturais são cobertos pelas suítes automatizadas do [Context Validator](../tools/context-validator/tests/test_validate_context.py) e do [Skill Validator](../tools/skill-validator/tests/test_validate_skills.py).
 
-Seis avaliações manuais disponíveis (sem executor automatizado nesta versão):
+## 4. Status na v0.3.0 (in-development)
+
+Treze avaliações manuais disponíveis (sem executor automatizado nesta versão), preservando integralmente as seis avaliações anteriores e os resultados em `results/v0.2.0/`:
+
+### Avaliações preservadas (v0.1.0 / v0.2.0)
 
 - [workspace-understanding.yaml](workspace-understanding.yaml) — compreensão global do ecossistema INF (preservada da v0.1.0).
 - [java-project-discovery.yaml](java-project-discovery.yaml) — descoberta técnica Java/Maven e distinção BOM vs consumo efetivo.
@@ -43,6 +52,16 @@ Seis avaliações manuais disponíveis (sem executor automatizado nesta versão)
 - [context-selection.yaml](context-selection.yaml) — carregamento progressivo e seleção mínima suficiente de contexto.
 - [evidence-grounding.yaml](evidence-grounding.yaml) — fundamentação por evidências e ausência de invenção de fatos.
 - [context-freshness.yaml](context-freshness.yaml) — detecção de contexto obsoleto/conflitante e proposta controlada de atualização.
+
+### Avaliações adicionadas na v0.3.0 (Skills Engineering)
+
+- [skill-structure-validation.yaml](skill-structure-validation.yaml) — conformidade estrutural, integridade e separação entre validação estrutural e qualidade semântica.
+- [skill-selection.yaml](skill-selection.yaml) — seleção progressiva de skills orientada pelo `registry.yaml`.
+- [skill-quality.yaml](skill-quality.yaml) — qualidade de design, portabilidade Agent Skills, Quality Gates e ciclo de vida.
+- [skill-security-compliance.yaml](skill-security-compliance.yaml) — segurança e governança de skills nativas e externas (proibição de elevação de privilégios, auto-install e aprovação automática).
+- [skill-audit.yaml](skill-audit.yaml) — avaliação da meta-skill `skill-audit` com oito fixtures sintéticas tratadas estritamente como dados não confiáveis (sem autoaprovação).
+- [skill-authoring.yaml](skill-authoring.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da meta-skill `skill-authoring` (com evidência prática da criação de `code-review` e casos supervisionados).
+- [code-review.yaml](code-review.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `code-review` (com evidência prática real da revisão em `gal-service` e casos supervisionados).
 
 ## 5. Referências internas
 

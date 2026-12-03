@@ -3,6 +3,40 @@
 Todas as alterações relevantes na infraestrutura central do **INF Harness**
 e na documentação compartilhada do ecossistema **INF** são registradas neste arquivo.
 
+## [0.3.0] — Skills Engineering (in-development)
+
+### Added (Etapa 1 — Skill Foundation & Hybrid Skills Engineering)
+
+- Catálogo centralizado `.harness/skills/registry.yaml` com estratégia híbrida (`native`, `community`, `adapted`), caminhos relativos à raiz do workspace INF e as seis skills existentes cadastradas como `native`.
+- JSON Schemas Draft 2020-12 em `.harness/skills/_schemas/skill-registry.schema.json` e `.harness/skills/_schemas/skills-lock.schema.json`.
+- Template padronizado `.harness/skills/_templates/SKILL.md` compatível com Agent Skills (`agentskills.io/specification`) e *progressive disclosure*.
+- Infraestrutura de vendoring controlado em `.harness/vendor/` (`README.md`, `skills.lock.yaml` vazio e diretório `skills/`), com registro de seis candidatas para avaliação futura (não instaladas e não aprovadas).
+- Ferramenta `Skill Validator` em Python (`.harness/tools/skill-validator/validate_skills.py`), determinística, somente leitura e offline (*fail-closed*), com verificação de schemas, frontmatter, caminhos, procedência, consistência `registry.yaml` ↔ `skills.lock.yaml` e hash SHA-256.
+- Suíte automatizada `unittest` do `Skill Validator` com fixtures sintéticas em `.harness/tools/skill-validator/tests/test_validate_skills.py`.
+- Regras `.harness/rules/skill-quality.md` e `.harness/rules/external-skills.md`.
+- `docs/adr/ADR-0004-skill-management.md` e `docs/adr/ADR-0005-external-skill-governance.md`.
+- Quatro definições iniciais de avaliação de skills em `.harness/evaluations/` (`skill-structure-validation.yaml`, `skill-selection.yaml`, `skill-quality.yaml`, `skill-security-compliance.yaml`).
+
+### Added (Etapa 2 — External Skill Governance)
+
+- Meta-skill nativa `skill-audit` (`.harness/skills/skill-audit/SKILL.md`, cadastrada em `registry.yaml` como `meta`, `read-only`, `status: draft`, `security_review_state: pending`) para auditoria estática de skills externas e adaptadas tratando conteúdo externo como dado não confiável.
+- Referência sob demanda `.harness/skills/skill-audit/references/audit-criteria.md` com rubrica de 100 pontos (mínimo inicial 85), critérios obrigatórios bloqueantes (Segurança, Licenciamento e Procedência) e ciclo operacional de aquisição em 12 etapas.
+- Template padronizado de relatório de auditoria em `.harness/skills/skill-audit/assets/audit-report-template.md`.
+- Avaliação dedicada `.harness/evaluations/skill-audit.yaml` com oito fixtures sintéticas tratadas estritamente como dados.
+- Priorização formal do Community Skill Pilot (`1. skill-creator`, `2. find-skills`, `3. grill-me`) em `.harness/vendor/README.md`, mantendo `skills.lock.yaml` vazio e nenhuma skill externa instalada.
+
+### Changed
+
+- Configuração global (`AGENTS.md`, `README.md`, `workspace.yaml`, `.harness/config.yaml` e READMEs internos) atualizada para `0.3.0` com status `in-development`, preservando integralmente a infraestrutura de contexto da `v0.2.0` e `runtime_enabled: false`.
+
+### Limitations
+
+- Versão `0.3.0` ainda em desenvolvimento (`in-development`); skills de implementação Java/Flutter e aquisição/avaliação de candidatas externas ocorrerão em etapas posteriores.
+- `.harness/vendor/skills.lock.yaml` permanece vazio (`skills: []`) até aprovação humana de alguma skill externa.
+- Runtime próprio, memória operacional, workflows automáticos e integrações externas permanecem desabilitados.
+
+---
+
 ## [0.2.0] — Context Engineering
 
 ### Added

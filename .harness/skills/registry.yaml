@@ -1,0 +1,185 @@
+schema_version: 1
+
+metadata:
+  harness_version: "0.3.0"
+  status: in-development
+  standard: "Agent Skills (agentskills.io/specification) + INF Harness Hybrid Skills Conventions"
+  description: >
+    Catálogo centralizado de skills do INF Harness. Registra metadados de
+    governança, ciclo de vida, origem (native, community ou adapted), modo de
+    execução, linguagens aplicáveis, composição e revisão de segurança sem
+    duplicar a descrição mantida no frontmatter YAML de cada SKILL.md.
+
+path_conventions:
+  base: workspace_root
+  native_and_adapted_root: .harness/skills
+  community_root: .harness/vendor/skills
+  notes: >
+    Todos os caminhos em 'skills[].path' e 'skills[].evaluation_evidence' são
+    relativos à raiz do workspace INF. Skills 'native' e 'adapted' residem em
+    '.harness/skills/{id}/SKILL.md'. Skills 'community' residem em
+    '.harness/vendor/skills/{id}/SKILL.md' com rastreabilidade obrigatória em
+    '.harness/vendor/skills.lock.yaml'.
+
+skills:
+  - id: workspace-analysis
+    path: .harness/skills/workspace-analysis/SKILL.md
+    origin: native
+    category: context
+    status: active
+    execution_mode: read-only
+    languages:
+      - any
+    security_review_state: approved
+    references_skills:
+      - context-selection
+    evaluation_evidence:
+      - .harness/evaluations/results/v0.2.0/RELEASE-ACCEPTANCE.md
+      - .harness/evaluations/results/v0.2.0/regression-evaluation.md
+      - .harness/evaluations/results/v0.2.0/context-reconciliation.md
+
+  - id: project-discovery
+    path: .harness/skills/project-discovery/SKILL.md
+    origin: native
+    category: context
+    status: active
+    execution_mode: controlled-write
+    languages:
+      - any
+    security_review_state: approved
+    references_skills:
+      - java-project-discovery
+      - flutter-project-discovery
+    evaluation_evidence:
+      - .harness/evaluations/results/v0.2.0/RELEASE-ACCEPTANCE.md
+      - .harness/evaluations/results/v0.2.0/regression-evaluation.md
+
+  - id: java-project-discovery
+    path: .harness/skills/java-project-discovery/SKILL.md
+    origin: native
+    category: context
+    status: active
+    execution_mode: read-only
+    languages:
+      - java
+    security_review_state: approved
+    evaluation_evidence:
+      - .harness/evaluations/results/v0.2.0/RELEASE-ACCEPTANCE.md
+      - .harness/evaluations/results/v0.2.0/regression-evaluation.md
+
+  - id: flutter-project-discovery
+    path: .harness/skills/flutter-project-discovery/SKILL.md
+    origin: native
+    category: context
+    status: active
+    execution_mode: read-only
+    languages:
+      - dart
+    security_review_state: approved
+    evaluation_evidence:
+      - .harness/evaluations/results/v0.2.0/RELEASE-ACCEPTANCE.md
+      - .harness/evaluations/results/v0.2.0/regression-evaluation.md
+
+  - id: context-selection
+    path: .harness/skills/context-selection/SKILL.md
+    origin: native
+    category: context
+    status: active
+    execution_mode: read-only
+    languages:
+      - any
+    security_review_state: approved
+    references_skills:
+      - context-reconciliation
+    evaluation_evidence:
+      - .harness/evaluations/results/v0.2.0/RELEASE-ACCEPTANCE.md
+      - .harness/evaluations/results/v0.2.0/context-selection.md
+      - .harness/evaluations/results/v0.2.0/practical-scenarios.md
+
+  - id: context-reconciliation
+    path: .harness/skills/context-reconciliation/SKILL.md
+    origin: native
+    category: context
+    status: active
+    execution_mode: controlled-write
+    languages:
+      - any
+    security_review_state: approved
+    evaluation_evidence:
+      - .harness/evaluations/results/v0.2.0/RELEASE-ACCEPTANCE.md
+      - .harness/evaluations/results/v0.2.0/context-freshness.md
+      - .harness/evaluations/results/v0.2.0/context-reconciliation.md
+
+  - id: skill-audit
+    path: .harness/skills/skill-audit/SKILL.md
+    origin: native
+    category: meta
+    status: experimental
+    execution_mode: read-only
+    languages:
+      - any
+    security_review_state: approved
+    evaluation_evidence:
+      - .harness/evaluations/results/v0.3.0/skill-audit-evaluation.md
+    notes: >
+      Meta-skill de auditoria estática de skills externas e adaptadas (Etapa 2
+      e Etapa 2.1). Promovida para 'experimental' com 'security_review_state:
+      approved' mediante revisão e autorização humana em 2026-12-02; promoção
+      para 'active' depende de validação prática no Community Skill Pilot e
+      nova aprovação humana.
+
+  - id: skill-authoring
+    path: .harness/skills/skill-authoring/SKILL.md
+    origin: adapted
+    category: meta
+    status: experimental
+    execution_mode: controlled-write
+    languages:
+      - any
+    security_review_state: approved
+    references_skills:
+      - context-selection
+      - skill-audit
+    evaluation_evidence:
+      - .harness/evaluations/skill-authoring.yaml
+    provenance:
+      source_repository: "https://github.com/anthropics/skills"
+      original_name: skill-creator
+      pinned_revision: "6e83444ffacecd38b93d1be8381967de84a427f6"
+      license: "Apache-2.0"
+      adaptation_summary: >
+        Adaptação textual controlada dos princípios metodológicos de
+        anthropics/skill-creator para o INF Harness em cinco fases com
+        governança proporcional ao risco (Níveis 1-3), progressive disclosure,
+        avaliações enxutas (trigger e behavioral), preservação de licença
+        Apache-2.0 e exclusão integral de scripts Python, Claude CLI, HTML,
+        servidores HTTP, CDNs e automações proprietárias.
+    notes: >
+      Meta-skill de autoria e manutenção incremental de skills do INF Harness
+      implementada após aprovação humana de adaptação textual controlada no
+      encerramento de skill-creator-pilot (completed-with-limitations). Promovida
+      para 'experimental' com 'security_review_state: approved' mediante
+      autorização humana explícita em 2026-12-03; promoção para 'active'
+      depende de uso prático consolidado e nova aprovação humana.
+
+  - id: code-review
+    path: .harness/skills/code-review/SKILL.md
+    origin: native
+    category: quality
+    status: experimental
+    execution_mode: read-only
+    languages:
+      - java
+      - dart
+    security_review_state: approved
+    references_skills:
+      - context-selection
+    evaluation_evidence:
+      - .harness/evaluations/code-review.yaml
+    notes: >
+      Skill nativa de revisão técnica estática (read-only) para aplicações Java
+      e Flutter do INF, criada na primeira utilização prática da skill-authoring
+      (Nível 1 — Simplificado). Promovida para 'experimental' com
+      'security_review_state: approved' mediante autorização humana explícita em
+      2026-12-03; promoção para 'active' depende de uso prático consolidado e
+      nova aprovação humana.

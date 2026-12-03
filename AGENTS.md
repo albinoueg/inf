@@ -33,12 +33,16 @@ Consultar sob demanda, conforme a atividade:
 - `docs/BUSINESS-DOMAIN.md`
 - `docs/INTEGRATIONS.md`
 - `docs/GLOSSARY.md`
-- `docs/adr/` (incluindo `ADR-0001`, `ADR-0002` e `ADR-0003` para coexistência com harnesses locais)
+- `docs/adr/` (incluindo `ADR-0001`, `ADR-0002`, `ADR-0003`, `ADR-0004` para gestão de skills e `ADR-0005` para governança de skills externas)
 - `docs/findings/` (achados técnicos e observações sanitizadas de segurança)
 - Perfis e documentos da aplicação em `.harness/context/projects/{project_id}/`
   (quando já descobertos).
+- Catálogo de skills em `.harness/skills/registry.yaml`, template em
+  `.harness/skills/_templates/SKILL.md` e manifesto de vendoring em
+  `.harness/vendor/skills.lock.yaml`.
 - Regras aplicáveis em `.harness/rules/` (incluindo `security.md`, `git.md`,
-  `cross-project.md` e `context-quality.md`).
+  `cross-project.md`, `context-quality.md`, `skill-quality.md` e
+  `external-skills.md`).
 
 Não carregar indiscriminadamente todos os arquivos.
 
@@ -154,14 +158,19 @@ controles de segurança implementados no ambiente.
 
 ## 10. Skills
 
-As skills compartilhadas estão em:
+O INF Harness adota estratégia híbrida de skills (`native`, `community` e
+`adapted`) catalogadas em `.harness/skills/registry.yaml` (com validação
+estrutural pelo `Skill Validator` em `.harness/tools/skill-validator/`):
 
-.harness/skills/
+- Skills `native` e `adapted`: `.harness/skills/`
+- Skills `community` (vendored e aprovadas): `.harness/vendor/skills/`
+  (rastreadas em `.harness/vendor/skills.lock.yaml`)
 
-Utilizar apenas as skills relevantes para a atividade.
-
-Consultar o arquivo SKILL.md correspondente
-antes de aplicar uma skill.
+Seguir `.harness/rules/skill-quality.md` e `.harness/rules/external-skills.md`.
+Utilizar apenas as skills relevantes para a atividade (*progressive disclosure*).
+Consultar o arquivo `SKILL.md` correspondente antes de aplicar uma skill.
+Nenhuma skill pode conceder permissões adicionais nem flexibilizar restrições
+de segurança.
 
 ## 11. Fluxo de trabalho
 

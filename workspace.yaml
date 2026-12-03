@@ -6,10 +6,12 @@ workspace:
   description: Ecossistema de aplicações corporativas INF
 
 harness:
-  version: "0.2.0"
-  status: released
+  version: "0.3.0"
+  status: in-development
   config: .harness/config.yaml
   context_index: .harness/context/index.yaml
+  skills_registry: .harness/skills/registry.yaml
+  skills_lock: .harness/vendor/skills.lock.yaml
 
 domains:
 

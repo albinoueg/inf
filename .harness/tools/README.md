@@ -1,6 +1,6 @@
 # Tools — Ferramentas dos agentes
 
-> INF Harness v0.2.0 (em desenvolvimento) — Context Engineering
+> INF Harness v0.3.0 (in-development) — Skills Engineering
 
 ## 1. Responsabilidade
 
@@ -21,6 +21,12 @@ tools/
     validate_context.py
     tests/
       test_validate_context.py
+  skill-validator/
+    README.md
+    requirements.txt
+    validate_skills.py
+    tests/
+      test_validate_skills.py
   # Estrutura futura:
   filesystem.py
   git.py
@@ -32,9 +38,10 @@ tools/
 
 Validar argumentos, caminhos e limites de execução. Não permitir acesso fora do workspace nem acesso à rede sem autorização. Não instalar dependências automaticamente. Registrar resultados verificáveis sem expor valores sensíveis.
 
-## 4. Status na v0.2.0 (em desenvolvimento)
+## 4. Status na v0.3.0 (in-development)
 
-- **[context-validator](context-validator/README.md)** (REF-001): validador Python estático e offline para o Context Repository (YAML seguro sem chaves duplicadas, JSON Schema Draft 2020-12 sem `$ref` remoto, consistência de IDs, caminhos físicos e evidências).
+- **[context-validator](context-validator/README.md)** (v0.2.0, `REF-001`): validador Python estático e offline para o Context Repository (YAML seguro sem chaves duplicadas, JSON Schema Draft 2020-12 sem `$ref` remoto, consistência de IDs, caminhos físicos e evidências).
+- **[skill-validator](skill-validator/README.md)** (v0.3.0): validador Python determinístico, somente leitura e offline (*fail-closed*) para skills `native`, `community` e `adapted`, validando `registry.yaml`, `skills.lock.yaml`, JSON Schemas Draft 2020-12, frontmatter Agent Skills, referências locais, procedência e integridade SHA-256.
 - O runtime de execução de agentes permanece desativado (`runtime_enabled: false`).
 
 ## 5. Referências internas

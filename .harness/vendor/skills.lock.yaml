@@ -1,0 +1,31 @@
+schema_version: 1
+
+metadata:
+  harness_version: "0.3.0"
+  format: inf-external-skills-lock-v1
+  not_vercel_skills_lock: true
+  description: >
+    Manifesto interno de lock, procedência e integridade de skills externas
+    vendored no INF Harness (.harness/vendor/skills/). Este arquivo é distinto
+    do skills-lock.json utilizado pelo CLI da Vercel (npx skills) e permanece
+    vazio até que alguma skill externa seja adquirida em ambiente isolado,
+    inspecionada, avaliada e aprovada por revisão humana.
+
+integrity:
+  algorithm: sha256
+  canonical_format: >
+    SHA-256 em hexadecimal minúsculo (prefixado por 'sha256:') calculado sobre
+    o manifesto textual UTF-8 ordenado lexicograficamente por caminho relativo
+    POSIX de cada arquivo regular sob 'local_path', no formato
+    '<caminho_relativo_posix>:<sha256_bytes_do_arquivo>\n'.
+  excluded_patterns:
+    - ".git"
+    - "__pycache__"
+    - ".DS_Store"
+  scope_description: >
+    Todos os arquivos regulares dentro do diretório 'local_path' da skill
+    vendored (incluindo SKILL.md e eventuais subdiretórios references/,
+    scripts/ e assets/), excluindo apenas os padrões listados em
+    'excluded_patterns'.
+
+skills: []

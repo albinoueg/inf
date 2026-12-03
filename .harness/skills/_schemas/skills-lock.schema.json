@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inf-harness:schemas:skills-lock:v1",
+  "title": "INF Harness — External Skills Lock Schema",
+  "description": "JSON Schema Draft 2020-12 para validação estrutural do manifesto interno .harness/vendor/skills.lock.yaml (distinto do skills-lock.json do CLI da Vercel).",
+  "$comment": "Verificações semânticas executadas pelo Skill Validator: (1) unicidade de skills[].id e skills[].local_path; (2) existência física de local_path e de local_path/SKILL.md; (3) recálculo determinístico e comparação do hash SHA-256 sobre os arquivos sob local_path quando integrity_hash estiver registrado; (4) consistência bidirecional entre skills.lock.yaml e .harness/skills/registry.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metadata",
+    "integrity",
+    "skills"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "harness_version",
+        "format",
+        "description",
+        "not_vercel_skills_lock"
+      ],
+      "properties": {
+        "harness_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "format": {
+          "type": "string",
+          "const": "inf-external-skills-lock-v1"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "not_vercel_skills_lock": {
+          "type": "boolean",
+          "const": true,
+          "description": "Confirma explicitamente que este manifesto interno não é o skills-lock.json do CLI da Vercel."
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "canonical_format",
+        "excluded_patterns",
+        "scope_description"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "const": "sha256"
+        },
+        "canonical_format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "excluded_patterns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "scope_description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/locked_skill"
+      }
+    }
+  },
+  "$defs": {
+    "skill_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "safe_relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!\\\\)(?![A-Za-z]:)(?!.*\\.\\.(?:/|\\\\|$))[^\\x00]+$"
+    },
+    "locked_skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_repository",
+        "original_name",
+        "pinned_revision",
+        "source_path",
+        "local_path",
+        "integrity_hash",
+        "license",
+        "acquired_at",
+        "review_state"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/skill_id"
+        },
+        "source_repository": {
+          "type": "string",
+          "minLength": 3
+        },
+        "original_name": {
+          "$ref": "#/$defs/skill_id"
+        },
+        "pinned_revision": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128
+        },
+        "source_path": {
+          "$ref": "#/$defs/safe_relative_path"
+        },
+        "local_path": {
+          "type": "string",
+          "pattern": "^\\.harness/vendor/skills/[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "integrity_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "description": "Hash SHA-256 canônico do diretório local_path, ou null apenas enquanto pendente de cálculo em rascunho não aprovado."
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acquired_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "review_state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "in-review",
+            "approved",
+            "rejected",
+            "needs-revalidation"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

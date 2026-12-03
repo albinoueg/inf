@@ -1,6 +1,6 @@
 # INF Harness
 
-Versão: 0.2.0 (em desenvolvimento — Context Engineering)
+Versão: 0.3.0 (in-development — Skills Engineering)
 
 ## Objetivo
 
@@ -18,10 +18,11 @@ do ecossistema INF.
 | hooks | Eventos de execução. |
 | memory | Conhecimento e estado persistente (desativado nesta versão). |
 | policies | Controle de permissões. |
-| rules | Restrições, convenções e regras de qualidade de contexto. |
+| rules | Restrições, convenções, qualidade de contexto, qualidade de skills e governança externa. |
 | sessions | Estado das sessões (desativado nesta versão). |
-| skills | Procedimentos especializados (descoberta, seleção, reconciliação e análise). |
-| tools | Operações disponíveis aos agentes. |
+| skills | Catálogo (`registry.yaml`), schemas, template e skills `native`/`adapted`. |
+| tools | Ferramentas offline de validação (`context-validator`, `skill-validator`). |
+| vendor | Infraestrutura de vendoring controlado e manifesto `skills.lock.yaml` para skills `community`. |
 | workflows | Orquestração de atividades (desativado nesta versão). |
 
 ## Configuração
@@ -31,13 +32,10 @@ de referência do harness.
 
 ## Versão atual
 
-Context Engineering (v0.2.0 — em desenvolvimento, Etapa 1: Infrastructure Setup).
+Skills Engineering (v0.3.0 — `in-development`, Etapa 1: Skill Foundation + Hybrid Skills Engineering).
 
-- O carregamento progressivo, a descoberta técnica, a seleção de contexto e a
-  reconciliação são definidos de forma declarativa e procedural, com revisão
-  humana obrigatória.
+- A infraestrutura de Context Engineering (`v0.2.0`, tag `v0.2.0`) está preservada e ativa com 9 aplicações documentadas e validadas.
+- O carregamento progressivo, o catálogo de skills (`registry.yaml`), a governança híbrida (`native`/`community`/`adapted`) e a validação estrutural operam de forma declarativa e offline, com revisão humana obrigatória.
 - O runtime próprio ainda não está implementado (`runtime_enabled: false`).
-- Memória operacional, workflows automáticos e integrações externas permanecem
-  desativados.
-- As configurações de segurança não representam controles programáticos ativos
-  nesta versão.
+- Memória operacional, workflows automáticos e integrações externas permanecem desativados.
+- As configurações de segurança não representam controles programáticos ativos nesta versão.

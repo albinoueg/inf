@@ -2,9 +2,9 @@ schema_version: 1
 
 harness:
   name: INF Harness
-  version: "0.2.0"
-  status: released
-  stage: context-engineering
+  version: "0.3.0"
+  status: in-development
+  stage: skills-engineering
   runtime_enabled: false
   default_language: pt-BR
 
@@ -61,11 +61,29 @@ context:
   load_relevant_rules: true
   load_relevant_skills: true
 
+skills:
+  standard: agent-skills
+  strategy: hybrid
+  registry: .harness/skills/registry.yaml
+  registry_schema: .harness/skills/_schemas/skill-registry.schema.json
+  lock_file: .harness/vendor/skills.lock.yaml
+  lock_schema: .harness/skills/_schemas/skills-lock.schema.json
+  template: .harness/skills/_templates/SKILL.md
+  native_and_adapted_directory: .harness/skills
+  vendor_directory: .harness/vendor/skills
+  quality_rule: .harness/rules/skill-quality.md
+  external_skills_rule: .harness/rules/external-skills.md
+  validator_tool: .harness/tools/skill-validator/validate_skills.py
+  human_review_required: true
+  auto_install_external: false
+  auto_update_external: false
+
 paths:
   agents: .harness/agents
   context: .harness/context
   rules: .harness/rules
   skills: .harness/skills
+  vendor: .harness/vendor
   workflows: .harness/workflows
   tools: .harness/tools
   hooks: .harness/hooks
@@ -81,6 +99,9 @@ features:
   context_selection: true
   project_discovery: true
   context_reconciliation: true
+  skill_registry: true
+  skill_validation: true
+  hybrid_skills_governance: true
   persistent_memory: false
   automatic_workflows: false
   multi_agent: false

@@ -1,0 +1,8 @@
+# INF Harness — Preservação de integridade de bytes e fins de linha (SA-005 / Etapa 3.1)
+# Mantém normalização LF para scripts shell fora de vendor e garante preservação
+# bit-a-bit (sem conversão de texto, eol, ident, filtros ou encoding) para skills
+# vendored (.harness/vendor/skills/), preservando o SHA-256 original no Skill Validator.
+
+*.sh text eol=lf
+
+.harness/vendor/skills/** -text -eol -ident -filter -working-tree-encoding

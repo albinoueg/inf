@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inf-harness:schemas:skill-registry:v1",
+  "title": "INF Harness — Skill Registry Schema",
+  "description": "JSON Schema Draft 2020-12 para validação estrutural de .harness/skills/registry.yaml na estratégia híbrida (native, community e adapted).",
+  "$comment": "Verificações que dependem de validação semântica (executadas pelo Skill Validator em .harness/tools/skill-validator/validate_skills.py e não garantidas isoladamente pelo JSON Schema): (1) unicidade de skills[].id e de frontmatter.name entre todas as skills; (2) correspondência exata entre skills[].id, nome do diretório da skill e frontmatter.name do SKILL.md; (3) existência física dos arquivos SKILL.md e contenção segura de caminhos sem path traversal; (4) detecção de diretórios de skills não catalogados em .harness/skills/ e .harness/vendor/skills/; (5) integridade referencial de references_skills (destino existente, sem auto-referência e sem ciclos); (6) consistência cruzada entre skills community/adapted no registry.yaml e entradas em .harness/vendor/skills.lock.yaml; (7) verificação criptográfica SHA-256 de integridade de conteúdo para skills vendored com hash registrado; (8) verificação de referências locais explicitamente documentadas no SKILL.md (fora de blocos de código cercados); (9) qualidade semântica das instruções (exige revisão humana e avaliações comportamentais).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metadata",
+    "path_conventions",
+    "skills"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Versão do schema do Skill Registry."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "harness_version",
+        "status",
+        "standard",
+        "description"
+      ],
+      "properties": {
+        "harness_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "in-development",
+            "released",
+            "deprecated"
+          ]
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "path_conventions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "native_and_adapted_root",
+        "community_root",
+        "notes"
+      ],
+      "properties": {
+        "base": {
+          "type": "string",
+          "const": "workspace_root"
+        },
+        "native_and_adapted_root": {
+          "type": "string",
+          "const": ".harness/skills"
+        },
+        "community_root": {
+          "type": "string",
+          "const": ".harness/vendor/skills"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skill_entry"
+      }
+    }
+  },
+  "$defs": {
+    "skill_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Identificador único da skill em kebab-case, compatível com a especificação aberta Agent Skills."
+    },
+    "safe_relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!\\\\)(?![A-Za-z]:)(?!.*\\.\\.(?:/|\\\\|$))[^\\x00]+$",
+      "description": "Caminho relativo seguro à raiz do workspace INF, sem prefixo absoluto nem path traversal."
+    },
+    "provenance_community": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_repository",
+        "original_name",
+        "pinned_revision",
+        "license",
+        "lock_entry_id"
+      ],
+      "properties": {
+        "source_repository": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Repositório de origem (ex.: owner/repo ou URL canônica)."
+        },
+        "original_name": {
+          "$ref": "#/$defs/skill_id"
+        },
+        "pinned_revision": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "description": "Commit SHA ou tag/versão fixada."
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identificador SPDX ou descrição verificada da licença."
+        },
+        "lock_entry_id": {
+          "$ref": "#/$defs/skill_id",
+          "description": "Referência à entrada correspondente em .harness/vendor/skills.lock.yaml."
+        }
+      }
+    },
+    "provenance_adapted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_repository",
+        "original_name",
+        "pinned_revision",
+        "license",
+        "adaptation_summary"
+      ],
+      "properties": {
+        "source_repository": {
+          "type": "string",
+          "minLength": 3
+        },
+        "original_name": {
+          "$ref": "#/$defs/skill_id"
+        },
+        "pinned_revision": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adaptation_summary": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Resumo objetivo das adaptações realizadas para o contexto INF."
+        },
+        "lock_entry_id": {
+          "$ref": "#/$defs/skill_id",
+          "description": "Opcional: entrada correspondente em skills.lock.yaml caso a cópia base permaneça vendored."
+        }
+      }
+    },
+    "skill_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path",
+        "origin",
+        "category",
+        "status",
+        "execution_mode",
+        "languages",
+        "security_review_state"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/skill_id"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(\\.harness/skills|\\.harness/vendor/skills)/[a-z0-9]+(?:-[a-z0-9]+)*/SKILL\\.md$",
+          "description": "Caminho relativo à raiz do workspace INF para o arquivo SKILL.md."
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "native",
+            "community",
+            "adapted"
+          ],
+          "description": "Origem da skill na estratégia híbrida do INF Harness."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "context",
+            "meta",
+            "java",
+            "flutter",
+            "quality",
+            "architecture"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "experimental",
+            "active",
+            "deprecated"
+          ]
+        },
+        "execution_mode": {
+          "type": "string",
+          "enum": [
+            "read-only",
+            "planning",
+            "controlled-write",
+            "validation"
+          ]
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "any",
+              "java",
+              "dart",
+              "python",
+              "yaml",
+              "markdown",
+              "sql"
+            ]
+          }
+        },
+        "security_review_state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "in-review",
+            "approved",
+            "rejected",
+            "needs-revalidation"
+          ]
+        },
+        "references_skills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/skill_id"
+          }
+        },
+        "provenance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/provenance_community"
+            },
+            {
+              "$ref": "#/$defs/provenance_adapted"
+            }
+          ]
+        },
+        "evaluation_evidence": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/safe_relative_path"
+          },
+          "description": "Caminhos relativos à raiz do workspace para evidências de avaliação que fundamentam o estado do ciclo de vida."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "^\\.harness/skills/[a-z0-9]+(?:-[a-z0-9]+)*/SKILL\\.md$"
+              }
+            },
+            "not": {
+              "required": [
+                "provenance"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "community"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "provenance"
+            ],
+            "properties": {
+              "path": {
+                "pattern": "^\\.harness/vendor/skills/[a-z0-9]+(?:-[a-z0-9]+)*/SKILL\\.md$"
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance_community"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "adapted"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "provenance"
+            ],
+            "properties": {
+              "path": {
+                "pattern": "^\\.harness/skills/[a-z0-9]+(?:-[a-z0-9]+)*/SKILL\\.md$"
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance_adapted"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

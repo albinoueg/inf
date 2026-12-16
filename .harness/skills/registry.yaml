@@ -2,7 +2,7 @@ schema_version: 1
 
 metadata:
   harness_version: "0.3.0"
-  status: in-development
+  status: released
   standard: "Agent Skills (agentskills.io/specification) + INF Harness Hybrid Skills Conventions"
   description: >
     Catálogo centralizado de skills do INF Harness. Registra metadados de
@@ -231,3 +231,139 @@ skills:
       registradas e autorização do coordenador humano em 2026-12-16 (Prompt 19.1),
       disponibilizada para uso experimental supervisionado com revisão de
       segurança aprovada, condicionada às políticas vigentes.
+
+  - id: unit-testing
+    path: .harness/skills/unit-testing/SKILL.md
+    origin: native
+    category: quality
+    status: experimental
+    execution_mode: controlled-write
+    languages:
+      - java
+      - dart
+    security_review_state: approved
+    references_skills:
+      - context-selection
+    evaluation_evidence:
+      - .harness/evaluations/unit-testing.yaml
+    notes: >
+      Skill nativa de planejamento (Test Planning), autoria controlada (Test
+      Authoring) e execução autorizada (Test Execution) de testes unitários em
+      aplicações Java e Flutter/Dart do INF (Prompt 20, Complemento e
+      refinamentos pontuais do Prompt 21). Promovida para uso experimental
+      supervisionado mediante autorização humana explícita em 2026-12-16,
+      condicionada às políticas vigentes: Test Planning em uso supervisionado;
+      Test Authoring somente mediante autorização específica de escrita e
+      revisão; Test Execution bloqueado enquanto os requisitos de segurança e
+      isolamento computacional de Nível 3 não forem satisfeitos. Autoria
+      operacional e execução real de testes permanecem pendentes; promoção para
+      active depende de validação operacional e nova aprovação humana.
+
+  - id: java-rest-endpoint
+    path: .harness/skills/java-rest-endpoint/SKILL.md
+    origin: native
+    category: java
+    status: experimental
+    execution_mode: controlled-write
+    languages:
+      - java
+    security_review_state: approved
+    references_skills:
+      - context-selection
+      - unit-testing
+      - code-review
+    evaluation_evidence:
+      - .harness/evaluations/java-rest-endpoint.yaml
+    notes: >
+      Skill nativa de planejamento (Endpoint Planning, read-only, Nível 1) e
+      implementação controlada (Endpoint Implementation, controlled-write,
+      Nível 2 sujeito a escalonamento) de endpoints REST em aplicações Java do
+      INF (Prompts 21 e 22, 7/7 avaliações estáticas PASS). Promovida para uso
+      experimental supervisionado mediante autorização humana explícita em
+      2026-12-16 (Prompt 24), condicionada às políticas vigentes: Endpoint
+      Planning supervisionado; Endpoint Implementation somente mediante
+      autorização específica de escrita e revisão; validação operacional
+      pendente; builds e testes não autorizados automaticamente. Promoção para
+      active depende de validação operacional e nova aprovação humana.
+
+  - id: flutter-feature
+    path: .harness/skills/flutter-feature/SKILL.md
+    origin: native
+    category: flutter
+    status: experimental
+    execution_mode: controlled-write
+    languages:
+      - dart
+    security_review_state: approved
+    references_skills:
+      - context-selection
+      - unit-testing
+      - code-review
+    evaluation_evidence:
+      - .harness/evaluations/flutter-feature.yaml
+    notes: >
+      Skill nativa de planejamento (Feature Planning, read-only, Nível 1) e
+      implementação controlada (Feature Implementation, controlled-write,
+      Nível 2 sujeito a escalonamento) de funcionalidades em aplicações Flutter
+      do INF (Prompts 22 e 23, 7/7 avaliações estáticas PASS). Promovida para
+      uso experimental supervisionado mediante autorização humana explícita em
+      2026-12-16 (Prompt 24), condicionada às políticas vigentes: Feature
+      Planning supervisionado; Feature Implementation somente mediante
+      autorização específica de escrita e revisão; validação operacional
+      pendente; builds, testes e geradores de código não autorizados
+      automaticamente. Promoção para active depende de validação operacional e
+      nova aprovação humana.
+
+  - id: flutter-api-integration
+    path: .harness/skills/flutter-api-integration/SKILL.md
+    origin: native
+    category: flutter
+    status: experimental
+    execution_mode: controlled-write
+    languages:
+      - dart
+    security_review_state: approved
+    references_skills:
+      - context-selection
+      - unit-testing
+      - code-review
+    evaluation_evidence:
+      - .harness/evaluations/flutter-api-integration.yaml
+    notes: >
+      Skill nativa de planejamento (Integration Planning, read-only, Nível 1) e
+      implementação controlada (Integration Implementation, controlled-write,
+      Nível 2 sujeito a escalonamento) de integrações HTTP/REST entre
+      aplicações Flutter do INF e APIs corporativas (Prompts 23 e 24, 8/8
+      avaliações estáticas PASS). Promovida para uso experimental
+      supervisionado mediante autorização humana explícita em 2026-12-16
+      (Prompt 24), condicionada às políticas vigentes: Integration Planning
+      supervisionado; Integration Implementation somente mediante autorização
+      específica de escrita e revisão; chamadas HTTP reais, builds, testes e
+      codegen não autorizados automaticamente; validação operacional pendente.
+      Promoção para active depende de validação operacional e nova aprovação
+      humana.
+
+  - id: impact-analysis
+    path: .harness/skills/impact-analysis/SKILL.md
+    origin: native
+    category: quality
+    status: experimental
+    execution_mode: read-only
+    languages:
+      - java
+      - dart
+    security_review_state: approved
+    references_skills:
+      - context-selection
+    evaluation_evidence:
+      - .harness/evaluations/impact-analysis.yaml
+    notes: >
+      Skill nativa estritamente somente leitura (Nível 1 — Simplificado) para
+      análise de impactos diretos e indiretos (intra-projeto e entre
+      repositórios) de alterações propostas ou existentes nas aplicações Java e
+      Flutter do INF (Prompts 24 e 25, 8/8 avaliações estáticas PASS).
+      Promovida para uso experimental supervisionado em modo estritamente
+      read-only mediante autorização humana explícita em 2026-12-16 (Prompt 25),
+      com uso prático supervisionado em leitura autorizado para COMP-02.
+      Promoção para active depende de consolidação operacional e nova aprovação
+      humana.

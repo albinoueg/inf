@@ -3,7 +3,7 @@ schema_version: 1
 harness:
   name: INF Harness
   version: "0.3.0"
-  status: in-development
+  status: released
   stage: skills-engineering
   runtime_enabled: false
   default_language: pt-BR

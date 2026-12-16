@@ -7,7 +7,7 @@ workspace:
 
 harness:
   version: "0.3.0"
-  status: in-development
+  status: released
   config: .harness/config.yaml
   context_index: .harness/context/index.yaml
   skills_registry: .harness/skills/registry.yaml

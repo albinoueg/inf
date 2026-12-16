@@ -3,13 +3,14 @@
 Todas as alterações relevantes na infraestrutura central do **INF Harness**
 e na documentação compartilhada do ecossistema **INF** são registradas neste arquivo.
 
-## [0.3.0] — Skills Engineering (in-development)
+## [0.3.0] — 2026-12-16 — Skills Engineering
 
-### Estado atual para fechamento
+### Resumo do fechamento formal
 
-- O catálogo contém 11 skills: seis ativas e cinco experimentais (`skill-audit`, `skill-authoring`, `code-review`, `skill-selection` e `bug-investigation`). A última foi aprovada pelo coordenador humano para uso experimental supervisionado em 2026-12-16. Os estados históricos descritos nas etapas abaixo representam o momento em que foram registradas.
-- Foram adicionadas autoria controlada de skills, revisão de código, seleção declarativa e investigação de bugs, com avaliações manuais e governança de ciclo de vida.
-- A matriz de evidências e pendências de fechamento está em `.harness/evaluations/results/v0.3.0/RELEASE-ACCEPTANCE.md`. A versão permanece em desenvolvimento até a revisão humana e a resolução das pendências registradas.
+- **Release formalmente encerrada (`status: released`)** mediante aprovação explícita do coordenador humano em 2026-12-16, mantendo `runtime_enabled: false` e as condições de uso experimental supervisionado.
+- **Catálogo consolidado de 16 skills** (`6 active/approved` preservadas da `v0.2.0` + `10 experimental/approved` adicionadas na `v0.3.0`, cobrindo `9/9` skills prioritárias: `skill-authoring`, `skill-selection`, `code-review`, `bug-investigation`, `unit-testing`, `java-rest-endpoint`, `flutter-feature`, `flutter-api-integration` e `impact-analysis`, além de `skill-audit`).
+- **Validações e avaliações:** `Skill Validator` (`16/16 PASS`, `0` erros/avisos), `Context Validator` (`9/9 PASSED`, `0` erros/avisos), `19` suítes de avaliação manual e `4/4` cenários de composição e leitura operacional supervisionada (`COMP-01`..`COMP-04`, incluindo análise prática em leitura sobre `projects/gal/`) registrados em `.harness/evaluations/results/v0.3.0/skills-composition-validation.md` e `.harness/evaluations/results/v0.3.0/RELEASE-ACCEPTANCE.md`.
+- **Próxima versão planejada:** `v0.4.0 — Dependency Intelligence`.
 
 ### Added (Etapa 1 — Skill Foundation & Hybrid Skills Engineering)
 
@@ -31,15 +32,21 @@ e na documentação compartilhada do ecossistema **INF** são registradas neste 
 - Avaliação dedicada `.harness/evaluations/skill-audit.yaml` com oito fixtures sintéticas tratadas estritamente como dados.
 - Priorização formal do Community Skill Pilot (`1. skill-creator`, `2. find-skills`, `3. grill-me`) em `.harness/vendor/README.md`, mantendo `skills.lock.yaml` vazio e nenhuma skill externa instalada.
 
+### Added (Etapas 3 e 4 — Skills Prioritárias e Validação de Composição)
+
+- Meta-skills e skills de qualidade/engenharia em `.harness/skills/`: `skill-authoring` (`adapted`), `skill-selection`, `code-review`, `bug-investigation`, `unit-testing`, `java-rest-endpoint`, `flutter-feature`, `flutter-api-integration` e `impact-analysis` (todas aprovadas para uso experimental supervisionado em `registry.yaml`).
+- Suítes individuais enxutas de avaliação (`trigger` e `behavioral`) em `.harness/evaluations/` (totalizando `19` avaliações manuais) e relatório consolidado de composição e leitura prática supervisionada em `.harness/evaluations/results/v0.3.0/skills-composition-validation.md`.
+
 ### Changed
 
-- Configuração global (`AGENTS.md`, `README.md`, `workspace.yaml`, `.harness/config.yaml` e READMEs internos) atualizada para `0.3.0` com status `in-development`, preservando integralmente a infraestrutura de contexto da `v0.2.0` e `runtime_enabled: false`.
+- Configuração global (`workspace.yaml`, `.harness/config.yaml`, `.harness/skills/registry.yaml`, `README.md`, `CHANGELOG.md` e READMEs internos) consolidada para `0.3.0` (`status: released`), preservando integralmente a infraestrutura de contexto da `v0.2.0`, os nove repositórios corporativos e `runtime_enabled: false`.
 
 ### Limitations
 
-- Versão `0.3.0` ainda em desenvolvimento (`in-development`); skills de implementação Java/Flutter e aquisição/avaliação de candidatas externas ocorrerão em etapas posteriores.
-- `.harness/vendor/skills.lock.yaml` permanece vazio (`skills: []`) até aprovação humana de alguma skill externa.
-- Runtime próprio, memória operacional, workflows automáticos e integrações externas permanecem desabilitados.
+- `runtime_enabled: false` — seleção, composição e Quality Gates permanecem declarativos e sem enforcement por runtime próprio.
+- Modos de escrita controlada (`Endpoint`/`Feature`/`Integration Implementation`, `Test Authoring`), execução real de builds/testes (`Test Execution` — Nível 3) e chamadas HTTP reais permanecem pendentes de validação operacional.
+- Comandos Git nos subagentes usados em `COMP-01` e `COMP-02` retornaram `Permission denied` (revisões Git efetivas não verificadas nesses casos; referências em `PROFILE.yaml` não equivalem a commits confirmados no `HEAD` atual); ausência de usos em busca estática (`gal-web`/`gal-batch`) não comprova ausência absoluta de impacto.
+- `.harness/vendor/skills.lock.yaml` permanece vazio (`skills: []`) até aprovação humana de alguma skill externa; memória operacional, workflows automáticos e integrações externas permanecem desabilitados.
 
 ---
 

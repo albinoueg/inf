@@ -12,7 +12,7 @@ e a infraestrutura de desenvolvimento assistido por IA.
 
 ## INF Harness
 
-Versão: 0.3.0 (in-development — Skills Engineering)
+Versão: 0.3.0 (released — Skills Engineering)
 
 O INF Harness é uma iniciativa de Harness Engineering
 voltada à utilização de agentes de inteligência
@@ -96,12 +96,10 @@ a ambientes externos exigem autorização explícita.
 
 ## Status
 
-Versão 0.3.0 — Skills Engineering (`in-development`, preparação para fechamento).
+Versão 0.3.0 — Skills Engineering (`released` em 2026-12-16). Próxima versão planejada: **v0.4.0 — Dependency Intelligence**.
 
-A versão 0.2.0 (Context Engineering) está concluída e versionada com tag `v0.2.0`: as nove aplicações do ecossistema INF possuem contexto técnico completo e revisado no Context Repository (54 documentos validados pelo `Context Validator` com 0 erros e 0 avisos, 17/17 testes automatizados aprovados) e avaliações registradas em `.harness/evaluations/results/v0.2.0/`.
+A versão 0.2.0 (Context Engineering) permanece ativa e preservada: as nove aplicações do ecossistema INF possuem contexto técnico completo no Context Repository (`Context Validator`: 9/9 perfis válidos, 0 erros e 0 avisos).
 
-Na Etapa 1 da v0.3.0, foi estabelecida a fundação híbrida de Skills Engineering (`registry.yaml`, JSON Schemas Draft 2020-12, template `SKILL.md`, infraestrutura `.harness/vendor/` e `skills.lock.yaml` vazio, regras `skill-quality.md` e `external-skills.md`, `ADR-0004`, `ADR-0005`, `Skill Validator` com suíte `unittest` e quatro avaliações iniciais de skills). Nenhuma skill externa ou de implementação Java/Flutter foi instalada ou criada nesta etapa.
+A versão 0.3.0 consolidou a fundação híbrida de Skills Engineering (`registry.yaml`, JSON Schemas Draft 2020-12, template `SKILL.md`, infraestrutura `.harness/vendor/` com `skills.lock.yaml` vazio, regras `skill-quality.md` e `external-skills.md`, `ADR-0004`, `ADR-0005` e `Skill Validator`: 16/16 skills válidas, 0 erros e 0 avisos) e implementou todas as nove skills prioritárias.
 
-O runtime próprio de execução de agentes (`runtime_enabled: false`) será desenvolvido em versões posteriores.
-
-O catálogo atual contém 11 skills: seis ativas e cinco experimentais, incluindo `bug-investigation`, aprovada para uso supervisionado. O estado detalhado, as validações e as pendências para fechamento estão em [Release Acceptance 0.3.0](.harness/evaluations/results/v0.3.0/RELEASE-ACCEPTANCE.md). O uso de skills experimentais é supervisionado; a validação estrutural não substitui avaliação comportamental nem aprovação humana.
+O catálogo consolidado contém **16 skills**: **6 `active`/`approved`** (contexto da v0.2.0) e **10 `experimental`/`approved`** (uso supervisionado condicionado: `skill-audit`, `skill-authoring`, `skill-selection`, `code-review`, `bug-investigation`, `unit-testing`, `java-rest-endpoint`, `flutter-feature`, `flutter-api-integration` e `impact-analysis`). O fechamento formal, as evidências de composição (`4/4 PASS`) e as limitações operacionais remanescentes (`runtime_enabled: false`, escrita/builds/testes/HTTP reais pendentes de validação operacional) estão registrados em [Release Acceptance 0.3.0](.harness/evaluations/results/v0.3.0/RELEASE-ACCEPTANCE.md) e [Skills Composition Validation](.harness/evaluations/results/v0.3.0/skills-composition-validation.md).

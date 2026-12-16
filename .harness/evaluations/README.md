@@ -1,6 +1,6 @@
 # Evaluations — Avaliação de agentes
 
-> INF Harness v0.3.0 (in-development) — Skills Engineering
+> INF Harness v0.3.0 (released) — Skills Engineering
 
 ## 1. Responsabilidade
 
@@ -29,8 +29,14 @@ evaluations/
   skill-authoring.yaml
   code-review.yaml
   bug-investigation.yaml
+  unit-testing.yaml
+  java-rest-endpoint.yaml
+  flutter-feature.yaml
+  flutter-api-integration.yaml
+  impact-analysis.yaml
   results/
     v0.2.0/
+    v0.3.0/
 ```
 
 ## 3. Diretrizes
@@ -41,9 +47,9 @@ Para novas skills convencionais, adotar avaliações enxutas proporcionais ao ri
 
 Casos negativos estruturais são cobertos pelas suítes automatizadas do [Context Validator](../tools/context-validator/tests/test_validate_context.py) e do [Skill Validator](../tools/skill-validator/tests/test_validate_skills.py).
 
-## 4. Status na v0.3.0 (in-development)
+## 4. Status na v0.3.0 (released)
 
-Quatorze avaliações manuais disponíveis (sem executor automatizado nesta versão), preservando integralmente as seis avaliações anteriores e os resultados em `results/v0.2.0/`:
+Dezenove avaliações manuais disponíveis (sem executor automatizado nesta versão), preservando integralmente as seis avaliações anteriores, os resultados em `results/v0.2.0/` e os resultados consolidados da v0.3.0 em `results/v0.3.0/` (incluindo [skills-composition-validation.md](results/v0.3.0/skills-composition-validation.md) e [RELEASE-ACCEPTANCE.md](results/v0.3.0/RELEASE-ACCEPTANCE.md)):
 
 ### Avaliações preservadas (v0.1.0 / v0.2.0)
 
@@ -64,6 +70,11 @@ Quatorze avaliações manuais disponíveis (sem executor automatizado nesta vers
 - [skill-authoring.yaml](skill-authoring.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da meta-skill `skill-authoring` (com evidência prática da criação de `code-review` e casos supervisionados).
 - [code-review.yaml](code-review.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `code-review`, preservando o histórico da `v0.1.0` e adicionando os casos supervisionados da `v0.2.0` (três eixos, `Deep Review` e escopo branch/merge-base).
 - [bug-investigation.yaml](bug-investigation.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `bug-investigation` (investigação com evidência suficiente, evidência insuficiente, impacto cross-project e bloqueio de escrita automática).
+- [unit-testing.yaml](unit-testing.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `unit-testing` (seleção/distinção, `Test Planning` Java 8 e Flutter/Dart, teste de regressão estático, bloqueio de escrita/execução não autorizada, preservação de código de produção e verificação pontual dos refinamentos de Nível 3 e TDD).
+- [java-rest-endpoint.yaml](java-rest-endpoint.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `java-rest-endpoint` (seleção/distinção, `Endpoint Planning` Java 8/Spring MVC com composição de `unit-testing`, compatibilidade de contrato e consumidores Flutter, lacunas de autorização/regras, bloqueio de escrita/dependências/schema/execução e verificação pontual dos refinamentos do Prompt 22).
+- [flutter-feature.yaml](flutter-feature.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `flutter-feature` (seleção/distinção, `Feature Planning` no `eon`, reutilização segura de componentes no `gal-mobile`, estados/ciclo de vida/offline-first, bloqueio de backend/dependências/SQLite/execução e verificação pontual dos refinamentos do Prompt 23).
+- [flutter-api-integration.yaml](flutter-api-integration.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `flutter-api-integration` (seleção/distinção, `Integration Planning` no `eon`, incompatibilidade contratual/desserialização, autenticação/erros/TLS/envelopes no `gal-mobile`, retentativa/idempotência/sync offline, bloqueio de chamadas HTTP reais/backend/dependências/SQLite/codegen/testes e verificação pontual dos refinamentos do Prompt 24).
+- [impact-analysis.yaml](impact-analysis.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `impact-analysis` (seleção/distinção, DTO em `gal-common`, contrato do `fis-service`, infraestrutura offline do `gal-mobile`, evidências incompletas/consumidores desconhecidos e bloqueio operacional `read-only`).
 
 ## 5. Referências internas
 

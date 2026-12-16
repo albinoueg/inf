@@ -1,6 +1,6 @@
 # Skills — Procedimentos especializados
 
-> INF Harness v0.3.0 (in-development) — Hybrid Skills Engineering (`ADR-0004`, `ADR-0005`)
+> INF Harness v0.3.0 (released) — Hybrid Skills Engineering (`ADR-0004`, `ADR-0005`)
 
 ## 1. Responsabilidade
 
@@ -64,6 +64,32 @@ Organizar, catalogar, padronizar e validar procedimentos reutilizáveis e indepe
     SKILL.md
   bug-investigation/
     SKILL.md
+  unit-testing/
+    SKILL.md
+    references/
+      test-quality.md
+      java-testing.md
+      dart-testing.md
+  java-rest-endpoint/
+    SKILL.md
+    references/
+      rest-contract-and-security.md
+  flutter-feature/
+    SKILL.md
+    references/
+      feature-patterns.md
+      state-and-lifecycle.md
+  flutter-api-integration/
+    SKILL.md
+    references/
+      api-contract-and-serialization.md
+      http-client-and-errors.md
+      offline-and-retry.md
+  impact-analysis/
+    SKILL.md
+    references/
+      cross-project-analysis.md
+      impact-classification.md
 ```
 
 ## 4. Diretrizes
@@ -75,9 +101,9 @@ Seguir [skill-quality.md](../rules/skill-quality.md) e [external-skills.md](../r
 - Nenhuma skill pode conceder permissões adicionais nem flexibilizar `.harness/rules/security.md`.
 - Não promover uma skill para `active` sem evidência de avaliação e aprovação humana explícita.
 
-## 5. Status na v0.3.0 (in-development — Skills Engineering)
+## 5. Status na v0.3.0 (released — Skills Engineering)
 
-Onze skills catalogadas em [registry.yaml](registry.yaml) (dez `native` e uma `adapted`):
+Dezesseis skills catalogadas em [registry.yaml](registry.yaml) (quinze `native` e uma `adapted`):
 
 ### Skills preservadas da v0.2.0 (`active`)
 
@@ -95,6 +121,11 @@ Onze skills catalogadas em [registry.yaml](registry.yaml) (dez `native` e uma `a
 - [code-review](code-review/SKILL.md) — revisão estática em três eixos (`Technical`, `Standards`, `Specification`) e modos `Standard`/`Deep Review` (`native`, `quality`, `read-only`, `v0.2.0`, `status: experimental`, `security_review_state: approved` após refinamentos e revalidação em 2026-12-04).
 - [skill-selection](skill-selection/SKILL.md) — seleção declarativa e composição de skills elegíveis a partir do `registry.yaml` (`native`, `meta`, `read-only`, `status: experimental`, `security_review_state: approved` mediante autorização humana em 2026-12-04).
 - [bug-investigation](bug-investigation/SKILL.md) — investigação técnica estática (`read-only`) de bugs, regressões e causa raiz em aplicações Java e Flutter do INF (`native`, `quality`, `status: experimental`, `security_review_state: approved` para uso supervisionado autorizado pelo coordenador humano em 2026-12-16).
+- [unit-testing](unit-testing/SKILL.md) — planejamento (`Test Planning`), autoria controlada (`Test Authoring`) e execução autorizada (`Test Execution`) de testes unitários em aplicações Java e Flutter/Dart do INF (`native`, `quality`, `controlled-write`, `status: experimental`, `security_review_state: approved` para uso experimental supervisionado condicionado em 2026-12-16, com `Test Execution` bloqueado enquanto os requisitos de Nível 3 não forem satisfeitos).
+- [java-rest-endpoint](java-rest-endpoint/SKILL.md) — planejamento (`Endpoint Planning`) e implementação controlada (`Endpoint Implementation`) de endpoints REST em aplicações Java do INF (`native`, `java`, `controlled-write`, `status: experimental`, `security_review_state: approved` para uso supervisionado condicionado em 2026-12-16).
+- [flutter-feature](flutter-feature/SKILL.md) — planejamento (`Feature Planning`) e implementação controlada (`Feature Implementation`) de funcionalidades em aplicações Flutter do INF (`native`, `flutter`, `controlled-write`, `status: experimental`, `security_review_state: approved` para uso supervisionado condicionado em 2026-12-16).
+- [flutter-api-integration](flutter-api-integration/SKILL.md) — planejamento (`Integration Planning`) e implementação controlada (`Integration Implementation`) de integrações HTTP/REST entre aplicações Flutter do INF e APIs corporativas (`native`, `flutter`, `controlled-write`, `status: experimental`, `security_review_state: approved` para uso supervisionado condicionado em 2026-12-16).
+- [impact-analysis](impact-analysis/SKILL.md) — análise estritamente somente leitura (`read-only`, Nível 1) de impactos diretos e indiretos em aplicações Java e Flutter do INF (`native`, `quality`, `status: experimental`, `security_review_state: approved` para uso supervisionado estritamente `read-only` em 2026-12-16).
 
 Nenhuma skill externa (`community`) foi instalada em `.harness/vendor/skills/` nesta etapa.
 

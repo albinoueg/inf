@@ -1,6 +1,6 @@
 # INF Harness
 
-Versão: 0.3.0 (in-development — Skills Engineering)
+Versão: 0.3.0 (released — Skills Engineering)
 
 ## Objetivo
 
@@ -32,10 +32,9 @@ de referência do harness.
 
 ## Versão atual
 
-Skills Engineering (v0.3.0 — `in-development`, Etapa 1: Skill Foundation + Hybrid Skills Engineering).
+Skills Engineering (`v0.3.0` — `released` em 2026-12-16). Próxima versão planejada: `v0.4.0 — Dependency Intelligence`.
 
 - A infraestrutura de Context Engineering (`v0.2.0`, tag `v0.2.0`) está preservada e ativa com 9 aplicações documentadas e validadas.
-- O carregamento progressivo, o catálogo de skills (`registry.yaml`), a governança híbrida (`native`/`community`/`adapted`) e a validação estrutural operam de forma declarativa e offline, com revisão humana obrigatória.
-- O runtime próprio ainda não está implementado (`runtime_enabled: false`).
-- Memória operacional, workflows automáticos e integrações externas permanecem desativados.
-- As configurações de segurança não representam controles programáticos ativos nesta versão.
+- O catálogo consolidado conta com 16 skills (`6 active/approved` + `10 experimental/approved`, cobrindo 9/9 skills prioritárias), governança híbrida (`native`/`community`/`adapted`) e validação estrutural offline (`Skill Validator` 16/16 PASS).
+- O runtime próprio ainda não está implementado (`runtime_enabled: false`); seleção, composição e Quality Gates permanecem declarativos e sem enforcement por runtime.
+- Modos de escrita controlada, execução real de builds/testes e chamadas HTTP reais permanecem pendentes de validação operacional; memória operacional, workflows automáticos e integrações externas permanecem desativados.

@@ -168,6 +168,7 @@ estrutural pelo `Skill Validator` em `.harness/tools/skill-validator/`):
 
 Seguir `.harness/rules/skill-quality.md` e `.harness/rules/external-skills.md`.
 Utilizar apenas as skills relevantes para a atividade (*progressive disclosure*).
+Para tarefas convencionais, consultar diretamente `.harness/skills/skill-selection/SKILL.md` (sem auto-seleção recursiva e respeitando seu estado `experimental`) como ponto de entrada declarativo para identificar skills elegíveis em `.harness/skills/registry.yaml`, preservando a separação entre seleção e execução: o agente pode executar skills elegíveis quando as autorizações aplicáveis já estiverem presentes (sem exigir aprovação redundante para ações já expressamente autorizadas), mas uma seleção vazia nunca concede autorização irrestrita.
 Consultar o arquivo `SKILL.md` correspondente antes de aplicar uma skill.
 Nenhuma skill pode conceder permissões adicionais nem flexibilizar restrições
 de segurança.

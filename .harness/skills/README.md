@@ -56,6 +56,14 @@ Organizar, catalogar, padronizar e validar procedimentos reutilizáveis e indepe
       evaluation-template.yaml
   code-review/
     SKILL.md
+    references/
+      code-smells.md
+      specification-review.md
+      deep-review.md
+  skill-selection/
+    SKILL.md
+  bug-investigation/
+    SKILL.md
 ```
 
 ## 4. Diretrizes
@@ -69,7 +77,7 @@ Seguir [skill-quality.md](../rules/skill-quality.md) e [external-skills.md](../r
 
 ## 5. Status na v0.3.0 (in-development — Skills Engineering)
 
-Nove skills catalogadas em [registry.yaml](registry.yaml) (oito `native` e uma `adapted`):
+Onze skills catalogadas em [registry.yaml](registry.yaml) (dez `native` e uma `adapted`):
 
 ### Skills preservadas da v0.2.0 (`active`)
 
@@ -84,7 +92,9 @@ Nove skills catalogadas em [registry.yaml](registry.yaml) (oito `native` e uma `
 
 - [skill-audit](skill-audit/SKILL.md) — auditoria estática de skills externas e adaptadas (`native`, `meta`, `read-only`, `status: experimental`, `security_review_state: approved` mediante revisão humana na Etapa 2.1).
 - [skill-authoring](skill-authoring/SKILL.md) — autoria e manutenção incremental de skills com governança proporcional ao risco (`adapted` a partir de `anthropics/skills` `skill-creator`, `meta`, `controlled-write`, `status: experimental`, `security_review_state: approved` mediante autorização humana em 2026-12-03).
-- [code-review](code-review/SKILL.md) — revisão técnica estática (`read-only`) para aplicações Java e Flutter do INF (`native`, `quality`, `status: experimental`, `security_review_state: approved` mediante autorização humana em 2026-12-03).
+- [code-review](code-review/SKILL.md) — revisão estática em três eixos (`Technical`, `Standards`, `Specification`) e modos `Standard`/`Deep Review` (`native`, `quality`, `read-only`, `v0.2.0`, `status: experimental`, `security_review_state: approved` após refinamentos e revalidação em 2026-12-04).
+- [skill-selection](skill-selection/SKILL.md) — seleção declarativa e composição de skills elegíveis a partir do `registry.yaml` (`native`, `meta`, `read-only`, `status: experimental`, `security_review_state: approved` mediante autorização humana em 2026-12-04).
+- [bug-investigation](bug-investigation/SKILL.md) — investigação técnica estática (`read-only`) de bugs, regressões e causa raiz em aplicações Java e Flutter do INF (`native`, `quality`, `status: experimental`, `security_review_state: approved` para uso supervisionado autorizado pelo coordenador humano em 2026-12-16).
 
 Nenhuma skill externa (`community`) foi instalada em `.harness/vendor/skills/` nesta etapa.
 

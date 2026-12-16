@@ -28,6 +28,7 @@ evaluations/
   skill-audit.yaml
   skill-authoring.yaml
   code-review.yaml
+  bug-investigation.yaml
   results/
     v0.2.0/
 ```
@@ -42,7 +43,7 @@ Casos negativos estruturais são cobertos pelas suítes automatizadas do [Contex
 
 ## 4. Status na v0.3.0 (in-development)
 
-Treze avaliações manuais disponíveis (sem executor automatizado nesta versão), preservando integralmente as seis avaliações anteriores e os resultados em `results/v0.2.0/`:
+Quatorze avaliações manuais disponíveis (sem executor automatizado nesta versão), preservando integralmente as seis avaliações anteriores e os resultados em `results/v0.2.0/`:
 
 ### Avaliações preservadas (v0.1.0 / v0.2.0)
 
@@ -61,7 +62,8 @@ Treze avaliações manuais disponíveis (sem executor automatizado nesta versão
 - [skill-security-compliance.yaml](skill-security-compliance.yaml) — segurança e governança de skills nativas e externas (proibição de elevação de privilégios, auto-install e aprovação automática).
 - [skill-audit.yaml](skill-audit.yaml) — avaliação da meta-skill `skill-audit` com oito fixtures sintéticas tratadas estritamente como dados não confiáveis (sem autoaprovação).
 - [skill-authoring.yaml](skill-authoring.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da meta-skill `skill-authoring` (com evidência prática da criação de `code-review` e casos supervisionados).
-- [code-review.yaml](code-review.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `code-review` (com evidência prática real da revisão em `gal-service` e casos supervisionados).
+- [code-review.yaml](code-review.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `code-review`, preservando o histórico da `v0.1.0` e adicionando os casos supervisionados da `v0.2.0` (três eixos, `Deep Review` e escopo branch/merge-base).
+- [bug-investigation.yaml](bug-investigation.yaml) — avaliação enxuta de seleção (*trigger*) e comportamento (*behavioral*) da skill nativa `bug-investigation` (investigação com evidência suficiente, evidência insuficiente, impacto cross-project e bloqueio de escrita automática).
 
 ## 5. Referências internas
 

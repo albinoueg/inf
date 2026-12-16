@@ -177,9 +177,57 @@ skills:
     evaluation_evidence:
       - .harness/evaluations/code-review.yaml
     notes: >
-      Skill nativa de revisão técnica estática (read-only) para aplicações Java
-      e Flutter do INF, criada na primeira utilização prática da skill-authoring
-      (Nível 1 — Simplificado). Promovida para 'experimental' com
-      'security_review_state: approved' mediante autorização humana explícita em
-      2026-12-03; promoção para 'active' depende de uso prático consolidado e
-      nova aprovação humana.
+      Skill nativa de revisão estática (read-only) para aplicações Java e Flutter
+      do INF. Histórico v0.1.0: aprovada para uso experimental supervisionado com
+      'security_review_state: approved' em 2026-12-03 (4/4 avaliações PASS).
+      Evoluída para v0.2.0 em 2026-12-04 (Prompt 17.1) com três eixos (Technical,
+      Standards e Specification Review), modos Standard/Deep Review e escopo de
+      branch/merge-base, em redação própria inspirada em conceitos gerais.
+      Refinada pontualmente e revalidada com 'security_review_state: approved'
+      para uso experimental supervisionado em 2026-12-04 (Prompt 18); promoção
+      para 'active' permanece pendente de nova aprovação humana.
+
+  - id: skill-selection
+    path: .harness/skills/skill-selection/SKILL.md
+    origin: native
+    category: meta
+    status: experimental
+    execution_mode: read-only
+    languages:
+      - any
+    security_review_state: approved
+    references_skills:
+      - context-selection
+    evaluation_evidence:
+      - .harness/evaluations/skill-selection.yaml
+    notes: >
+      Meta-skill nativa de seleção declarativa e composição de skills do INF
+      Harness (Nível 1 — Simplificado, read-only), implementada via
+      skill-authoring (Prompt 18, 7/7 avaliações PASS). Refinada pontualmente
+      (elegibilidade cumulativa, verificação de auxiliares obrigatórias/opcionais,
+      saída compacta e fail-closed para registry indisponível) e promovida para
+      'experimental' com 'security_review_state: approved' mediante autorização
+      humana explícita em 2026-12-04 (Prompt 19); promoção para 'active'
+      depende de validação em sessão convencional e nova aprovação humana.
+
+  - id: bug-investigation
+    path: .harness/skills/bug-investigation/SKILL.md
+    origin: native
+    category: quality
+    status: experimental
+    execution_mode: read-only
+    languages:
+      - java
+      - dart
+    security_review_state: approved
+    references_skills:
+      - context-selection
+    evaluation_evidence:
+      - .harness/evaluations/bug-investigation.yaml
+    notes: >
+      Skill nativa de investigação técnica de bugs, regressões e comportamentos
+      inesperados em aplicações Java e Flutter do INF (Nível 1 — Simplificado,
+      read-only), implementada via skill-authoring (Prompt 19). Após avaliações
+      registradas e autorização do coordenador humano em 2026-12-16 (Prompt 19.1),
+      disponibilizada para uso experimental supervisionado com revisão de
+      segurança aprovada, condicionada às políticas vigentes.

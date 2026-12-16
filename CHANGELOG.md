@@ -5,6 +5,12 @@ e na documentação compartilhada do ecossistema **INF** são registradas neste 
 
 ## [0.3.0] — Skills Engineering (in-development)
 
+### Estado atual para fechamento
+
+- O catálogo contém 11 skills: seis ativas e cinco experimentais (`skill-audit`, `skill-authoring`, `code-review`, `skill-selection` e `bug-investigation`). A última foi aprovada pelo coordenador humano para uso experimental supervisionado em 2026-12-16. Os estados históricos descritos nas etapas abaixo representam o momento em que foram registradas.
+- Foram adicionadas autoria controlada de skills, revisão de código, seleção declarativa e investigação de bugs, com avaliações manuais e governança de ciclo de vida.
+- A matriz de evidências e pendências de fechamento está em `.harness/evaluations/results/v0.3.0/RELEASE-ACCEPTANCE.md`. A versão permanece em desenvolvimento até a revisão humana e a resolução das pendências registradas.
+
 ### Added (Etapa 1 — Skill Foundation & Hybrid Skills Engineering)
 
 - Catálogo centralizado `.harness/skills/registry.yaml` com estratégia híbrida (`native`, `community`, `adapted`), caminhos relativos à raiz do workspace INF e as seis skills existentes cadastradas como `native`.

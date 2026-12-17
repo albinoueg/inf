@@ -3,6 +3,35 @@
 Todas as alterações relevantes na infraestrutura central do **INF Harness**
 e na documentação compartilhada do ecossistema **INF** são registradas neste arquivo.
 
+## [0.4.0] — 2026-12-17 — Dependency Intelligence
+
+### Resumo do fechamento formal
+
+- **Release formalmente encerrada (`status: released`)** em `2026-12-17`, preservando `runtime_enabled: false`, os nove repositórios corporativos intactos (`9/9 CLEAN`) e todas as entregas das versões `v0.2.0` e `v0.3.0`.
+- **Cobertura integral do workspace (`9/9` projetos):** `7` projetos Java/Maven (`fis`, `fis-service`, `fis-batch`, `gal-common`, `gal-service`, `gal-web`, `gal-batch`) e `2` projetos Flutter/Dart (`eon`, `gal-mobile`), consolidando `30` manifestos, `220` declarações de dependências (`120` Maven + `100` Flutter/Dart), `13` relações interprojetos (diferenciando `bom_import`, `build_library` e `rest_api`, incluindo a relação cross-domain `gal-mobile → fis-service`) e `12` anomalias/observações/limitações classificadas.
+- **Validações, testes e determinismo:** `Dependency Validator` (`9/9 PASS`, `0` erros, `0` `[STALE]`, `12` avisos `[QUALITY]`), `Context Validator` (`9/9 PASSED`, `0` erros/avisos), `Skill Validator` (`16/16 PASS`, `0` erros/avisos), `15/15` testes `unittest` com fixtures sintéticas, `6/6` cenários supervisionados de integração `PASS` e `10/10` artefatos canônicos determinísticos comprovados por SHA-256 sobre a baseline final.
+- **Aceite formal:** registrado em `.harness/evaluations/results/v0.4.0/RELEASE-ACCEPTANCE.md` e `.harness/evaluations/results/v0.4.0/dependency-intelligence-integration.md`.
+- **Próxima versão planejada:** `v0.5.0 — Agent Runtime` (não iniciada).
+
+### Added
+
+- **Ferramenta `Dependency Intelligence` em Python 3.12 (`.harness/tools/dependency-intelligence/`):** `common.py`, `maven_extractor.py`, `flutter_extractor.py`, `graph_builder.py`, `extract_dependencies.py`, `validate_dependencies.py`, `query_dependencies.py` e suíte `unittest` com fixtures sintéticas (`tests/test_dependency_intelligence.py`), offline, estática e sem dependências Python adicionais.
+- **Artefatos derivados e JSON Schemas Draft 2020-12 (`.harness/dependencies/`):** `schemas/project-inventory.schema.json`, `schemas/dependency-graph.schema.json`, `projects/{project_id}.json` (`9/9`), `graph.json` (`coverage_mode: "full"` com `source_hashes`), `README.md` e contrato compartilhado `USAGE-CONTRACT.md`.
+- **Detecção de anomalias, constraints e staleness:** `VERSION_DRIFT` (`fis-batch` `2.4.9` vs `fis` `2.4.12`), `MULTIPLE_DECLARED_VERSIONS` (`jasperreports` em `fis`), `SNAPSHOT_DEPENDENCY` (`fis`), `RELATED_ARTIFACT_VERSION_OBSERVATION` (`poi`/`poi-ooxml` em `fis`), `UNUSED_PROPERTY` (`gal-common`), classificação estática de constraints SDK (`CONSTRAINT_PARTIAL_OVERLAP` em `eon` + `simple_rsa3`), `LOCKFILE_MISSING` e `FVM_CONFIG_MISSING` (`eon`, `gal-mobile`), além de verificação read-only de staleness por commit `HEAD`, working tree, SHA-256 de manifestos, `source_hashes` do grafo e aparecimento de `pubspec.lock`/FVM.
+- **Consultas estruturadas read-only (`query_dependencies.py`):** subcomandos `deps`, `consumers`, `anomalies` e `summary` com saída JSON, travessia transitiva protegida contra ciclos e diferenciação explícita entre quantidade de relações diretas (`direct_relations_count`) e projetos únicos (`unique_direct_consumers_count` / `unique_direct_providers_count`).
+
+### Changed
+
+- **Registro declarativo e integração com skills:** seção `dependencies:` e `paths.dependencies` adicionados em `.harness/config.yaml`; skills `context-selection` (`active`/`approved`) e `impact-analysis` (`experimental`/`approved`) integradas de forma seletiva e declarativa ao `USAGE-CONTRACT.md`, com pré-validação de atualidade e fallback declarativo sem regeneração automática.
+- **Metadados globais de release:** `workspace.yaml`, `.harness/config.yaml`, `.harness/skills/registry.yaml`, `README.md` e `CHANGELOG.md` atualizados para `0.4.0` (`status: released`), com regeneração controlada de `.harness/dependencies/graph.json` para sincronizar `source_hashes` de `workspace.yaml`.
+
+### Security & Limitations
+
+- Controles preservados: operação 100% offline, redact-by-default (`816` propriedades de `<profiles>` Maven redigidas), bloqueio de XML DTD/ENTITY, rejeição de chaves duplicadas YAML/JSON, proteção contra path traversal e symlinks/junctions, bloqueio de `$ref` remoto.
+- Limitações explícitas mantidas: análise estática sem execução de Maven/Flutter/Dart (`transitive_tree_resolved: false`, `effective_runtime_version: null`), ausência de `pubspec.lock` e FVM em `eon` e `gal-mobile`, sem auditoria externa de vulnerabilidades, sem regeneração automática, sem enforcement por runtime (`runtime_enabled: false`).
+
+---
+
 ## [0.3.0] — 2026-12-16 — Skills Engineering
 
 ### Resumo do fechamento formal

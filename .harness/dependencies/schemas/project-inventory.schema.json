@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/schemas/project-inventory.schema.json",
+  "title": "INF Harness Project Dependency Inventory",
+  "description": "Schema JSON Draft 2020-12 para validacao deterministica e offline de inventarios derivados de dependencias por projeto (.harness/dependencies/projects/{project_id}.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metadata",
+    "project",
+    "git_baseline",
+    "manifests",
+    "sdk_and_runtime",
+    "modules",
+    "dependencies",
+    "relations",
+    "anomalies",
+    "limitations",
+    "extraction_coverage"
+  ],
+  "$defs": {
+    "nullableString": {
+      "type": ["string", "null"]
+    },
+    "nullableBoolean": {
+      "type": ["boolean", "null"]
+    },
+    "confidenceState": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "inferred",
+        "pending-verification",
+        "unknown",
+        "conflicting",
+        "stale"
+      ]
+    },
+    "relationKind": {
+      "type": "string",
+      "enum": [
+        "module_aggregation",
+        "parent_inheritance",
+        "bom_import",
+        "build_library",
+        "rest_api",
+        "local_package",
+        "contextual"
+      ]
+    },
+    "sourceOfTruth": {
+      "type": "string",
+      "enum": [
+        "manifest-extracted",
+        "workspace-declared",
+        "context-profile"
+      ]
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "locator"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "locator": { "type": "string", "minLength": 1 }
+      }
+    },
+    "manifestEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "kind", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "pom-root",
+            "pom-module",
+            "pubspec",
+            "pubspec-local-package",
+            "pubspec-lock",
+            "fvm-rc",
+            "fvm-config"
+          ]
+        },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "parentRef": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["group_id", "artifact_id", "version", "relative_path", "local_parent_module_id"],
+      "properties": {
+        "group_id": { "$ref": "#/$defs/nullableString" },
+        "artifact_id": { "$ref": "#/$defs/nullableString" },
+        "version": { "$ref": "#/$defs/nullableString" },
+        "relative_path": { "$ref": "#/$defs/nullableString" },
+        "local_parent_module_id": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "moduleEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_id",
+        "name",
+        "role",
+        "manifest_path",
+        "coordinates",
+        "parent_ref",
+        "aggregated_modules"
+      ],
+      "properties": {
+        "module_id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "role": {
+          "type": "string",
+          "enum": ["root-aggregator", "module", "app", "local-package"]
+        },
+        "manifest_path": { "type": "string", "minLength": 1 },
+        "coordinates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["group_id", "artifact_id", "declared_version", "resolved_version", "packaging"],
+          "properties": {
+            "group_id": { "$ref": "#/$defs/nullableString" },
+            "artifact_id": { "$ref": "#/$defs/nullableString" },
+            "declared_version": { "$ref": "#/$defs/nullableString" },
+            "resolved_version": { "$ref": "#/$defs/nullableString" },
+            "packaging": { "$ref": "#/$defs/nullableString" }
+          }
+        },
+        "parent_ref": { "$ref": "#/$defs/parentRef" },
+        "aggregated_modules": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "dependencyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "module_id",
+        "ecosystem",
+        "section",
+        "origin",
+        "name",
+        "group_id",
+        "artifact_id",
+        "target_project_id",
+        "target_module_id",
+        "declared_version",
+        "statically_resolved_version",
+        "managed_version",
+        "locked_version",
+        "effective_runtime_version",
+        "resolution_status",
+        "scope",
+        "type",
+        "classifier",
+        "optional",
+        "exclusions",
+        "source_descriptor",
+        "raw_declaration_sanitized",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "module_id": { "type": "string", "minLength": 1 },
+        "ecosystem": { "type": "string", "enum": ["maven", "flutter"] },
+        "section": {
+          "type": "string",
+          "enum": [
+            "dependency",
+            "dependency_management",
+            "bom_import",
+            "dev_dependency",
+            "dependency_override"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "inf-internal",
+            "sefaz-corporate",
+            "third-party",
+            "hosted",
+            "sdk",
+            "path",
+            "git"
+          ]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "group_id": { "$ref": "#/$defs/nullableString" },
+        "artifact_id": { "$ref": "#/$defs/nullableString" },
+        "target_project_id": { "$ref": "#/$defs/nullableString" },
+        "target_module_id": { "$ref": "#/$defs/nullableString" },
+        "declared_version": { "$ref": "#/$defs/nullableString" },
+        "statically_resolved_version": { "$ref": "#/$defs/nullableString" },
+        "managed_version": { "$ref": "#/$defs/nullableString" },
+        "locked_version": { "$ref": "#/$defs/nullableString" },
+        "effective_runtime_version": { "$ref": "#/$defs/nullableString" },
+        "resolution_status": {
+          "type": "string",
+          "enum": [
+            "resolved-static",
+            "managed-static",
+            "locked",
+            "constraint-only",
+            "unresolved",
+            "circular-property",
+            "unknown"
+          ]
+        },
+        "scope": { "$ref": "#/$defs/nullableString" },
+        "type": { "$ref": "#/$defs/nullableString" },
+        "classifier": { "$ref": "#/$defs/nullableString" },
+        "optional": { "$ref": "#/$defs/nullableBoolean" },
+        "exclusions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "source_descriptor": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "boolean", "null"] }
+        },
+        "raw_declaration_sanitized": { "type": "string", "minLength": 1 },
+        "confidence": { "$ref": "#/$defs/confidenceState" },
+        "evidence": { "$ref": "#/$defs/evidenceRef" }
+      }
+    },
+    "relationEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_project_id",
+        "source_module_id",
+        "target_project_id",
+        "target_module_id",
+        "relation_kind",
+        "source_of_truth",
+        "version_declared",
+        "version_resolved_static",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source_project_id": { "type": "string", "minLength": 1 },
+        "source_module_id": { "$ref": "#/$defs/nullableString" },
+        "target_project_id": { "type": "string", "minLength": 1 },
+        "target_module_id": { "$ref": "#/$defs/nullableString" },
+        "relation_kind": { "$ref": "#/$defs/relationKind" },
+        "source_of_truth": { "$ref": "#/$defs/sourceOfTruth" },
+        "version_declared": { "$ref": "#/$defs/nullableString" },
+        "version_resolved_static": { "$ref": "#/$defs/nullableString" },
+        "confidence": { "$ref": "#/$defs/confidenceState" },
+        "evidence": { "$ref": "#/$defs/evidenceRef" }
+      }
+    },
+    "anomalyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "code", "category", "severity", "project_id", "message", "target", "evidence"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "code": {
+          "type": "string",
+          "enum": [
+            "VERSION_DRIFT",
+            "MULTIPLE_DECLARED_VERSIONS",
+            "SNAPSHOT_DEPENDENCY",
+            "UNRESOLVED_PROPERTY",
+            "CIRCULAR_PROPERTY",
+            "UNMAPPED_INTERNAL_REFERENCE",
+            "LOCKFILE_MISSING",
+            "FVM_CONFIG_MISSING",
+            "CONSTRAINT_MISMATCH",
+            "CONSTRAINT_PARTIAL_OVERLAP",
+            "CONSTRAINT_INDETERMINATE",
+            "LOCAL_PATH_UNMAPPED",
+            "UNUSED_PROPERTY",
+            "RELATED_ARTIFACT_VERSION_OBSERVATION",
+            "STALE_INVENTORY",
+            "SENSITIVE_VALUE_REDACTED"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["observation", "limitation", "conflict", "incompatibility"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "project_id": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "target": { "$ref": "#/$defs/nullableString" },
+        "evidence": { "$ref": "#/$defs/evidenceRef" }
+      }
+    },
+    "limitationEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "scope"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_id",
+        "harness_version",
+        "static_only",
+        "deterministic_order",
+        "source_workspace_manifest",
+        "coverage_scope"
+      ],
+      "properties": {
+        "schema_id": { "type": "string", "const": "https://inf.local/harness/schemas/project-inventory.schema.json" },
+        "harness_version": { "type": "string", "minLength": 1 },
+        "static_only": { "type": "boolean", "const": true },
+        "deterministic_order": { "type": "boolean", "const": true },
+        "source_workspace_manifest": { "type": "string", "const": "workspace.yaml" },
+        "coverage_scope": { "type": "string", "enum": ["pilot", "full"] }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "domain",
+        "type",
+        "language",
+        "framework",
+        "ecosystem",
+        "repository_path",
+        "declared_version"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "domain": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 1 },
+        "framework": { "$ref": "#/$defs/nullableString" },
+        "ecosystem": { "type": "string", "enum": ["maven", "flutter"] },
+        "repository_path": { "type": "string", "minLength": 1 },
+        "declared_version": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "git_baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "working_tree_state"],
+      "properties": {
+        "commit": { "type": "string", "pattern": "^([0-9a-f]{40}|unknown)$" },
+        "working_tree_state": { "type": "string", "enum": ["clean", "dirty", "unknown"] }
+      }
+    },
+    "manifests": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/manifestEntry" }
+    },
+    "sdk_and_runtime": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/moduleEntry" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/dependencyEntry" }
+    },
+    "relations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relationEntry" }
+    },
+    "anomalies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/anomalyEntry" }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/limitationEntry" }
+    },
+    "extraction_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "manifests_parsed",
+        "modules_discovered",
+        "dependencies_extracted",
+        "transitive_tree_resolved"
+      ],
+      "properties": {
+        "mode": { "type": "string", "const": "static-only" },
+        "manifests_parsed": { "type": "integer", "minimum": 1 },
+        "modules_discovered": { "type": "integer", "minimum": 1 },
+        "dependencies_extracted": { "type": "integer", "minimum": 0 },
+        "transitive_tree_resolved": { "type": "boolean", "const": false }
+      }
+    }
+  }
+}

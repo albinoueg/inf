@@ -1,0 +1,618 @@
+{
+  "anomalies": [
+    {
+      "category": "observation",
+      "code": "CONSTRAINT_PARTIAL_OVERLAP",
+      "evidence": {
+        "locator": "environment.sdk",
+        "path": "projects/fis/eon/packages/simple_rsa3-2.0.2/pubspec.yaml"
+      },
+      "id": "eon:CONSTRAINT_PARTIAL_OVERLAP:simple_rsa3:environment.sdk",
+      "message": "Constraints Dart SDK parcialmente sobrepostas entre raiz ('>=2.12.0 <3.0.0') e pacote local 'simple_rsa3' ('>=2.17.1 <3.0.0'); intersecao nao vazia (nao constitui incompatibilidade comprovada).",
+      "project_id": "eon",
+      "severity": "low",
+      "target": "simple_rsa3"
+    },
+    {
+      "category": "limitation",
+      "code": "FVM_CONFIG_MISSING",
+      "evidence": {
+        "locator": "environment",
+        "path": "projects/fis/eon/pubspec.yaml"
+      },
+      "id": "eon:FVM_CONFIG_MISSING:fvm:environment",
+      "message": "Configuracao FVM (.fvmrc ou .fvm/fvm_config.json) ausente; versao efetiva do Flutter SDK utilizada em build/CI permanece desconhecida.",
+      "project_id": "eon",
+      "severity": "low",
+      "target": "fvm"
+    },
+    {
+      "category": "limitation",
+      "code": "LOCKFILE_MISSING",
+      "evidence": {
+        "locator": "repository.root",
+        "path": "projects/fis/eon/pubspec.yaml"
+      },
+      "id": "eon:LOCKFILE_MISSING:pubspec.lock:repository.root",
+      "message": "Arquivo pubspec.lock ausente no repositorio; versoes resolvidas exatas e pacotes transitivos permanecem desconhecidos.",
+      "project_id": "eon",
+      "severity": "medium",
+      "target": "pubspec.lock"
+    },
+    {
+      "category": "conflict",
+      "code": "MULTIPLE_DECLARED_VERSIONS",
+      "evidence": {
+        "locator": "dependencies.dependency[32](net.sf.jasperreports:jasperreports)",
+        "path": "projects/fis/fis/fis-domain/pom.xml"
+      },
+      "id": "fis:MULTIPLE_DECLARED_VERSIONS:net.sf.jasperreports:jasperreports:dependencies.dependency[32](net.sf.jasperreports:jasperreports)",
+      "message": "Multiplas versoes declaradas para net.sf.jasperreports:jasperreports dentro de fis: 6.15.0, 6.3.0. Divergencia declarada nao comprova incompatibilidade em runtime.",
+      "project_id": "fis",
+      "severity": "medium",
+      "target": "net.sf.jasperreports:jasperreports"
+    },
+    {
+      "category": "observation",
+      "code": "RELATED_ARTIFACT_VERSION_OBSERVATION",
+      "evidence": {
+        "locator": "dependencies.dependency[26](org.apache.poi:poi)",
+        "path": "projects/fis/fis/fis-domain/pom.xml"
+      },
+      "id": "fis:RELATED_ARTIFACT_VERSION_OBSERVATION:org.apache.poi:poi|poi-ooxml:dependencies.dependency[26](org.apache.poi:poi)",
+      "message": "Artefatos relacionados do mesmo groupId (org.apache.poi:poi:3.17 e org.apache.poi:poi-ooxml:3.12) possuem versoes declaradas distintas; observacao estatica que nao comprova conflito ou incompatibilidade.",
+      "project_id": "fis",
+      "severity": "low",
+      "target": "org.apache.poi:poi|poi-ooxml"
+    },
+    {
+      "category": "observation",
+      "code": "SNAPSHOT_DEPENDENCY",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.economia:templates-thymeleaf)",
+        "path": "projects/fis/fis/fis-web/pom.xml"
+      },
+      "id": "fis:SNAPSHOT_DEPENDENCY:br.gov.go.economia:templates-thymeleaf:dependencies.dependency[1](br.gov.go.economia:templates-thymeleaf)",
+      "message": "Dependencia SNAPSHOT declarada (br.gov.go.economia:templates-thymeleaf:1.0.0.RC1-SNAPSHOT); versao mutavel sem garantia de reprodutibilidade.",
+      "project_id": "fis",
+      "severity": "medium",
+      "target": "br.gov.go.economia:templates-thymeleaf"
+    },
+    {
+      "category": "observation",
+      "code": "SNAPSHOT_DEPENDENCY",
+      "evidence": {
+        "locator": "dependencies.dependency[37](br.gov.go.sefaz:economia-s3-obs)",
+        "path": "projects/fis/fis/fis-domain/pom.xml"
+      },
+      "id": "fis:SNAPSHOT_DEPENDENCY:br.gov.go.sefaz:economia-s3-obs:dependencies.dependency[37](br.gov.go.sefaz:economia-s3-obs)",
+      "message": "Dependencia SNAPSHOT declarada (br.gov.go.sefaz:economia-s3-obs:1.0.0.RC01-SNAPSHOT); versao mutavel sem garantia de reprodutibilidade.",
+      "project_id": "fis",
+      "severity": "medium",
+      "target": "br.gov.go.sefaz:economia-s3-obs"
+    },
+    {
+      "category": "conflict",
+      "code": "VERSION_DRIFT",
+      "evidence": {
+        "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis)",
+        "path": "projects/fis/fis-batch/pom.xml"
+      },
+      "id": "fis-batch:VERSION_DRIFT:br.gov.go.sefaz:fis:dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis)",
+      "message": "Divergencia de versao entre fis-batch (br.gov.go.sefaz:fis:2.4.9) e versao observada no repositorio de fis (2.4.12). Divergencia declarada nao implica falha comprovada em runtime.",
+      "project_id": "fis-batch",
+      "severity": "medium",
+      "target": "br.gov.go.sefaz:fis"
+    },
+    {
+      "category": "conflict",
+      "code": "VERSION_DRIFT",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-domain)",
+        "path": "projects/fis/fis-batch/fis-batch-domain/pom.xml"
+      },
+      "id": "fis-batch:VERSION_DRIFT:br.gov.go.sefaz:fis-domain:dependencies.dependency[1](br.gov.go.sefaz:fis-domain)",
+      "message": "Divergencia de versao entre fis-batch (br.gov.go.sefaz:fis-domain:2.4.9) e versao observada no repositorio de fis (2.4.12). Divergencia declarada nao implica falha comprovada em runtime.",
+      "project_id": "fis-batch",
+      "severity": "medium",
+      "target": "br.gov.go.sefaz:fis-domain"
+    },
+    {
+      "category": "observation",
+      "code": "UNUSED_PROPERTY",
+      "evidence": {
+        "locator": "properties.jasperreports.version",
+        "path": "projects/gal/fis-infotransito-common/pom.xml"
+      },
+      "id": "gal-common:UNUSED_PROPERTY:jasperreports.version:properties.jasperreports.version",
+      "message": "Propriedade de versao 'jasperreports.version' declarada no POM raiz de gal-common sem uso observado em dependencias extraidas.",
+      "project_id": "gal-common",
+      "severity": "low",
+      "target": "jasperreports.version"
+    },
+    {
+      "category": "limitation",
+      "code": "FVM_CONFIG_MISSING",
+      "evidence": {
+        "locator": "environment",
+        "path": "projects/gal/fis-infotransito-mobile/pubspec.yaml"
+      },
+      "id": "gal-mobile:FVM_CONFIG_MISSING:fvm:environment",
+      "message": "Configuracao FVM (.fvmrc ou .fvm/fvm_config.json) ausente; versao efetiva do Flutter SDK utilizada em build/CI permanece desconhecida.",
+      "project_id": "gal-mobile",
+      "severity": "low",
+      "target": "fvm"
+    },
+    {
+      "category": "limitation",
+      "code": "LOCKFILE_MISSING",
+      "evidence": {
+        "locator": "repository.root",
+        "path": "projects/gal/fis-infotransito-mobile/pubspec.yaml"
+      },
+      "id": "gal-mobile:LOCKFILE_MISSING:pubspec.lock:repository.root",
+      "message": "Arquivo pubspec.lock ausente no repositorio; versoes resolvidas exatas e pacotes transitivos permanecem desconhecidos.",
+      "project_id": "gal-mobile",
+      "severity": "medium",
+      "target": "pubspec.lock"
+    }
+  ],
+  "coverage": {
+    "inventoried_projects": [
+      "eon",
+      "fis",
+      "fis-batch",
+      "fis-service",
+      "gal-batch",
+      "gal-common",
+      "gal-mobile",
+      "gal-service",
+      "gal-web"
+    ],
+    "referenced_projects": [],
+    "total_workspace_projects": 9,
+    "uncovered_projects": []
+  },
+  "edges": [
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "domains.fis.projects[id=eon].dependencies[project=fis-service]",
+          "path": "workspace.yaml"
+        },
+        {
+          "locator": "dependencies.internal[project_id=fis-service]",
+          "path": ".harness/context/projects/eon/PROFILE.yaml"
+        }
+      ],
+      "id": "eon:root->fis-service:root:rest_api",
+      "relation_kind": "rest_api",
+      "source_module_id": null,
+      "source_of_truth": "context-profile",
+      "source_project_id": "eon",
+      "target_module_id": null,
+      "target_observed_version": "2.4.8",
+      "target_project_id": "fis-service",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "conflicting",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis)",
+          "path": "projects/fis/fis-batch/pom.xml"
+        }
+      ],
+      "id": "fis-batch:fis-batch:fis-batch->fis:fis:fis:bom_import",
+      "relation_kind": "bom_import",
+      "source_module_id": "fis-batch:fis-batch",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-batch",
+      "target_module_id": "fis:fis",
+      "target_observed_version": "2.4.12",
+      "target_project_id": "fis",
+      "version_declared": "${br.gov.go.sefaz.fis.version}",
+      "version_resolved_static": "2.4.9"
+    },
+    {
+      "confidence": "conflicting",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-domain)",
+          "path": "projects/fis/fis-batch/fis-batch-domain/pom.xml"
+        }
+      ],
+      "id": "fis-batch:fis-batch:fis-batch-domain->fis:fis:fis-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "fis-batch:fis-batch-domain",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-batch",
+      "target_module_id": "fis:fis-domain",
+      "target_observed_version": "2.4.12",
+      "target_project_id": "fis",
+      "version_declared": "${br.gov.go.sefaz.fis.version}",
+      "version_resolved_static": "2.4.9"
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis)",
+          "path": "projects/fis/fis-service/pom.xml"
+        }
+      ],
+      "id": "fis-service:fis-service:fis-service->fis:fis:fis:bom_import",
+      "relation_kind": "bom_import",
+      "source_module_id": "fis-service:fis-service",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis:fis",
+      "target_observed_version": "2.4.12",
+      "target_project_id": "fis",
+      "version_declared": "${br.gov.go.sefaz.fis.version}",
+      "version_resolved_static": "2.4.12"
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencies.dependency[2](br.gov.go.sefaz:fis-domain)",
+          "path": "projects/fis/fis-service/fis-service-rest/pom.xml"
+        }
+      ],
+      "id": "fis-service:fis-service:fis-service-rest->fis:fis:fis-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "fis-service:fis-service-rest",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis:fis-domain",
+      "target_observed_version": "2.4.12",
+      "target_project_id": "fis",
+      "version_declared": "${br.gov.go.sefaz.fis.version}",
+      "version_resolved_static": "2.4.12"
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common)",
+          "path": "projects/gal/fis-infotransito-batch/pom.xml"
+        }
+      ],
+      "id": "gal-batch:gal-batch:fis-infotransito-batch->gal-common:gal-common:fis-infotransito-common:bom_import",
+      "relation_kind": "bom_import",
+      "source_module_id": "gal-batch:fis-infotransito-batch",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-common:fis-infotransito-common",
+      "target_observed_version": "1.9.1",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common-domain)",
+          "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+        }
+      ],
+      "id": "gal-batch:gal-batch:fis-infotransito-batch-domain->gal-common:gal-common:fis-infotransito-common-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-batch:fis-infotransito-batch-domain",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-common:fis-infotransito-common-domain",
+      "target_observed_version": "1.9.1",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": true,
+      "evidence": [
+        {
+          "locator": "domains.gal.projects[id=gal-mobile].dependencies[project=fis-service]",
+          "path": "workspace.yaml"
+        },
+        {
+          "locator": "dependencies.internal[project_id=fis-service]",
+          "path": ".harness/context/projects/gal-mobile/PROFILE.yaml"
+        }
+      ],
+      "id": "gal-mobile:root->fis-service:root:rest_api",
+      "relation_kind": "rest_api",
+      "source_module_id": null,
+      "source_of_truth": "context-profile",
+      "source_project_id": "gal-mobile",
+      "target_module_id": null,
+      "target_observed_version": "2.4.8",
+      "target_project_id": "fis-service",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "domains.gal.projects[id=gal-mobile].dependencies[project=gal-service]",
+          "path": "workspace.yaml"
+        },
+        {
+          "locator": "dependencies.internal[project_id=gal-service]",
+          "path": ".harness/context/projects/gal-mobile/PROFILE.yaml"
+        }
+      ],
+      "id": "gal-mobile:root->gal-service:root:rest_api",
+      "relation_kind": "rest_api",
+      "source_module_id": null,
+      "source_of_truth": "context-profile",
+      "source_project_id": "gal-mobile",
+      "target_module_id": null,
+      "target_observed_version": "1.8.1",
+      "target_project_id": "gal-service",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common)",
+          "path": "projects/gal/fis-infotransito-service/pom.xml"
+        }
+      ],
+      "id": "gal-service:gal-service:fis-infotransito-service->gal-common:gal-common:fis-infotransito-common:bom_import",
+      "relation_kind": "bom_import",
+      "source_module_id": "gal-service:fis-infotransito-service",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-service",
+      "target_module_id": "gal-common:fis-infotransito-common",
+      "target_observed_version": "1.9.1",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common-domain)",
+          "path": "projects/gal/fis-infotransito-service/fis-infotransito-service-domain/pom.xml"
+        }
+      ],
+      "id": "gal-service:gal-service:fis-infotransito-service-domain->gal-common:gal-common:fis-infotransito-common-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-service:fis-infotransito-service-domain",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-service",
+      "target_module_id": "gal-common:fis-infotransito-common-domain",
+      "target_observed_version": "1.9.1",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common)",
+          "path": "projects/gal/fis-infotransito-web/pom.xml"
+        }
+      ],
+      "id": "gal-web:gal-web:fis-infotransito-web->gal-common:gal-common:fis-infotransito-common:bom_import",
+      "relation_kind": "bom_import",
+      "source_module_id": "gal-web:fis-infotransito-web",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-common:fis-infotransito-common",
+      "target_observed_version": "1.9.1",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "cross_domain": false,
+      "evidence": [
+        {
+          "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common-domain)",
+          "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-domain/pom.xml"
+        }
+      ],
+      "id": "gal-web:gal-web:fis-infotransito-web-domain->gal-common:gal-common:fis-infotransito-common-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-web:fis-infotransito-web-domain",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-common:fis-infotransito-common-domain",
+      "target_observed_version": "1.9.1",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    }
+  ],
+  "limitations": [
+    {
+      "code": "GRAPH_TRANSITIVE_IS_POTENTIAL_REACH_ONLY",
+      "message": "Caminhos transitivos no grafo representam alcance potencial entre projetos no grafo estatico conhecido, NAO uma arvore transitiva efetivamente resolvida pelo Maven ou pub nem impacto semântico comprovado.",
+      "scope": "graph:traversal"
+    },
+    {
+      "code": "STATIC_EXTRACTION_NO_BUILD_EXECUTION",
+      "message": "Nenhuma ferramenta de build (Maven, Flutter, Dart) foi executada; artefatos corporativos externos e dependencias transitivas de terceiros nao sao resolvidos.",
+      "scope": "graph:global"
+    },
+    {
+      "code": "WORKSPACE_FULL_COVERAGE_NOT_EXTERNAL_RESOLUTION",
+      "message": "Cobertura integral do workspace (9/9 projetos declarados em workspace.yaml); nao equivale a resolucao completa de dependencias transitivas externas, artefatos corporativos fora do workspace ou consumidores externos.",
+      "scope": "graph:coverage"
+    }
+  ],
+  "metadata": {
+    "coverage_mode": "full",
+    "deterministic_order": true,
+    "harness_version": "0.4.0-mvp",
+    "schema_id": "https://inf.local/harness/schemas/dependency-graph.schema.json",
+    "source_workspace_manifest": "workspace.yaml",
+    "static_only": true
+  },
+  "nodes": [
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/fis/eon/packages/simple_rsa3-2.0.2/pubspec.yaml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "2.10.37+370",
+      "domain": "fis",
+      "ecosystem": "flutter",
+      "git_commit": "4ab4c87a806c215ed1575ec199da73d444dcf95f",
+      "inventory_path": ".harness/dependencies/projects/eon.json",
+      "name": "EON",
+      "project_id": "eon"
+    },
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/fis/fis/fis-domain/pom.xml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "2.4.12",
+      "domain": "fis",
+      "ecosystem": "maven",
+      "git_commit": "eceec1be7dc328b307ec3118a1fd10572fdc0162",
+      "inventory_path": ".harness/dependencies/projects/fis.json",
+      "name": "FIS",
+      "project_id": "fis"
+    },
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/fis/fis-batch/fis-batch-domain/pom.xml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "2.4.6",
+      "domain": "fis",
+      "ecosystem": "maven",
+      "git_commit": "9798afa0af329e3861b51cb2f91ed8b87b2fc666",
+      "inventory_path": ".harness/dependencies/projects/fis-batch.json",
+      "name": "FIS-BATCH",
+      "project_id": "fis-batch"
+    },
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/fis/fis-service/fis-service-ear/pom.xml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "2.4.8",
+      "domain": "fis",
+      "ecosystem": "maven",
+      "git_commit": "6d76a4f542531022351404a4f492c5660c9400ea",
+      "inventory_path": ".harness/dependencies/projects/fis-service.json",
+      "name": "FIS-SERVICE",
+      "project_id": "fis-service"
+    },
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "1.3.1",
+      "domain": "gal",
+      "ecosystem": "maven",
+      "git_commit": "998eeafd036104da4e9a8cdab4946d9c86684534",
+      "inventory_path": ".harness/dependencies/projects/gal-batch.json",
+      "name": "FIS-INFOTRANSITO-BATCH",
+      "project_id": "gal-batch"
+    },
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/gal/fis-infotransito-common/fis-infotransito-common-domain/pom.xml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "1.9.1",
+      "domain": "gal",
+      "ecosystem": "maven",
+      "git_commit": "c90bb7d5d40b918dcd2a5ca0094ea18472394bb3",
+      "inventory_path": ".harness/dependencies/projects/gal-common.json",
+      "name": "FIS-INFOTRANSITO-COMMON",
+      "project_id": "gal-common"
+    },
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/gal/fis-infotransito-mobile/pubspec.yaml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "1.4.11+163",
+      "domain": "gal",
+      "ecosystem": "flutter",
+      "git_commit": "7c3f1b026408b2b91f1a9175cde264c84537e262",
+      "inventory_path": ".harness/dependencies/projects/gal-mobile.json",
+      "name": "FIS-INFOTRANSITO-MOBILE",
+      "project_id": "gal-mobile"
+    },
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/gal/fis-infotransito-service/fis-infotransito-service-domain/pom.xml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "1.8.1",
+      "domain": "gal",
+      "ecosystem": "maven",
+      "git_commit": "cc2b151d7090c0e15c6b85997bb4bd687104ca49",
+      "inventory_path": ".harness/dependencies/projects/gal-service.json",
+      "name": "FIS-INFOTRANSITO-SERVICE",
+      "project_id": "gal-service"
+    },
+    {
+      "coordinate_evidence": {
+        "locator": "manifest.root",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-domain/pom.xml"
+      },
+      "coverage_status": "inventoried",
+      "declared_version": "1.8.1",
+      "domain": "gal",
+      "ecosystem": "maven",
+      "git_commit": "c13d0c3b167dd3ad826137bed6e666ec1fe89e95",
+      "inventory_path": ".harness/dependencies/projects/gal-web.json",
+      "name": "FIS-INFOTRANSITO-WEB",
+      "project_id": "gal-web"
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": [
+    {
+      "path": ".harness/context/projects/eon/PROFILE.yaml",
+      "sha256": "bf1698b34b5dd7800f3bc5fdb1a1c7591a3cdba5b41ad2d49bc781ea4263ea34"
+    },
+    {
+      "path": ".harness/context/projects/gal-mobile/PROFILE.yaml",
+      "sha256": "b424957a8d3d0a725432805c8411a3c343edfd63db7f110d76eaa32322ecca0d"
+    },
+    {
+      "path": "workspace.yaml",
+      "sha256": "e4eeed635190e4a781826749c4b310f5a279d45a25b65c4d73dc126086d7e41a"
+    }
+  ]
+}

@@ -18,8 +18,9 @@ Focar inicialmente no projeto e módulo de origem, registrando cada achado com `
 
 ## 2. Análise de impacto transitivo e entre repositórios (Etapa 4)
 
-Expandir a investigação progressivamente somente quando justificada pelo grafo de `workspace.yaml` e pelas evidências encontradas:
+Expandir a investigação progressivamente somente quando justificada pelo grafo de `workspace.yaml`, pelas consultas read-only da Dependency Intelligence (conforme [USAGE-CONTRACT.md](../../../dependencies/USAGE-CONTRACT.md)) e pelas evidências encontradas:
 
+- **Uso rigoroso da Dependency Intelligence:** diferenciar `bom_import` (gerenciamento de versões) de `build_library` (dependência de compilação) e `rest_api` (consumo HTTP); utilizar contagens de projetos únicos (`unique_direct_consumers_count`), preservar caminhos transitivos como **alcance potencial** (não impacto confirmado) e nunca confundir versão própria do projeto com versão consumida de uma dependência.
 - **Bibliotecas compartilhadas e módulos Maven:** alterações em bibliotecas como `gal-common` ou `fis` podem propagar para `gal-service`, `gal-web`, `gal-batch`, `fis-service` ou `fis-batch` conforme consumo real das classes/DTOs/serviços alterados.
 - **Contratos REST e serialização Java ↔ Dart:** alterações em APIs (`fis-service`, `gal-service`) exigem avaliar consumidores mapeados (`eon`, `gal-mobile`) quanto a rotas, verbos, parâmetros, DTOs, nullability, precisão decimal, envelopes de erro e autenticação — **sem presumir falha no cliente apenas por ele constar como consumidor no Context Repository**.
 - **Infraestrutura compartilhada mobile e *offline-first*:** mudanças em componentes compartilhados, clientes HTTP, persistência SQLite ou filas de sincronização (ex.: `gal-mobile`) podem afetar múltiplas features, estados da interface e garantias de sincronização.

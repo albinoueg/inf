@@ -1,0 +1,482 @@
+{
+  "anomalies": [],
+  "dependencies": [
+    {
+      "artifact_id": "fis-infotransito-common",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common)",
+        "path": "projects/gal/fis-infotransito-web/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-web:fis-infotransito-web:bom_import:br.gov.go.sefaz:fis-infotransito-common",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-web:fis-infotransito-web",
+      "name": "br.gov.go.sefaz:fis-infotransito-common",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-infotransito-common:${br.gov.go.sefaz.fis.infotransito.common.version} type=pom scope=import",
+      "resolution_status": "resolved-static",
+      "scope": "import",
+      "section": "bom_import",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.9.1",
+      "target_module_id": "gal-common:fis-infotransito-common",
+      "target_project_id": "gal-common",
+      "type": "pom"
+    },
+    {
+      "artifact_id": "fis-infotransito-common-domain",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common-domain)",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-domain/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-web:fis-infotransito-web-domain:dependency:br.gov.go.sefaz:fis-infotransito-common-domain",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-web:fis-infotransito-web-domain",
+      "name": "br.gov.go.sefaz:fis-infotransito-common-domain",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-infotransito-common-domain:${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.9.1",
+      "target_module_id": "gal-common:fis-infotransito-common-domain",
+      "target_project_id": "gal-common",
+      "type": null
+    },
+    {
+      "artifact_id": "fis-infotransito-web-web",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.infotransito.web.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-web-web)",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-ear/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-web:fis-infotransito-web-ear:dependency:br.gov.go.sefaz:fis-infotransito-web-web",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-web:fis-infotransito-web-ear",
+      "name": "br.gov.go.sefaz:fis-infotransito-web-web",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-infotransito-web-web:${br.gov.go.sefaz.fis.infotransito.web.version} type=war",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.8.1",
+      "target_module_id": "gal-web:fis-infotransito-web-web",
+      "target_project_id": "gal-web",
+      "type": "war"
+    },
+    {
+      "artifact_id": "fis-infotransito-web-domain",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.infotransito.web.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-web-domain)",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-web/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-web:fis-infotransito-web-web:dependency:br.gov.go.sefaz:fis-infotransito-web-domain",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-web:fis-infotransito-web-web",
+      "name": "br.gov.go.sefaz:fis-infotransito-web-domain",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-infotransito-web-domain:${br.gov.go.sefaz.fis.infotransito.web.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.8.1",
+      "target_module_id": "gal-web:fis-infotransito-web-domain",
+      "target_project_id": "gal-web",
+      "type": null
+    },
+    {
+      "artifact_id": "sefazgo-javaee-security-x509-portalsefaz",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.javaee.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[2](br.gov.go.sefaz:sefazgo-javaee-security-x509-portalsefaz)",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-web/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-web:fis-infotransito-web-web:dependency:br.gov.go.sefaz:sefazgo-javaee-security-x509-portalsefaz",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-web:fis-infotransito-web-web",
+      "name": "br.gov.go.sefaz:sefazgo-javaee-security-x509-portalsefaz",
+      "optional": null,
+      "origin": "sefaz-corporate",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:sefazgo-javaee-security-x509-portalsefaz:${br.gov.go.sefaz.javaee.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.17.1",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    }
+  ],
+  "extraction_coverage": {
+    "dependencies_extracted": 5,
+    "manifests_parsed": 4,
+    "mode": "static-only",
+    "modules_discovered": 4,
+    "transitive_tree_resolved": false
+  },
+  "git_baseline": {
+    "commit": "c13d0c3b167dd3ad826137bed6e666ec1fe89e95",
+    "working_tree_state": "clean"
+  },
+  "limitations": [
+    {
+      "code": "MAVEN_TRANSITIVE_TREE_NOT_RESOLVED_STATICALLY",
+      "message": "Extracao estatica de pom.xml nao executa Maven; a arvore transitiva efetiva (incluindo artefatos corporativos externos como br.gov.go.sefaz:sefazgo-javaee-*) permanece desconhecida e nao e presumida.",
+      "scope": "ecosystem:maven"
+    },
+    {
+      "code": "MAVEN_EFFECTIVE_VERSION_UNCONFIRMED_RUNTIME",
+      "message": "Versoes obtidas por substituicao estatica de propriedades (${...}) representam valores declarados nos manifestos locais, nao versoes efetivamente resolvidas em build ou implantadas em ambiente.",
+      "scope": "ecosystem:maven"
+    },
+    {
+      "code": "MAVEN_PROFILE_PROPERTIES_REDACTED",
+      "message": "Valores de propriedades em <profiles> nao sao extraidos nem persistidos por politica redact-by-default; apenas nomes de perfis detectados sao registrados.",
+      "scope": "security:sanitization"
+    }
+  ],
+  "manifests": [
+    {
+      "kind": "pom-module",
+      "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-domain/pom.xml",
+      "sha256": "331e2a3d18cad300b64e70ee78376320d4435986fd270f6ab7185a84202fb72a"
+    },
+    {
+      "kind": "pom-module",
+      "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-ear/pom.xml",
+      "sha256": "0ec07c8431e0bd1e25f7ca1c53c76ad7a75c209316ed8e025b242f96af348b6b"
+    },
+    {
+      "kind": "pom-module",
+      "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-web/pom.xml",
+      "sha256": "7e88244a1d852e546edcf4e25fb8e83a097cf5be40d52f8d2668104333326636"
+    },
+    {
+      "kind": "pom-root",
+      "path": "projects/gal/fis-infotransito-web/pom.xml",
+      "sha256": "16d4580f252557756729c6ee200ae79cfabd8b4efdb03b696464bb4dc6055cbf"
+    }
+  ],
+  "metadata": {
+    "coverage_scope": "full",
+    "deterministic_order": true,
+    "harness_version": "0.4.0-mvp",
+    "schema_id": "https://inf.local/harness/schemas/project-inventory.schema.json",
+    "source_workspace_manifest": "workspace.yaml",
+    "static_only": true
+  },
+  "modules": [
+    {
+      "aggregated_modules": [
+        "fis-infotransito-web-domain",
+        "fis-infotransito-web-ear",
+        "fis-infotransito-web-web"
+      ],
+      "coordinates": {
+        "artifact_id": "fis-infotransito-web",
+        "declared_version": "1.8.1",
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "pom",
+        "resolved_version": "1.8.1"
+      },
+      "manifest_path": "projects/gal/fis-infotransito-web/pom.xml",
+      "module_id": "gal-web:fis-infotransito-web",
+      "name": "fis-infotransito-web",
+      "parent_ref": null,
+      "role": "root-aggregator"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-infotransito-web-domain",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "jar",
+        "resolved_version": "1.8.1"
+      },
+      "manifest_path": "projects/gal/fis-infotransito-web/fis-infotransito-web-domain/pom.xml",
+      "module_id": "gal-web:fis-infotransito-web-domain",
+      "name": "fis-infotransito-web-domain",
+      "parent_ref": {
+        "artifact_id": "fis-infotransito-web",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "gal-web:fis-infotransito-web",
+        "relative_path": null,
+        "version": "1.8.1"
+      },
+      "role": "module"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-infotransito-web-ear",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "ear",
+        "resolved_version": "1.8.1"
+      },
+      "manifest_path": "projects/gal/fis-infotransito-web/fis-infotransito-web-ear/pom.xml",
+      "module_id": "gal-web:fis-infotransito-web-ear",
+      "name": "fis-infotransito-web-ear",
+      "parent_ref": {
+        "artifact_id": "fis-infotransito-web",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "gal-web:fis-infotransito-web",
+        "relative_path": null,
+        "version": "1.8.1"
+      },
+      "role": "module"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-infotransito-web-web",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "war",
+        "resolved_version": "1.8.1"
+      },
+      "manifest_path": "projects/gal/fis-infotransito-web/fis-infotransito-web-web/pom.xml",
+      "module_id": "gal-web:fis-infotransito-web-web",
+      "name": "fis-infotransito-web-web",
+      "parent_ref": {
+        "artifact_id": "fis-infotransito-web",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "gal-web:fis-infotransito-web",
+        "relative_path": null,
+        "version": "1.8.1"
+      },
+      "role": "module"
+    }
+  ],
+  "project": {
+    "declared_version": "1.8.1",
+    "domain": "gal",
+    "ecosystem": "maven",
+    "framework": null,
+    "id": "gal-web",
+    "language": "java",
+    "name": "FIS-INFOTRANSITO-WEB",
+    "repository_path": "projects/gal/fis-infotransito-web",
+    "type": "web"
+  },
+  "relations": [
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common)",
+        "path": "projects/gal/fis-infotransito-web/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web->gal-common:fis-infotransito-common:bom_import",
+      "relation_kind": "bom_import",
+      "source_module_id": "gal-web:fis-infotransito-web",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-common:fis-infotransito-common",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common-domain)",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-domain/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web-domain->gal-common:fis-infotransito-common-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-web:fis-infotransito-web-domain",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-common:fis-infotransito-common-domain",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-web-web)",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-ear/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web-ear->gal-web:fis-infotransito-web-web:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-web:fis-infotransito-web-ear",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-web:fis-infotransito-web-web",
+      "target_project_id": "gal-web",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.web.version}",
+      "version_resolved_static": "1.8.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-web-domain)",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-web/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web-web->gal-web:fis-infotransito-web-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-web:fis-infotransito-web-web",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-web:fis-infotransito-web-domain",
+      "target_project_id": "gal-web",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.web.version}",
+      "version_resolved_static": "1.8.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-infotransito-web-domain)",
+        "path": "projects/gal/fis-infotransito-web/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web->gal-web:fis-infotransito-web-domain:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "gal-web:fis-infotransito-web",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-web:fis-infotransito-web-domain",
+      "target_project_id": "gal-web",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-infotransito-web-ear)",
+        "path": "projects/gal/fis-infotransito-web/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web->gal-web:fis-infotransito-web-ear:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "gal-web:fis-infotransito-web",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-web:fis-infotransito-web-ear",
+      "target_project_id": "gal-web",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-infotransito-web-web)",
+        "path": "projects/gal/fis-infotransito-web/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web->gal-web:fis-infotransito-web-web:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "gal-web:fis-infotransito-web",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-web:fis-infotransito-web-web",
+      "target_project_id": "gal-web",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-domain/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web-domain->gal-web:fis-infotransito-web:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "gal-web:fis-infotransito-web-domain",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-web:fis-infotransito-web",
+      "target_project_id": "gal-web",
+      "version_declared": "1.8.1",
+      "version_resolved_static": "1.8.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-ear/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web-ear->gal-web:fis-infotransito-web:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "gal-web:fis-infotransito-web-ear",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-web:fis-infotransito-web",
+      "target_project_id": "gal-web",
+      "version_declared": "1.8.1",
+      "version_resolved_static": "1.8.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/gal/fis-infotransito-web/fis-infotransito-web-web/pom.xml"
+      },
+      "id": "gal-web:fis-infotransito-web-web->gal-web:fis-infotransito-web:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "gal-web:fis-infotransito-web-web",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-web",
+      "target_module_id": "gal-web:fis-infotransito-web",
+      "target_project_id": "gal-web",
+      "version_declared": "1.8.1",
+      "version_resolved_static": "1.8.1"
+    }
+  ],
+  "schema_version": 1,
+  "sdk_and_runtime": {
+    "compiler_source": "1.8",
+    "compiler_target": "1.8",
+    "profiles_detected": [
+      "desenv",
+      "homolog",
+      "local",
+      "prod"
+    ],
+    "properties_redacted_count": 32
+  }
+}

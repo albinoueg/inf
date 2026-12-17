@@ -1,0 +1,666 @@
+{
+  "anomalies": [],
+  "dependencies": [
+    {
+      "artifact_id": "fis-infotransito-common",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common)",
+        "path": "projects/gal/fis-infotransito-batch/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-batch:fis-infotransito-batch:bom_import:br.gov.go.sefaz:fis-infotransito-common",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch",
+      "name": "br.gov.go.sefaz:fis-infotransito-common",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-infotransito-common:${br.gov.go.sefaz.fis.infotransito.common.version} type=pom scope=import",
+      "resolution_status": "resolved-static",
+      "scope": "import",
+      "section": "bom_import",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.9.1",
+      "target_module_id": "gal-common:fis-infotransito-common",
+      "target_project_id": "gal-common",
+      "type": "pom"
+    },
+    {
+      "artifact_id": "fis-infotransito-common-domain",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common-domain)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-batch:fis-infotransito-batch-domain:dependency:br.gov.go.sefaz:fis-infotransito-common-domain",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-domain",
+      "name": "br.gov.go.sefaz:fis-infotransito-common-domain",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-infotransito-common-domain:${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.9.1",
+      "target_module_id": "gal-common:fis-infotransito-common-domain",
+      "target_project_id": "gal-common",
+      "type": null
+    },
+    {
+      "artifact_id": "sefazgo-javaee-batch",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.javaee.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[2](br.gov.go.sefaz:sefazgo-javaee-batch)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-batch:fis-infotransito-batch-domain:dependency:br.gov.go.sefaz:sefazgo-javaee-batch",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-domain",
+      "name": "br.gov.go.sefaz:sefazgo-javaee-batch",
+      "optional": null,
+      "origin": "sefaz-corporate",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:sefazgo-javaee-batch:${br.gov.go.sefaz.javaee.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.17.1",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "junit",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "4.13.2",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[3](junit:junit)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "junit",
+      "id": "gal-batch:fis-infotransito-batch-domain:dependency:junit:junit",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-domain",
+      "name": "junit:junit",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "junit:junit:4.13.2 scope=test",
+      "resolution_status": "resolved-static",
+      "scope": "test",
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "4.13.2",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "mockito-core",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "4.11.0",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[4](org.mockito:mockito-core)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "org.mockito",
+      "id": "gal-batch:fis-infotransito-batch-domain:dependency:org.mockito:mockito-core",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-domain",
+      "name": "org.mockito:mockito-core",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "org.mockito:mockito-core:4.11.0 scope=test",
+      "resolution_status": "resolved-static",
+      "scope": "test",
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "4.11.0",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "fis-infotransito-batch-rest",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.infotransito.batch.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-batch-rest)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-ear/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-batch:fis-infotransito-batch-ear:dependency:br.gov.go.sefaz:fis-infotransito-batch-rest",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-ear",
+      "name": "br.gov.go.sefaz:fis-infotransito-batch-rest",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-infotransito-batch-rest:${br.gov.go.sefaz.fis.infotransito.batch.version} type=war",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.3.1",
+      "target_module_id": "gal-batch:fis-infotransito-batch-rest",
+      "target_project_id": "gal-batch",
+      "type": "war"
+    },
+    {
+      "artifact_id": "fis-infotransito-batch-domain",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.infotransito.batch.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-batch-domain)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-batch:fis-infotransito-batch-rest:dependency:br.gov.go.sefaz:fis-infotransito-batch-domain",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-rest",
+      "name": "br.gov.go.sefaz:fis-infotransito-batch-domain",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-infotransito-batch-domain:${br.gov.go.sefaz.fis.infotransito.batch.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.3.1",
+      "target_module_id": "gal-batch:fis-infotransito-batch-domain",
+      "target_project_id": "gal-batch",
+      "type": null
+    },
+    {
+      "artifact_id": "sefazgo-javaee-security-jwt-rest",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.javaee.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[2](br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "gal-batch:fis-infotransito-batch-rest:dependency:br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-rest",
+      "name": "br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest",
+      "optional": null,
+      "origin": "sefaz-corporate",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest:${br.gov.go.sefaz.javaee.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.17.1",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "wls-api",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${com.oracle.weblogic.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[5](com.oracle.weblogic:wls-api)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "com.oracle.weblogic",
+      "id": "gal-batch:fis-infotransito-batch-rest:dependency:com.oracle.weblogic:wls-api",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-rest",
+      "name": "com.oracle.weblogic:wls-api",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "com.oracle.weblogic:wls-api:${com.oracle.weblogic.version} scope=provided",
+      "resolution_status": "resolved-static",
+      "scope": "provided",
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "12.2.1.1.0",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "springfox-swagger-ui",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${springfox-swagger.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[4](io.springfox:springfox-swagger-ui)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "io.springfox",
+      "id": "gal-batch:fis-infotransito-batch-rest:dependency:io.springfox:springfox-swagger-ui",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-rest",
+      "name": "io.springfox:springfox-swagger-ui",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "io.springfox:springfox-swagger-ui:${springfox-swagger.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.8.0",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "springfox-swagger2",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${springfox-swagger.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[3](io.springfox:springfox-swagger2)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml"
+      },
+      "exclusions": [
+        "org.springframework:spring-aop",
+        "org.springframework:spring-beans",
+        "org.springframework:spring-context"
+      ],
+      "group_id": "io.springfox",
+      "id": "gal-batch:fis-infotransito-batch-rest:dependency:io.springfox:springfox-swagger2",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "gal-batch:fis-infotransito-batch-rest",
+      "name": "io.springfox:springfox-swagger2",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "io.springfox:springfox-swagger2:${springfox-swagger.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.8.0",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    }
+  ],
+  "extraction_coverage": {
+    "dependencies_extracted": 11,
+    "manifests_parsed": 4,
+    "mode": "static-only",
+    "modules_discovered": 4,
+    "transitive_tree_resolved": false
+  },
+  "git_baseline": {
+    "commit": "998eeafd036104da4e9a8cdab4946d9c86684534",
+    "working_tree_state": "clean"
+  },
+  "limitations": [
+    {
+      "code": "MAVEN_TRANSITIVE_TREE_NOT_RESOLVED_STATICALLY",
+      "message": "Extracao estatica de pom.xml nao executa Maven; a arvore transitiva efetiva (incluindo artefatos corporativos externos como br.gov.go.sefaz:sefazgo-javaee-*) permanece desconhecida e nao e presumida.",
+      "scope": "ecosystem:maven"
+    },
+    {
+      "code": "MAVEN_EFFECTIVE_VERSION_UNCONFIRMED_RUNTIME",
+      "message": "Versoes obtidas por substituicao estatica de propriedades (${...}) representam valores declarados nos manifestos locais, nao versoes efetivamente resolvidas em build ou implantadas em ambiente.",
+      "scope": "ecosystem:maven"
+    },
+    {
+      "code": "MAVEN_PROFILE_PROPERTIES_REDACTED",
+      "message": "Valores de propriedades em <profiles> nao sao extraidos nem persistidos por politica redact-by-default; apenas nomes de perfis detectados sao registrados.",
+      "scope": "security:sanitization"
+    }
+  ],
+  "manifests": [
+    {
+      "kind": "pom-module",
+      "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml",
+      "sha256": "bd4ed87c047eb81f5087e6e5f84e6f27d116492bb3a20e1e92806e97f5fbee8a"
+    },
+    {
+      "kind": "pom-module",
+      "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-ear/pom.xml",
+      "sha256": "1d3552e22e5f9402c48f7039d3c53e16d0cc71e27672ee33a03d3d6df25a8f77"
+    },
+    {
+      "kind": "pom-module",
+      "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml",
+      "sha256": "4f76e768bdd72e6c08d63ba4e4d2967157adbc1d59aebda25756768d6d61cc9d"
+    },
+    {
+      "kind": "pom-root",
+      "path": "projects/gal/fis-infotransito-batch/pom.xml",
+      "sha256": "7649e8c12c1ee83a70df8d6043c64606d2bff70f20aa9fecfabfb31ddd67ef16"
+    }
+  ],
+  "metadata": {
+    "coverage_scope": "full",
+    "deterministic_order": true,
+    "harness_version": "0.4.0-mvp",
+    "schema_id": "https://inf.local/harness/schemas/project-inventory.schema.json",
+    "source_workspace_manifest": "workspace.yaml",
+    "static_only": true
+  },
+  "modules": [
+    {
+      "aggregated_modules": [
+        "fis-infotransito-batch-domain",
+        "fis-infotransito-batch-ear",
+        "fis-infotransito-batch-rest"
+      ],
+      "coordinates": {
+        "artifact_id": "fis-infotransito-batch",
+        "declared_version": "1.3.1",
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "pom",
+        "resolved_version": "1.3.1"
+      },
+      "manifest_path": "projects/gal/fis-infotransito-batch/pom.xml",
+      "module_id": "gal-batch:fis-infotransito-batch",
+      "name": "fis-infotransito-batch",
+      "parent_ref": null,
+      "role": "root-aggregator"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-infotransito-batch-domain",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "jar",
+        "resolved_version": "1.3.1"
+      },
+      "manifest_path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml",
+      "module_id": "gal-batch:fis-infotransito-batch-domain",
+      "name": "fis-infotransito-batch-domain",
+      "parent_ref": {
+        "artifact_id": "fis-infotransito-batch",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "gal-batch:fis-infotransito-batch",
+        "relative_path": null,
+        "version": "1.3.1"
+      },
+      "role": "module"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-infotransito-batch-ear",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "ear",
+        "resolved_version": "1.3.1"
+      },
+      "manifest_path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-ear/pom.xml",
+      "module_id": "gal-batch:fis-infotransito-batch-ear",
+      "name": "fis-infotransito-batch-ear",
+      "parent_ref": {
+        "artifact_id": "fis-infotransito-batch",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "gal-batch:fis-infotransito-batch",
+        "relative_path": null,
+        "version": "1.3.1"
+      },
+      "role": "module"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-infotransito-batch-rest",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "war",
+        "resolved_version": "1.3.1"
+      },
+      "manifest_path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml",
+      "module_id": "gal-batch:fis-infotransito-batch-rest",
+      "name": "fis-infotransito-batch-rest",
+      "parent_ref": {
+        "artifact_id": "fis-infotransito-batch",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "gal-batch:fis-infotransito-batch",
+        "relative_path": null,
+        "version": "1.3.1"
+      },
+      "role": "module"
+    }
+  ],
+  "project": {
+    "declared_version": "1.3.1",
+    "domain": "gal",
+    "ecosystem": "maven",
+    "framework": null,
+    "id": "gal-batch",
+    "language": "java",
+    "name": "FIS-INFOTRANSITO-BATCH",
+    "repository_path": "projects/gal/fis-infotransito-batch",
+    "type": "batch"
+  },
+  "relations": [
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common)",
+        "path": "projects/gal/fis-infotransito-batch/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch->gal-common:fis-infotransito-common:bom_import",
+      "relation_kind": "bom_import",
+      "source_module_id": "gal-batch:fis-infotransito-batch",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-common:fis-infotransito-common",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-common-domain)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch-domain->gal-common:fis-infotransito-common-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-batch:fis-infotransito-batch-domain",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-common:fis-infotransito-common-domain",
+      "target_project_id": "gal-common",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.common.version}",
+      "version_resolved_static": "1.9.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-batch-rest)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-ear/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch-ear->gal-batch:fis-infotransito-batch-rest:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-batch:fis-infotransito-batch-ear",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-batch:fis-infotransito-batch-rest",
+      "target_project_id": "gal-batch",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.batch.version}",
+      "version_resolved_static": "1.3.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-infotransito-batch-domain)",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch-rest->gal-batch:fis-infotransito-batch-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "gal-batch:fis-infotransito-batch-rest",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-batch:fis-infotransito-batch-domain",
+      "target_project_id": "gal-batch",
+      "version_declared": "${br.gov.go.sefaz.fis.infotransito.batch.version}",
+      "version_resolved_static": "1.3.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-infotransito-batch-domain)",
+        "path": "projects/gal/fis-infotransito-batch/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch->gal-batch:fis-infotransito-batch-domain:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "gal-batch:fis-infotransito-batch",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-batch:fis-infotransito-batch-domain",
+      "target_project_id": "gal-batch",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-infotransito-batch-ear)",
+        "path": "projects/gal/fis-infotransito-batch/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch->gal-batch:fis-infotransito-batch-ear:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "gal-batch:fis-infotransito-batch",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-batch:fis-infotransito-batch-ear",
+      "target_project_id": "gal-batch",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-infotransito-batch-rest)",
+        "path": "projects/gal/fis-infotransito-batch/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch->gal-batch:fis-infotransito-batch-rest:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "gal-batch:fis-infotransito-batch",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-batch:fis-infotransito-batch-rest",
+      "target_project_id": "gal-batch",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-domain/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch-domain->gal-batch:fis-infotransito-batch:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "gal-batch:fis-infotransito-batch-domain",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-batch:fis-infotransito-batch",
+      "target_project_id": "gal-batch",
+      "version_declared": "1.3.1",
+      "version_resolved_static": "1.3.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-ear/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch-ear->gal-batch:fis-infotransito-batch:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "gal-batch:fis-infotransito-batch-ear",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-batch:fis-infotransito-batch",
+      "target_project_id": "gal-batch",
+      "version_declared": "1.3.1",
+      "version_resolved_static": "1.3.1"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/gal/fis-infotransito-batch/fis-infotransito-batch-rest/pom.xml"
+      },
+      "id": "gal-batch:fis-infotransito-batch-rest->gal-batch:fis-infotransito-batch:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "gal-batch:fis-infotransito-batch-rest",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "gal-batch",
+      "target_module_id": "gal-batch:fis-infotransito-batch",
+      "target_project_id": "gal-batch",
+      "version_declared": "1.3.1",
+      "version_resolved_static": "1.3.1"
+    }
+  ],
+  "schema_version": 1,
+  "sdk_and_runtime": {
+    "compiler_source": "1.8",
+    "compiler_target": "1.8",
+    "profiles_detected": [
+      "desenv",
+      "homolog",
+      "local",
+      "prod"
+    ],
+    "properties_redacted_count": 4
+  }
+}

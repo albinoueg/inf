@@ -42,6 +42,7 @@ Aplicar carregamento progressivo (*progressive disclosure*):
 - **Camada mínima global:** [AGENTS.md](../../../AGENTS.md), `workspace.yaml`, `.harness/config.yaml`, `.harness/context/index.yaml`.
 - **Rules aplicáveis:** [security.md](../../rules/security.md) (sempre obrigatória), [cross-project.md](../../rules/cross-project.md), [context-quality.md](../../rules/context-quality.md) e [git.md](../../rules/git.md) (quando houver inspeção de diff/revisões somente leitura).
 - **Contexto do projeto (via [context-selection](../context-selection/SKILL.md)):** carregar inicialmente apenas `workspace.yaml`, perfis, documentação de arquitetura/integrações, manifests e código diretamente relacionados ao projeto inicial; **não carregar todos os nove repositórios indiscriminadamente** — expandir progressivamente somente mediante evidências concretas.
+- **Dependency Intelligence (fonte estruturada read-only sob demanda):** quando a alteração envolver dependências, módulos, bibliotecas internas, contratos REST ou múltiplos projetos, aplicar o [Contrato de Utilização da Dependency Intelligence](../../dependencies/USAGE-CONTRACT.md) (verificação de validade e atualidade via `validate_dependencies.py`, consultas seletivas via `query_dependencies.py` e fallback declarativo quando indisponível, inválida ou `[STALE]`, **sem regeneração automática**).
 - **Referências auxiliares sob demanda (carregar somente na etapa indicada):**
   - [Guia de análise direta, transitiva e entre projetos](references/cross-project-analysis.md) — carregar nas Etapas 3 e 4.
   - [Taxonomia de classificação de impactos, risco e matriz](references/impact-classification.md) — carregar na Etapa 5.
@@ -63,7 +64,8 @@ Aplicar carregamento progressivo (*progressive disclosure*):
 ### 2. Context Discovery
 
 1. Acionar [context-selection](../context-selection/SKILL.md) para carregar `workspace.yaml`, perfis pertinentes, documentação de arquitetura e integrações, manifests e código diretamente relacionado.
-2. Identificar projetos potencialmente envolvidos pelo grafo de dependências e integrações mapeadas, expandindo a inspeção progressivamente conforme surgirem evidências — sem varrer os nove repositórios indiscriminadamente.
+2. Quando pertinente à alteração, consultar a Dependency Intelligence conforme o [USAGE-CONTRACT.md](../../dependencies/USAGE-CONTRACT.md) (verificando validade/atualidade antes de usar como fonte atual) para obter dependências diretas, consumidores diretos únicos, alcance indireto potencial, caminhos, relações cross-domain, coordenadas/versões Maven, divergências de versão (`VERSION_DRIFT`) e anomalias/limitações — aplicando o fallback declarativo caso os artefatos estejam indisponíveis, inválidos ou `[STALE]`.
+3. Identificar projetos potencialmente envolvidos pelo grafo de dependências e integrações mapeadas, expandindo a inspeção progressivamente conforme surgirem evidências — sem varrer os nove repositórios indiscriminadamente e sem regenerar inventários automaticamente.
 
 ### 3. Direct Impact Analysis
 
@@ -98,7 +100,8 @@ Carregar [references/impact-classification.md](references/impact-classification.
 ## Rigor da análise
 
 - Diferenciar **referência encontrada** de **uso efetivamente demonstrado**.
-- Distinguir **dependência declarada** de **dependência comportamental**.
+- Distinguir **dependência declarada** (e tipo de relação: `bom_import`, `build_library`, `rest_api`) de **dependência comportamental** ou **impacto semântico confirmado em código**.
+- Distinguir **versão própria do projeto** de **versão da dependência consumida**, sem classificar divergências de versão declarada (`VERSION_DRIFT`) como incompatibilidade comprovada em runtime.
 - Diferenciar **contexto documentado** de **evidência obtida no código**.
 - Considerar que o **código-fonte local pode divergir do código implantado** em ambientes reais.
 - **Não concluir ausência de impacto** apenas porque uma busca textual não encontrou referências (considerar *reflection*, configuração dinâmica e consumidores externos).
@@ -161,3 +164,4 @@ Relatório proporcional contendo:
 - [Regra de qualidade de skills](../../rules/skill-quality.md)
 - [Guia de análise direta, transitiva e entre projetos](references/cross-project-analysis.md)
 - [Taxonomia de classificação de impactos, risco e matriz](references/impact-classification.md)
+- [Contrato de utilização da Dependency Intelligence](../../dependencies/USAGE-CONTRACT.md)

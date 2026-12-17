@@ -1,0 +1,632 @@
+{
+  "anomalies": [],
+  "dependencies": [
+    {
+      "artifact_id": "fis",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis)",
+        "path": "projects/fis/fis-service/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "fis-service:fis-service:bom_import:br.gov.go.sefaz:fis",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service",
+      "name": "br.gov.go.sefaz:fis",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis:${br.gov.go.sefaz.fis.version} type=pom scope=import",
+      "resolution_status": "resolved-static",
+      "scope": "import",
+      "section": "bom_import",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.4.12",
+      "target_module_id": "fis:fis",
+      "target_project_id": "fis",
+      "type": "pom"
+    },
+    {
+      "artifact_id": "fis-service-rest",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.service.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-service-rest)",
+        "path": "projects/fis/fis-service/fis-service-ear/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "fis-service:fis-service-ear:dependency:br.gov.go.sefaz:fis-service-rest",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-ear",
+      "name": "br.gov.go.sefaz:fis-service-rest",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-service-rest:${br.gov.go.sefaz.fis.service.version} type=war",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.4.8",
+      "target_module_id": "fis-service:fis-service-rest",
+      "target_project_id": "fis-service",
+      "type": "war"
+    },
+    {
+      "artifact_id": "jackson-annotations",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${jackson.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[3](com.fasterxml.jackson.core:jackson-annotations)",
+        "path": "projects/fis/fis-service/fis-service-resources/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "com.fasterxml.jackson.core",
+      "id": "fis-service:fis-service-resources:dependency:com.fasterxml.jackson.core:jackson-annotations",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-resources",
+      "name": "com.fasterxml.jackson.core:jackson-annotations",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "com.fasterxml.jackson.core:jackson-annotations:${jackson.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.7.5",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "jackson-core",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${jackson.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](com.fasterxml.jackson.core:jackson-core)",
+        "path": "projects/fis/fis-service/fis-service-resources/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "com.fasterxml.jackson.core",
+      "id": "fis-service:fis-service-resources:dependency:com.fasterxml.jackson.core:jackson-core",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-resources",
+      "name": "com.fasterxml.jackson.core:jackson-core",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "com.fasterxml.jackson.core:jackson-core:${jackson.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.7.5",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "jackson-databind",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${jackson.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[2](com.fasterxml.jackson.core:jackson-databind)",
+        "path": "projects/fis/fis-service/fis-service-resources/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "com.fasterxml.jackson.core",
+      "id": "fis-service:fis-service-resources:dependency:com.fasterxml.jackson.core:jackson-databind",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-resources",
+      "name": "com.fasterxml.jackson.core:jackson-databind",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "com.fasterxml.jackson.core:jackson-databind:${jackson.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.7.5",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "dozer",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "5.5.1",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[4](net.sf.dozer:dozer)",
+        "path": "projects/fis/fis-service/fis-service-resources/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "net.sf.dozer",
+      "id": "fis-service:fis-service-resources:dependency:net.sf.dozer:dozer",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-resources",
+      "name": "net.sf.dozer:dozer",
+      "optional": null,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "net.sf.dozer:dozer:5.5.1",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "5.5.1",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "spring-boot-devtools",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${devtools.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[5](org.springframework.boot:spring-boot-devtools)",
+        "path": "projects/fis/fis-service/fis-service-resources/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "org.springframework.boot",
+      "id": "fis-service:fis-service-resources:dependency:org.springframework.boot:spring-boot-devtools",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-resources",
+      "name": "org.springframework.boot:spring-boot-devtools",
+      "optional": true,
+      "origin": "third-party",
+      "raw_declaration_sanitized": "org.springframework.boot:spring-boot-devtools:${devtools.version} scope=runtime optional=true",
+      "resolution_status": "resolved-static",
+      "scope": "runtime",
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.4.3",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    },
+    {
+      "artifact_id": "fis-domain",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[2](br.gov.go.sefaz:fis-domain)",
+        "path": "projects/fis/fis-service/fis-service-rest/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "fis-service:fis-service-rest:dependency:br.gov.go.sefaz:fis-domain",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-rest",
+      "name": "br.gov.go.sefaz:fis-domain",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-domain:${br.gov.go.sefaz.fis.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.4.12",
+      "target_module_id": "fis:fis-domain",
+      "target_project_id": "fis",
+      "type": null
+    },
+    {
+      "artifact_id": "fis-service-resources",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.fis.service.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-service-resources)",
+        "path": "projects/fis/fis-service/fis-service-rest/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "fis-service:fis-service-rest:dependency:br.gov.go.sefaz:fis-service-resources",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-rest",
+      "name": "br.gov.go.sefaz:fis-service-resources",
+      "optional": null,
+      "origin": "inf-internal",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:fis-service-resources:${br.gov.go.sefaz.fis.service.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "2.4.8",
+      "target_module_id": "fis-service:fis-service-resources",
+      "target_project_id": "fis-service",
+      "type": null
+    },
+    {
+      "artifact_id": "sefazgo-javaee-security-jwt-rest",
+      "classifier": null,
+      "confidence": "confirmed",
+      "declared_version": "${br.gov.go.sefaz.javaee.version}",
+      "ecosystem": "maven",
+      "effective_runtime_version": null,
+      "evidence": {
+        "locator": "dependencies.dependency[3](br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest)",
+        "path": "projects/fis/fis-service/fis-service-rest/pom.xml"
+      },
+      "exclusions": [],
+      "group_id": "br.gov.go.sefaz",
+      "id": "fis-service:fis-service-rest:dependency:br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest",
+      "locked_version": null,
+      "managed_version": null,
+      "module_id": "fis-service:fis-service-rest",
+      "name": "br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest",
+      "optional": null,
+      "origin": "sefaz-corporate",
+      "raw_declaration_sanitized": "br.gov.go.sefaz:sefazgo-javaee-security-jwt-rest:${br.gov.go.sefaz.javaee.version}",
+      "resolution_status": "resolved-static",
+      "scope": null,
+      "section": "dependency",
+      "source_descriptor": {},
+      "statically_resolved_version": "1.17.1",
+      "target_module_id": null,
+      "target_project_id": null,
+      "type": null
+    }
+  ],
+  "extraction_coverage": {
+    "dependencies_extracted": 10,
+    "manifests_parsed": 4,
+    "mode": "static-only",
+    "modules_discovered": 4,
+    "transitive_tree_resolved": false
+  },
+  "git_baseline": {
+    "commit": "6d76a4f542531022351404a4f492c5660c9400ea",
+    "working_tree_state": "clean"
+  },
+  "limitations": [
+    {
+      "code": "MAVEN_TRANSITIVE_TREE_NOT_RESOLVED_STATICALLY",
+      "message": "Extracao estatica de pom.xml nao executa Maven; a arvore transitiva efetiva (incluindo artefatos corporativos externos como br.gov.go.sefaz:sefazgo-javaee-*) permanece desconhecida e nao e presumida.",
+      "scope": "ecosystem:maven"
+    },
+    {
+      "code": "MAVEN_EFFECTIVE_VERSION_UNCONFIRMED_RUNTIME",
+      "message": "Versoes obtidas por substituicao estatica de propriedades (${...}) representam valores declarados nos manifestos locais, nao versoes efetivamente resolvidas em build ou implantadas em ambiente.",
+      "scope": "ecosystem:maven"
+    },
+    {
+      "code": "MAVEN_PROFILE_PROPERTIES_REDACTED",
+      "message": "Valores de propriedades em <profiles> nao sao extraidos nem persistidos por politica redact-by-default; apenas nomes de perfis detectados sao registrados.",
+      "scope": "security:sanitization"
+    }
+  ],
+  "manifests": [
+    {
+      "kind": "pom-module",
+      "path": "projects/fis/fis-service/fis-service-ear/pom.xml",
+      "sha256": "7a25724784bcff8aa4bd5997f84e0bb28b5e8a9e5a4cae0d23e21135cb5a0528"
+    },
+    {
+      "kind": "pom-module",
+      "path": "projects/fis/fis-service/fis-service-resources/pom.xml",
+      "sha256": "50e5cd3ede63155571b62ac6582e666de439ae6b3b238d94dc8aa16e07e0b7ba"
+    },
+    {
+      "kind": "pom-module",
+      "path": "projects/fis/fis-service/fis-service-rest/pom.xml",
+      "sha256": "d84f4e1db5acf1e727875c88793b70c3144b31c7faff1599849d77a6e5348d92"
+    },
+    {
+      "kind": "pom-root",
+      "path": "projects/fis/fis-service/pom.xml",
+      "sha256": "28e65c06e19b168f361acb85a1810841611c593a1e6668b4a62bb82274c7779b"
+    }
+  ],
+  "metadata": {
+    "coverage_scope": "full",
+    "deterministic_order": true,
+    "harness_version": "0.4.0-mvp",
+    "schema_id": "https://inf.local/harness/schemas/project-inventory.schema.json",
+    "source_workspace_manifest": "workspace.yaml",
+    "static_only": true
+  },
+  "modules": [
+    {
+      "aggregated_modules": [
+        "fis-service-ear",
+        "fis-service-resources",
+        "fis-service-rest"
+      ],
+      "coordinates": {
+        "artifact_id": "fis-service",
+        "declared_version": "2.4.8",
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "pom",
+        "resolved_version": "2.4.8"
+      },
+      "manifest_path": "projects/fis/fis-service/pom.xml",
+      "module_id": "fis-service:fis-service",
+      "name": "fis-service",
+      "parent_ref": null,
+      "role": "root-aggregator"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-service-ear",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "ear",
+        "resolved_version": "2.4.8"
+      },
+      "manifest_path": "projects/fis/fis-service/fis-service-ear/pom.xml",
+      "module_id": "fis-service:fis-service-ear",
+      "name": "fis-service-ear",
+      "parent_ref": {
+        "artifact_id": "fis-service",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "fis-service:fis-service",
+        "relative_path": null,
+        "version": "2.4.8"
+      },
+      "role": "module"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-service-resources",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "jar",
+        "resolved_version": "2.4.8"
+      },
+      "manifest_path": "projects/fis/fis-service/fis-service-resources/pom.xml",
+      "module_id": "fis-service:fis-service-resources",
+      "name": "fis-service-resources",
+      "parent_ref": {
+        "artifact_id": "fis-service",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "fis-service:fis-service",
+        "relative_path": null,
+        "version": "2.4.8"
+      },
+      "role": "module"
+    },
+    {
+      "aggregated_modules": [],
+      "coordinates": {
+        "artifact_id": "fis-service-rest",
+        "declared_version": null,
+        "group_id": "br.gov.go.sefaz",
+        "packaging": "war",
+        "resolved_version": "2.4.8"
+      },
+      "manifest_path": "projects/fis/fis-service/fis-service-rest/pom.xml",
+      "module_id": "fis-service:fis-service-rest",
+      "name": "fis-service-rest",
+      "parent_ref": {
+        "artifact_id": "fis-service",
+        "group_id": "br.gov.go.sefaz",
+        "local_parent_module_id": "fis-service:fis-service",
+        "relative_path": null,
+        "version": "2.4.8"
+      },
+      "role": "module"
+    }
+  ],
+  "project": {
+    "declared_version": "2.4.8",
+    "domain": "fis",
+    "ecosystem": "maven",
+    "framework": null,
+    "id": "fis-service",
+    "language": "java",
+    "name": "FIS-SERVICE",
+    "repository_path": "projects/fis/fis-service",
+    "type": "rest-api"
+  },
+  "relations": [
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencyManagement.dependencies.dependency[1](br.gov.go.sefaz:fis)",
+        "path": "projects/fis/fis-service/pom.xml"
+      },
+      "id": "fis-service:fis-service->fis:fis:bom_import",
+      "relation_kind": "bom_import",
+      "source_module_id": "fis-service:fis-service",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis:fis",
+      "target_project_id": "fis",
+      "version_declared": "${br.gov.go.sefaz.fis.version}",
+      "version_resolved_static": "2.4.12"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-service-rest)",
+        "path": "projects/fis/fis-service/fis-service-ear/pom.xml"
+      },
+      "id": "fis-service:fis-service-ear->fis-service:fis-service-rest:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "fis-service:fis-service-ear",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis-service:fis-service-rest",
+      "target_project_id": "fis-service",
+      "version_declared": "${br.gov.go.sefaz.fis.service.version}",
+      "version_resolved_static": "2.4.8"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[2](br.gov.go.sefaz:fis-domain)",
+        "path": "projects/fis/fis-service/fis-service-rest/pom.xml"
+      },
+      "id": "fis-service:fis-service-rest->fis:fis-domain:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "fis-service:fis-service-rest",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis:fis-domain",
+      "target_project_id": "fis",
+      "version_declared": "${br.gov.go.sefaz.fis.version}",
+      "version_resolved_static": "2.4.12"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "dependencies.dependency[1](br.gov.go.sefaz:fis-service-resources)",
+        "path": "projects/fis/fis-service/fis-service-rest/pom.xml"
+      },
+      "id": "fis-service:fis-service-rest->fis-service:fis-service-resources:build_library",
+      "relation_kind": "build_library",
+      "source_module_id": "fis-service:fis-service-rest",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis-service:fis-service-resources",
+      "target_project_id": "fis-service",
+      "version_declared": "${br.gov.go.sefaz.fis.service.version}",
+      "version_resolved_static": "2.4.8"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-service-ear)",
+        "path": "projects/fis/fis-service/pom.xml"
+      },
+      "id": "fis-service:fis-service->fis-service:fis-service-ear:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "fis-service:fis-service",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis-service:fis-service-ear",
+      "target_project_id": "fis-service",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-service-resources)",
+        "path": "projects/fis/fis-service/pom.xml"
+      },
+      "id": "fis-service:fis-service->fis-service:fis-service-resources:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "fis-service:fis-service",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis-service:fis-service-resources",
+      "target_project_id": "fis-service",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "modules.module(fis-service-rest)",
+        "path": "projects/fis/fis-service/pom.xml"
+      },
+      "id": "fis-service:fis-service->fis-service:fis-service-rest:module_aggregation",
+      "relation_kind": "module_aggregation",
+      "source_module_id": "fis-service:fis-service",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis-service:fis-service-rest",
+      "target_project_id": "fis-service",
+      "version_declared": null,
+      "version_resolved_static": null
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/fis/fis-service/fis-service-ear/pom.xml"
+      },
+      "id": "fis-service:fis-service-ear->fis-service:fis-service:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "fis-service:fis-service-ear",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis-service:fis-service",
+      "target_project_id": "fis-service",
+      "version_declared": "2.4.8",
+      "version_resolved_static": "2.4.8"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/fis/fis-service/fis-service-resources/pom.xml"
+      },
+      "id": "fis-service:fis-service-resources->fis-service:fis-service:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "fis-service:fis-service-resources",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis-service:fis-service",
+      "target_project_id": "fis-service",
+      "version_declared": "2.4.8",
+      "version_resolved_static": "2.4.8"
+    },
+    {
+      "confidence": "confirmed",
+      "evidence": {
+        "locator": "project.parent",
+        "path": "projects/fis/fis-service/fis-service-rest/pom.xml"
+      },
+      "id": "fis-service:fis-service-rest->fis-service:fis-service:parent_inheritance",
+      "relation_kind": "parent_inheritance",
+      "source_module_id": "fis-service:fis-service-rest",
+      "source_of_truth": "manifest-extracted",
+      "source_project_id": "fis-service",
+      "target_module_id": "fis-service:fis-service",
+      "target_project_id": "fis-service",
+      "version_declared": "2.4.8",
+      "version_resolved_static": "2.4.8"
+    }
+  ],
+  "schema_version": 1,
+  "sdk_and_runtime": {
+    "compiler_source": "1.8",
+    "compiler_target": "1.8",
+    "profiles_detected": [
+      "desenv",
+      "homolog",
+      "local",
+      "prod"
+    ],
+    "properties_redacted_count": 16
+  }
+}

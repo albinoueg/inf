@@ -1,7 +1,7 @@
 schema_version: 1
 
 metadata:
-  harness_version: "0.4.0"
+  harness_version: "0.5.0"
   status: released
   standard: "Agent Skills (agentskills.io/specification) + INF Harness Hybrid Skills Conventions"
   description: >

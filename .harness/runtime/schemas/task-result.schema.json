@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/runtime/schemas/task-result.schema.json",
+  "title": "INF Harness TaskResult",
+  "description": "Contrato estrutural JSON Schema Draft 2020-12 para resultados e evidencias minimas sanitizadas no Agent Runtime Foundation (v0.5.0). Distingue planejamento, simulacao, bloqueio, pendencia de aprovacao e falhas sem expor texto livre bruto.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "plan_hash",
+    "final_state",
+    "execution_kind",
+    "outcome",
+    "evidence_references",
+    "warnings",
+    "errors",
+    "pending_actions"
+  ],
+  "$defs": {
+    "taskId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "codeToken": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "codedMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "category"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/codeToken"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "validation",
+            "integrity",
+            "authorization",
+            "capability",
+            "policy",
+            "mode_restriction",
+            "runtime_foundation",
+            "state_machine"
+          ]
+        }
+      }
+    },
+    "evidenceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_path",
+        "evidence_type",
+        "status",
+        "task_id"
+      ],
+      "properties": {
+        "source_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "task_request",
+            "task_context",
+            "task_plan",
+            "task_state",
+            "authorization_decision",
+            "context_source",
+            "tool_execution",
+            "handoff_package",
+            "schema_validation",
+            "hash_verification",
+            "state_transition_summary",
+            "block_record"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "recorded",
+            "pending",
+            "blocked",
+            "failed",
+            "simulated"
+          ]
+        },
+        "task_id": {
+          "$ref": "#/$defs/taskId"
+        },
+        "plan_hash": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256Hex"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "code": {
+          "$ref": "#/$defs/codeToken"
+        },
+        "transition_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        }
+      }
+    },
+    "pendingAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_code",
+        "required_role",
+        "blocking"
+      ],
+      "properties": {
+        "action_code": {
+          "$ref": "#/$defs/codeToken"
+        },
+        "required_role": {
+          "type": "string",
+          "enum": [
+            "human_coordinator",
+            "tech_lead",
+            "security_reviewer",
+            "external_executor"
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reservedExternalHandoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reserved",
+        "status",
+        "target_capability"
+      ],
+      "properties": {
+        "reserved": {
+          "type": "boolean",
+          "const": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_implemented",
+            "not_dispatched"
+          ]
+        },
+        "target_capability": {
+          "type": "string",
+          "enum": [
+            "controlled_write_execute",
+            "external_handoff",
+            "semantic_skill_inspection"
+          ]
+        },
+        "pending_reason_code": {
+          "$ref": "#/$defs/codeToken"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "task_id": {
+      "$ref": "#/$defs/taskId"
+    },
+    "plan_hash": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256Hex"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "final_state": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "blocked",
+        "failed",
+        "awaiting_approval"
+      ]
+    },
+    "execution_kind": {
+      "type": "string",
+      "enum": [
+        "plan_only",
+        "deterministic_read_only",
+        "simulated",
+        "blocked",
+        "pending_approval",
+        "not_executed"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "plan_ready",
+        "simulation_completed",
+        "read_only_completed",
+        "read_only_fallback_completed",
+        "blocked_by_policy",
+        "blocked_by_integrity",
+        "blocked_by_capability",
+        "awaiting_human_approval",
+        "failed_validation",
+        "failed_internal"
+      ]
+    },
+    "evidence_references": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/evidenceReference"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/codedMessage"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/codedMessage"
+      }
+    },
+    "pending_actions": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/pendingAction"
+      }
+    },
+    "attempted_execution_kind": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "plan_only",
+            "deterministic_read_only",
+            "simulated",
+            "controlled_write"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "external_handoff": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/reservedExternalHandoff"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

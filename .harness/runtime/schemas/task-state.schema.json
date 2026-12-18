@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/runtime/schemas/task-state.schema.json",
+  "title": "INF Harness TaskState",
+  "description": "Contrato estrutural independente JSON Schema Draft 2020-12 para estado e historico encadeado de transicoes de uma tarefa no Agent Runtime Foundation (v0.5.0). A validacao estrutural nao substitui o futuro Authorization Gate nem comprova identidade real do aprovador.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "current_state",
+    "plan_hash",
+    "transitions"
+  ],
+  "$defs": {
+    "taskId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "codeToken": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "lifecycleState": {
+      "type": "string",
+      "enum": [
+        "received",
+        "planned",
+        "awaiting_approval",
+        "running",
+        "completed",
+        "blocked",
+        "failed"
+      ]
+    },
+    "requestedMode": {
+      "type": "string",
+      "enum": [
+        "plan_only",
+        "read_only",
+        "controlled_write"
+      ]
+    },
+    "transitionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_state",
+        "to_state",
+        "timestamp_utc",
+        "reason_code"
+      ],
+      "properties": {
+        "from_state": {
+          "$ref": "#/$defs/lifecycleState"
+        },
+        "to_state": {
+          "$ref": "#/$defs/lifecycleState"
+        },
+        "timestamp_utc": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "reason_code": {
+          "$ref": "#/$defs/codeToken"
+        }
+      }
+    },
+    "blockReason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "category"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/codeToken"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "validation",
+            "integrity",
+            "authorization",
+            "capability",
+            "policy",
+            "mode_restriction"
+          ]
+        }
+      }
+    },
+    "approvalDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "scope",
+        "allowed_mode",
+        "approved_plan_hash",
+        "approver_role",
+        "is_synthetic"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "denied",
+            "pending",
+            "revoked"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "plan_only",
+            "read_only_simulation",
+            "controlled_write_proposal"
+          ]
+        },
+        "allowed_mode": {
+          "$ref": "#/$defs/requestedMode"
+        },
+        "approved_plan_hash": {
+          "$ref": "#/$defs/sha256Hex"
+        },
+        "approver_role": {
+          "type": "string",
+          "enum": [
+            "human_coordinator",
+            "tech_lead",
+            "security_reviewer",
+            "synthetic_test_harness"
+          ]
+        },
+        "is_synthetic": {
+          "type": "boolean"
+        },
+        "decided_at_utc": {
+          "$ref": "#/$defs/utcTimestamp"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "task_id": {
+      "$ref": "#/$defs/taskId"
+    },
+    "current_state": {
+      "$ref": "#/$defs/lifecycleState"
+    },
+    "plan_hash": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256Hex"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "transitions": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/transitionEntry"
+      }
+    },
+    "block_reasons": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/blockReason"
+      }
+    },
+    "approval_decision": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/approvalDecision"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/runtime/schemas/task-request.schema.json",
+  "title": "INF Harness TaskRequest",
+  "description": "Contrato estrutural JSON Schema Draft 2020-12 para solicitacoes de tarefa no Agent Runtime Foundation (v0.5.0). A validacao estrutural nao comprova existencia canonica de project_id ou skill_id nem concede autorizacao.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "project_id",
+    "objective",
+    "requested_mode"
+  ],
+  "$defs": {
+    "taskId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "safeSlugId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "requestedMode": {
+      "type": "string",
+      "enum": [
+        "plan_only",
+        "read_only",
+        "controlled_write"
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "task_id": {
+      "$ref": "#/$defs/taskId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/safeSlugId"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "requested_mode": {
+      "$ref": "#/$defs/requestedMode"
+    },
+    "candidate_skills": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/safeSlugId"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "requires_dependency_check": {
+      "type": "boolean"
+    }
+  }
+}

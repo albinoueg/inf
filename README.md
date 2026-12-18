@@ -12,7 +12,7 @@ e a infraestrutura de desenvolvimento assistido por IA.
 
 ## INF Harness
 
-Versão: 0.4.0 (released — Dependency Intelligence)
+Versão: 0.5.0 (released — Agent Runtime; `runtime_enabled: false`)
 
 O INF Harness é uma iniciativa de Harness Engineering
 voltada à utilização de agentes de inteligência
@@ -51,6 +51,7 @@ e evolução das aplicações do ecossistema INF.
 - `.harness/`: configuração e infraestrutura dos agentes.
 - `.harness/context/`: Context Repository central (índice, schema, templates e perfis por aplicação).
 - `.harness/dependencies/`: inventários derivados de dependências (`9/9` projetos), grafo consolidado (`graph.json`), JSON Schemas Draft 2020-12 e contrato de utilização (`USAGE-CONTRACT.md`).
+- `.harness/runtime/`: contratos estruturais JSON Schema Draft 2020-12 do Agent Runtime (`TaskRequest`, `TaskContext`, `TaskPlan`, `AuthorizationDecision`, `TaskState`, `TaskResult`).
 - `.harness/skills/`: catálogo (`registry.yaml`), schemas, template e skills `native`/`adapted`.
 - `.harness/vendor/`: infraestrutura de vendoring controlado e manifesto `skills.lock.yaml` para skills `community`.
 - `docs/`: documentação global do ecossistema.
@@ -84,6 +85,8 @@ histórico de alterações e processo de implantação.
 - [Dependency Intelligence (Artefatos)](.harness/dependencies/README.md)
 - [Dependency Intelligence (Contrato de Utilização)](.harness/dependencies/USAGE-CONTRACT.md)
 - [Dependency Intelligence (Ferramentas e CLI)](.harness/tools/dependency-intelligence/README.md)
+- [Agent Runtime (Contratos)](.harness/runtime/README.md)
+- [Agent Runtime (Ferramentas e CLI)](.harness/tools/agent-runtime/README.md)
 - [Skill Registry e Skills](.harness/skills/README.md)
 - [Vendor de Skills Externas](.harness/vendor/README.md)
 - [Skill Validator](.harness/tools/skill-validator/README.md)
@@ -100,8 +103,8 @@ a ambientes externos exigem autorização explícita.
 
 ## Status
 
-Versão 0.4.0 — Dependency Intelligence (`released` em 2026-12-17, mantendo `runtime_enabled: false`). Próxima versão planejada: **v0.5.0 — Agent Runtime** (não iniciada).
+Versão 0.5.0 — Agent Runtime (`released` em 2026-12-18, mantendo **`runtime_enabled: false`**). Próxima versão planejada: **v0.6.0 — Controlled Execution** (não iniciada).
 
-A versão 0.4.0 consolidou a capacidade estática, offline e determinística de **Dependency Intelligence** cobrindo todos os **9/9 projetos** do ecossistema INF (`7` Java/Maven + `2` Flutter/Dart): extração determinística de `220` declarações de dependências em `30` manifestos, grafo consolidado com `13` relações interprojetos (diferenciando `bom_import`, `build_library` e `rest_api`, incluindo a relação cross-domain `gal-mobile → fis-service`), `12` anomalias/observações/limitações classificadas, JSON Schemas Draft 2020-12 (`Dependency Validator`: `9/9 PASS`, `0` erros, `0` `[STALE]`), CLI de consulta read-only (`query_dependencies.py`), detecção de staleness, `15/15` testes `unittest` com fixtures sintéticas e integração declarativa com fallback em `context-selection` e `impact-analysis` (`6/6` cenários supervisionados `PASS`). As limitações da análise estática (`transitive_tree_resolved: false`, ausência de `pubspec.lock`/FVM nos apps Flutter, ausência de enforcement por runtime e de regeneração automática) e o aceite consolidado estão registrados em [Release Acceptance 0.4.0](.harness/evaluations/results/v0.4.0/RELEASE-ACCEPTANCE.md).
+A versão 0.5.0 consolidou a menor release funcional do **Agent Runtime** determinístico e offline em Python 3.12 (`.harness/runtime/` e `.harness/tools/agent-runtime/`): `6` contratos JSON Schema Draft 2020-12 (`TaskRequest`, `TaskContext`, `TaskPlan` imutável com `plan_hash` SHA-256, `AuthorizationDecision` independente, `TaskState` com máquina de estados fechada e `TaskResult`), coordenador determinístico de identidade/contexto progressivo e elegibilidade/composição de skills, `ToolAdapter` com allowlist fechada de `4` capacidades read-only (`context.validate`, `skills.validate`, `deps.validate`, `deps.query`) e revalidação pré-chamada, fallback declarativo de Dependency Intelligence (`FAIL`/`[STALE]` sem regeneração automática), `NoOpHandoffAdapter` (`not_dispatched`), `SimulatedExecutorAdapter` isolado, CLI (`validate-contract`, `verify-plan-hash`, `demo-state-machine`, `plan`, `coordinate` bloqueado enquanto `runtime_enabled: false`, `pilot` restrito a 3 cenários fixos), `35` testes `unittest` (`34 OK`, `1 skipped` de symlink/junction real no Windows com guarda mock aprovada) e `3/3` pilotos supervisionados aprovados. Execução operacional genérica, escrita controlada (`controlled_write_execute`), canal autenticado de aprovação humana e integração externa com LLM permanecem desabilitados. O aceite consolidado está registrado em [Release Acceptance 0.5.0](.harness/evaluations/results/v0.5.0/RELEASE-ACCEPTANCE.md) e [Supervised Runtime Pilot](.harness/evaluations/results/v0.5.0/supervised-runtime-pilot.md).
 
-As entregas das versões **0.2.0** (Context Engineering — `Context Validator`: `9/9` perfis válidos) e **0.3.0** (Skills Engineering — `Skill Validator`: `16/16` skills válidas, `6 active/approved` + `10 experimental/approved`, `skills.lock.yaml` vazio) permanecem integralmente preservadas.
+As entregas das versões **0.2.0** (Context Engineering — `Context Validator`: `9/9` perfis válidos), **0.3.0** (Skills Engineering — `Skill Validator`: `16/16` skills válidas, `6 active/approved` + `10 experimental/approved`, `skills.lock.yaml` vazio) e **0.4.0** (Dependency Intelligence — `Dependency Validator`: `9/9 PASS`, `0` erros, `0` `[STALE]`, `12` avisos `[QUALITY]`) permanecem integralmente preservadas.

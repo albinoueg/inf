@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/runtime/schemas/authorization-decision.schema.json",
+  "title": "INF Harness AuthorizationDecision",
+  "description": "Contrato estrutural independente JSON Schema Draft 2020-12 para decisoes do Authorization Gate local (v0.5.0 / Prompt 34). Separado de TaskPlan (que permanece imutavel) e distinto de approval_decision. Nenhum executor operacional e habilitado nesta etapa.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "project_id",
+    "plan_hash",
+    "requested_mode",
+    "allowed_mode",
+    "decision",
+    "executor_enabled",
+    "scope",
+    "required_capabilities",
+    "prospective_capabilities",
+    "authorized_capabilities",
+    "reason_codes",
+    "approval_status",
+    "source_digests",
+    "pending_actions"
+  ],
+  "$defs": {
+    "taskId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "safeSlugId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "requestedMode": {
+      "type": "string",
+      "enum": [
+        "plan_only",
+        "read_only",
+        "controlled_write"
+      ]
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "codeToken": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "capability": {
+      "type": "string",
+      "enum": [
+        "plan_only",
+        "read_context",
+        "read_dependencies",
+        "read_repository",
+        "simulate_execution",
+        "propose_controlled_write",
+        "controlled_write_execute",
+        "external_handoff",
+        "context.validate",
+        "skills.validate",
+        "deps.validate",
+        "deps.query"
+      ]
+    },
+    "sourceDigest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256Hex"
+        }
+      }
+    },
+    "decisionScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projects",
+        "capabilities",
+        "dependency_check_status"
+      ],
+      "properties": {
+        "projects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/safeSlugId"
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/capability"
+          }
+        },
+        "dependency_check_status": {
+          "type": "string",
+          "enum": [
+            "not_required",
+            "required_pending"
+          ]
+        }
+      }
+    },
+    "pendingAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_code",
+        "required_role",
+        "blocking"
+      ],
+      "properties": {
+        "action_code": {
+          "$ref": "#/$defs/codeToken"
+        },
+        "required_role": {
+          "type": "string",
+          "enum": [
+            "human_coordinator",
+            "tech_lead",
+            "security_reviewer",
+            "external_executor"
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "task_id": {
+      "$ref": "#/$defs/taskId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/safeSlugId"
+    },
+    "plan_hash": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256Hex"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requested_mode": {
+      "$ref": "#/$defs/requestedMode"
+    },
+    "allowed_mode": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/requestedMode"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "authorized_plan_only",
+        "authorized_supervised_pilot",
+        "authorized_simulated",
+        "planned_pending_execution",
+        "awaiting_approval",
+        "denied",
+        "blocked_capability"
+      ]
+    },
+    "executor_enabled": {
+      "type": "boolean",
+      "const": false
+    },
+    "execution_context": {
+      "type": "string",
+      "enum": [
+        "planning_only",
+        "supervised_pilot",
+        "simulated_only",
+        "blocked"
+      ]
+    },
+    "pilot_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "pilot_01_gal_common",
+            "pilot_02_gal_mobile",
+            "pilot_03_controlled_write"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scope": {
+      "$ref": "#/$defs/decisionScope"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "prospective_capabilities": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "authorized_capabilities": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/codeToken"
+      }
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "missing",
+        "pending",
+        "approved_synthetic",
+        "denied",
+        "invalid",
+        "untrusted_self_declared"
+      ]
+    },
+    "source_digests": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/sourceDigest"
+      }
+    },
+    "pending_actions": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/pendingAction"
+      }
+    }
+  }
+}

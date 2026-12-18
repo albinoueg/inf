@@ -2,9 +2,9 @@ schema_version: 1
 
 harness:
   name: INF Harness
-  version: "0.4.0"
+  version: "0.5.0"
   status: released
-  stage: dependency-intelligence
+  stage: agent-runtime
   runtime_enabled: false
   default_language: pt-BR
 

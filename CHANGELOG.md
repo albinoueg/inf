@@ -3,6 +3,35 @@
 Todas as alterações relevantes na infraestrutura central do **INF Harness**
 e na documentação compartilhada do ecossistema **INF** são registradas neste arquivo.
 
+## [0.5.0] — 2026-12-18 — Agent Runtime
+
+### Resumo do fechamento formal
+
+- **Release formalmente encerrada nos artefatos (`status: released`)** em `2026-12-18`, mantendo **`runtime_enabled: false`**, `executor_enabled: false`, todas as flags restritivas preservadas, `16/16` skills intactas e os nove repositórios corporativos inalterados (`9/9 CLEAN`).
+- **Arquitetura entregue (Alternativa B, Python 3.12 offline e determinístico):** `6` contratos JSON Schema Draft 2020-12 em `.harness/runtime/schemas/` e runtime modular em `.harness/tools/agent-runtime/` (`contracts.py`, `state_machine.py`, `coordinator.py`, `tool_adapter.py`, `run_task.py` e `tests/test_agent_runtime.py`).
+- **Validações, testes e pilotos:** `35` testes `unittest` do Agent Runtime (`34 OK`, `1 skipped` de symlink/junction real no Windows com guarda mock aprovada), `Context Validator` (`9/9 PASSED`, `17/17` testes), `Skill Validator` (`16/16 PASS`, `19/19` testes), `Dependency Validator` (`9/9 PASS`, `0` erros, `0` `[STALE]`, `12` `[QUALITY]` preexistentes, `15/15` testes), determinismo byte a byte comprovado e `3/3` pilotos supervisionados fixos aprovados (`pilot_01_gal_common`, `pilot_02_gal_mobile`, `pilot_03_controlled_write`).
+- **Aceite formal:** registrado em `.harness/evaluations/results/v0.5.0/RELEASE-ACCEPTANCE.md` e `.harness/evaluations/results/v0.5.0/supervised-runtime-pilot.md`.
+- **Próxima versão planejada:** `v0.6.0 — Controlled Execution` (não iniciada).
+
+### Added
+
+- **Contratos JSON Schema Draft 2020-12 (`.harness/runtime/schemas/`):** `task-request.schema.json`, `task-context.schema.json`, `task-plan.schema.json` (imutável após `plan_hash`), `authorization-decision.schema.json` (decisão independente), `task-state.schema.json` e `task-result.schema.json`.
+- **Fundação e integridade (`contracts.py`, `state_machine.py`):** parsing estrito JSON/YAML, validação offline *fail-closed* via `referencing.Registry`, SHA-256 canônico, sanitização *redact-by-default* (inclusive redação de `field_path` controlado pelo usuário como `[REDACTED_KEY]`), confinamento de caminhos anti-symlink/junction e máquina de estados com tabela fechada e estados terminais imutáveis.
+- **Coordenador e Authorization Gate (`coordinator.py`):** snapshot em memória das fontes canônicas, resolução de identidade em `workspace.yaml`/`index.yaml`/`PROFILE.yaml`, seleção progressiva de contexto, motor de elegibilidade cumulativa e composição de skills sobre `registry.yaml`, planejamento seletivo de Dependency Intelligence, Authorization Gate local com allowlist fechada, revalidação pré-chamada, detecção de *drift* de fontes/artefatos e fallback declarativo (`USAGE-CONTRACT.md`).
+- **Tool Adapter, Handoff e Simulação (`tool_adapter.py`):** allowlist estática fechada de `4` capacidades read-only (`context.validate`, `skills.validate`, `deps.validate`, `deps.query`) via importação isolada (`importlib.util.spec_from_file_location`, sem poluir `sys.path` nem colidir `common.py`), gate no ponto de despacho, `NoOpHandoffAdapter` (`not_dispatched`) e `SimulatedExecutorAdapter` isolado (`0` chamadas reais).
+- **CLI offline (`run_task.py`):** subcomandos `validate-contract`, `verify-plan-hash`, `demo-state-machine`, `plan`, `coordinate` (bloqueado enquanto `runtime_enabled: false`, com `--simulate` sintético isolado) e `pilot` (`--pilot-id` fechado para os 3 cenários fixos).
+
+### Changed
+
+- **Metadados globais de release:** `workspace.yaml`, `.harness/config.yaml` (`stage: agent-runtime`, preservando `runtime_enabled: false`), `.harness/skills/registry.yaml` (somente `metadata.harness_version`), `README.md` e `CHANGELOG.md` atualizados para `0.5.0` (`status: released`), com sincronização condicional de `.harness/dependencies/graph.json` para o novo digest de `workspace.yaml` (preservando os `9/9` inventários byte a byte).
+
+### Security & Limitations
+
+- **`runtime_enabled: false` mantido na v0.5.0:** execução operacional genérica desabilitada; `controlled_write_execute` e `external_handoff` bloqueados mesmo com aprovação sintética; nenhuma aprovação autodeclarada aceita.
+- Limitações explícitas mantidas: ausência de canal autenticado de aprovação humana, ausência de sandbox de SO ou timeout de SO em chamadas diretas (`timeout_enforced: false`), teste real de symlink/junction *skipped* por privilégio Windows (guarda mock aprovada), `references_skills` sem taxonomia formal obrigatório/documental (resolvido conservadoramente) e ausência de execução semântica de `SKILL.md` ou chamada a LLM.
+
+---
+
 ## [0.4.0] — 2026-12-17 — Dependency Intelligence
 
 ### Resumo do fechamento formal

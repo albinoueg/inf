@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/runtime/schemas/task-context.schema.json",
+  "title": "INF Harness TaskContext",
+  "description": "Contrato estrutural JSON Schema Draft 2020-12 para representacao do contexto selecionado de uma tarefa no Agent Runtime Foundation (v0.5.0). Armazena somente referencias relativas seguras, sem duplicar perfis ou conteudo corporativo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "project_id",
+    "domain",
+    "language",
+    "objective",
+    "requested_mode",
+    "context_references",
+    "requires_dependency_check"
+  ],
+  "$defs": {
+    "taskId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "safeSlugId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "requestedMode": {
+      "type": "string",
+      "enum": [
+        "plan_only",
+        "read_only",
+        "controlled_write"
+      ]
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "codeToken": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "capability": {
+      "type": "string",
+      "enum": [
+        "plan_only",
+        "read_context",
+        "read_dependencies",
+        "read_repository",
+        "simulate_execution",
+        "propose_controlled_write",
+        "controlled_write_execute",
+        "external_handoff",
+        "context.validate",
+        "skills.validate",
+        "deps.validate",
+        "deps.query"
+      ]
+    },
+    "contextRefKind": {
+      "type": "string",
+      "enum": [
+        "global_instructions",
+        "workspace_manifest",
+        "harness_config",
+        "context_index",
+        "domain_instructions",
+        "project_profile",
+        "project_instructions",
+        "skill_registry",
+        "skill_definition",
+        "dependency_graph",
+        "rule",
+        "documentation"
+      ]
+    },
+    "contextReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "kind"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "kind": {
+          "$ref": "#/$defs/contextRefKind"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256Hex"
+        },
+        "layer": {
+          "type": "string",
+          "enum": [
+            "global",
+            "domain",
+            "project",
+            "rule",
+            "on_demand",
+            "skill"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "inferred",
+            "pending-verification",
+            "unknown",
+            "conflicting",
+            "stale"
+          ]
+        }
+      }
+    },
+    "contextQualityStates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discovery_state",
+        "human_review_state",
+        "schema_validation_state",
+        "freshness_state",
+        "is_ready"
+      ],
+      "properties": {
+        "discovery_state": {
+          "type": "string",
+          "enum": [
+            "not-started",
+            "in-progress",
+            "completed",
+            "partial"
+          ]
+        },
+        "human_review_state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "in-review",
+            "approved",
+            "changes-requested"
+          ]
+        },
+        "schema_validation_state": {
+          "type": "string",
+          "enum": [
+            "not-run",
+            "passed",
+            "failed"
+          ]
+        },
+        "freshness_state": {
+          "type": "string",
+          "enum": [
+            "current",
+            "needs-revalidation",
+            "stale",
+            "unknown"
+          ]
+        },
+        "is_ready": {
+          "type": "boolean"
+        }
+      }
+    },
+    "approvalRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability",
+        "reason_code",
+        "required_role"
+      ],
+      "properties": {
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "reason_code": {
+          "$ref": "#/$defs/codeToken"
+        },
+        "required_role": {
+          "type": "string",
+          "enum": [
+            "human_coordinator",
+            "tech_lead",
+            "security_reviewer"
+          ]
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "task_id": {
+      "$ref": "#/$defs/taskId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/safeSlugId"
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "java",
+        "dart",
+        "python",
+        "unknown"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "requested_mode": {
+      "$ref": "#/$defs/requestedMode"
+    },
+    "context_references": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/contextReference"
+      }
+    },
+    "requires_dependency_check": {
+      "type": "boolean"
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "candidate_skills": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/safeSlugId"
+      }
+    },
+    "approval_requirements": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/approvalRequirement"
+      }
+    },
+    "related_projects": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/safeSlugId"
+      }
+    },
+    "context_quality_states": {
+      "$ref": "#/$defs/contextQualityStates"
+    },
+    "dependency_check_status": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "required_pending"
+      ]
+    }
+  }
+}

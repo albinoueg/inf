@@ -60,10 +60,32 @@ Executar sempre com `-B` usando a `.venv` existente (Python 3.12):
 | `2` | Erro de entrada ou operacional (JSON malformado, tamanho excedido, caminho inseguro, projeto desconhecido, fonte ausente). |
 | `4` | Plano válido com pendência (`PLANNED_PENDING_EXECUTION` em `plan` para `read_only`, ou `AWAITING_APPROVAL`). |
 
-## 6. Testes (`unittest`) e Fronteira com Prompt 36 / v0.6.0
+## 6. Controlled Execution (`v0.6.0` — Alternativa A, Escopo Sintético)
+
+Mantendo **`runtime_enabled: false`**, **`executor_enabled: false`**, **`operational_execution_enabled: false`** e **`default_mode: read-only`**, a `v0.6.0` adicionou quatro módulos estritamente confinados a fixtures sintéticos descartáveis (nenhum acesso a repositórios corporativos):
+
+- [`execution_policy.py`](execution_policy.py) (P38) — política default-deny (`.harness/policies/controlled-execution-policy.yaml`), plano canônico imutável, elegibilidade, sessão de aprovação sintética de uso único e bloqueio de `command.execute`.
+- [`fixture_executor.py`](fixture_executor.py) (P39) — `FixtureConfinementGuard` (identidade física, ancestrais, anti-symlink/junction/hard-link), `FixtureTestSession`, `FixtureWriteAdapter` e núcleo físico `_execute_physical_replace_core` (staging exclusivo no mesmo diretório → `1` `os.replace` → pós-verificação independente).
+- [`fixture_test_runner.py`](fixture_test_runner.py) (P40) — runner de laboratório Windows (`fixture.test.run`) com Job Object privado (`KILL_ON_JOB_CLOSE`, `ACTIVE_PROCESS=6`, criação suspensa, cap combinado de saída e prazo monotônico); **não** integrado à rota do piloto P41 e **não** habilitado operacionalmente.
+- [`supervised_fixture_pilot.py`](supervised_fixture_pilot.py) (P41-A / P41.1) — piloto supervisionado local por console interativo (`fixture_01_controlled_replace`, `fixture.file.replace`, `synthetic_fixture_only`, `p41_supervised_fixture_pilot_only`) com verificação TTY pré-setup, preview em português, desafio efêmero com TTL `180s` (UTC + relógio monotônico), consumo único sob lock, pós-verificação negativa read-only independente (`verification_status: unchanged_verified`) antes do descarte e tratamento fail-closed de drift/erro/cleanup.
+
+### Rota CLI fechada do piloto supervisionado (opt-in local por ação)
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m unittest discover -s .harness/tools/agent-runtime/tests -v
+.\.venv\Scripts\python.exe -B .harness\tools\agent-runtime\run_task.py fixture-pilot --pilot-id fixture_01_controlled_replace
 ```
 
-- **Fronteira com Prompt 36 / v0.6.0:** liberação/aceite formal de release (`RELEASE-ACCEPTANCE.md`), eventual decisão humana sobre `runtime_enabled`, canal autenticado de aprovação humana e Controlled Execution (`controlled_write`) permanecem fora do escopo do Prompt 35.
+- **Interpretação de resultados:** `completed` / `fixture_write_verified` (`exit 0`, `dispatch_count: 1`, `verification_status: passed`) indica substituição verificada e fixture descartado; `blocked` (`exit 1`, `dispatch_count: 0`) indica bloqueio sem escrita pelo adaptador (`verification_status: unchanged_verified` pós-setup ou `not_run` pré-setup); `failed` (`exit 1`) indica falha de staging, drift, erro de verificação ou limpeza não verificada (`manual_inspection_required`).
+- **Riscos residuais e limites:** `operational_authorized: false`, `human_identity_verified: false` (console local sem autenticação criptográfica externa), `filesystem_sandbox_verified: false`, `network_isolation_verified: false`, `full_host_isolation_verified: false` e janela residual de TOCTOU do SO.
+
+## 7. Testes (`unittest`) e Relatórios Formais
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s .harness\tools\agent-runtime\tests -p test_agent_runtime.py -v
+.\.venv\Scripts\python.exe -B -m unittest discover -s .harness\tools\agent-runtime\tests -p test_controlled_execution_policy.py -v
+.\.venv\Scripts\python.exe -B -m unittest discover -s .harness\tools\agent-runtime\tests -p test_fixture_executor.py -v
+.\.venv\Scripts\python.exe -B -m unittest discover -s .harness\tools\agent-runtime\tests -p test_fixture_test_runner.py -v
+.\.venv\Scripts\python.exe -B -m unittest discover -s .harness\tools\agent-runtime\tests -p test_supervised_fixture_pilot.py -v
+```
+
+- Relatórios consolidados da `v0.6.0`: `.harness/evaluations/results/v0.6.0/supervised-controlled-execution-pilot.md` e `.harness/evaluations/results/v0.6.0/RELEASE-ACCEPTANCE.md`.

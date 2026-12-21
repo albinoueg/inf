@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/runtime/controlled-execution/schemas/fixture-test-plan.schema.json",
+  "title": "INF Harness Controlled Execution FixtureTestPlan (P40-B)",
+  "description": "Contrato estrutural fechado JSON Schema Draft 2020-12 para plano canonico imutavel de execucao de unittest sintetico fixo em fixture descartavel (v0.6.0 / Prompt 40-B). Nunca concede autoridade operacional nem aceita comandos ou argumentos livres.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "task_id",
+    "execution_environment",
+    "fixture_id",
+    "capability_id",
+    "scenario_id",
+    "executable_logical_id",
+    "exe_sha256",
+    "pyvenv_cfg_sha256",
+    "test_script_rel_path",
+    "test_script_sha256",
+    "manifest_digest",
+    "argv_digest",
+    "env_digest",
+    "timeout_seconds",
+    "max_output_bytes",
+    "max_active_processes",
+    "allowed_effects",
+    "policy_digest",
+    "plan_hash"
+  ],
+  "$defs": {
+    "safeId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "safeSlugId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "allowedEffect": {
+      "type": "string",
+      "enum": [
+        "spawn_contained_root_python_in_job",
+        "capture_bounded_stdout_stderr_pipes"
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "plan_id": { "$ref": "#/$defs/safeId" },
+    "task_id": { "$ref": "#/$defs/safeId" },
+    "execution_environment": { "type": "string", "const": "synthetic_fixture_only" },
+    "fixture_id": { "$ref": "#/$defs/safeSlugId" },
+    "capability_id": { "type": "string", "enum": ["fixture.test.run"] },
+    "scenario_id": { "type": "string", "enum": ["fixture.smoke.unittest"] },
+    "executable_logical_id": { "type": "string", "const": "harness_venv_python_312" },
+    "exe_sha256": { "$ref": "#/$defs/sha256Hex" },
+    "pyvenv_cfg_sha256": { "$ref": "#/$defs/sha256Hex" },
+    "test_script_rel_path": { "type": "string", "minLength": 1, "maxLength": 260 },
+    "test_script_sha256": { "$ref": "#/$defs/sha256Hex" },
+    "manifest_digest": { "$ref": "#/$defs/sha256Hex" },
+    "argv_digest": { "$ref": "#/$defs/sha256Hex" },
+    "env_digest": { "$ref": "#/$defs/sha256Hex" },
+    "timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 15 },
+    "max_output_bytes": { "type": "integer", "minimum": 1, "maximum": 16384 },
+    "max_active_processes": { "type": "integer", "const": 6 },
+    "allowed_effects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/allowedEffect" }
+    },
+    "policy_digest": { "$ref": "#/$defs/sha256Hex" },
+    "plan_hash": { "$ref": "#/$defs/sha256Hex" }
+  }
+}

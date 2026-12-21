@@ -3,6 +3,34 @@
 Todas as alterações relevantes na infraestrutura central do **INF Harness**
 e na documentação compartilhada do ecossistema **INF** são registradas neste arquivo.
 
+## [0.6.0] — 2026-12-21 — Controlled Execution
+
+### Resumo do fechamento formal
+
+- **Release formalmente encerrada nos artefatos locais (`status: released`, `stage: controlled-execution`)** em `2026-12-21`, mantendo **`runtime_enabled: false`**, **`executor_enabled: false`**, **`operational_execution_enabled: false`**, **`default_mode: read-only`**, `16/16` skills intactas, `skills.lock.yaml` vazio e os nove repositórios corporativos inalterados (`9/9 CLEAN`). Nenhuma operação Git de commit/tag/push ou habilitação operacional foi executada automaticamente.
+- **Arquitetura entregue (Alternativa A — Controlled Execution experimental/supervisionada em ambiente sintético):** `8` novos contratos JSON Schema Draft 2020-12 em `.harness/runtime/controlled-execution/schemas/` (totalizando `14` schemas de runtime + controlled-execution), política default-deny `.harness/policies/controlled-execution-policy.yaml` e módulos em `.harness/tools/agent-runtime/` (`execution_policy.py`, `fixture_executor.py`, `fixture_test_runner.py`, `supervised_fixture_pilot.py`, integração CLI fechada em `run_task.py` e `4` novas suítes `unittest`).
+- **Piloto supervisionado (P41-A, P41.1 e P41-B):** cenário fixo *write-only* `fixture_01_controlled_replace` (`fixture.file.replace`, `synthetic_fixture_only`, `p41_supervised_fixture_pilot_only`) validado com correção P41.1 de pós-verificação read-only independente de alvo + manifesto completo antes do descarte (`verification_status: unchanged_verified`), consolidando `5` ensaios manuais locais do coordenador (negação pós-P41.1 `P41-CA-08` e aprovação pós-P41.1 `P41-CA-09`) em `.harness/evaluations/results/v0.6.0/supervised-controlled-execution-pilot.md`.
+- **Validações, regressão e aceite:** `8` suítes `unittest` (`154` casos distintos — `86` legados + `68` novos; `150 OK / 4 skips` em sandbox e `152 OK / 2 skips` consolidado com a prova local P39 `13/14 OK`), `3/3` validadores read-only (`Context 9/9`, `Skills 16/16`, `Dependencies 9/9`, `0 STALE`, `12 QUALITY` históricas) e `3/3` pilotos read-only legados (`pilot_01_gal_common`, `pilot_02_gal_mobile`, `pilot_03_controlled_write`) revalidados. Aceite formal registrado em `.harness/evaluations/results/v0.6.0/RELEASE-ACCEPTANCE.md`.
+- **Próxima versão planejada:** `v0.7.0 — Multi-Repository Workflows` (não iniciada).
+
+### Added
+
+- **Políticas e Autorização (P38):** `.harness/policies/controlled-execution-policy.yaml`, `4` schemas (`execution-policy`, `fixture-action-plan`, `execution-approval`, `execution-evidence`), `execution_policy.py` e `tests/test_controlled_execution_policy.py` (`16` casos).
+- **Substituição Controlada em Fixture (P39):** `fixture-change-evidence.schema.json`, `fixture_executor.py` (`FixtureConfinementGuard`, `FixtureTestSession`, `FixtureWriteAdapter`, núcleo físico `_execute_physical_replace_core` com staging exclusivo + `os.replace` único + pós-verificação independente) e `tests/test_fixture_executor.py` (`14` casos; hard link e junction reais comprovados localmente no host Windows).
+- **Runner de Testes de Laboratório Windows (P40):** `fixture-test-plan.schema.json`, `fixture-test-evidence.schema.json`, `fixture_test_runner.py` (Windows Job Object privado com `KILL_ON_JOB_CLOSE` e `ACTIVE_PROCESS=6`, criação suspensa, `fixture.test.run` fechado, cap combinado de saída, prazo monotônico e encerramento de árvore; fora do piloto P41 e sem `command.execute` genérico) e `tests/test_fixture_test_runner.py` (`10` casos — Fase A + Fase B).
+- **Piloto Supervisionado Local e Correção Negativa (P41-A / P41.1 / P41-B):** `supervised-fixture-pilot-evidence.schema.json` (com `verification_status: unchanged_verified`), `supervised_fixture_pilot.py` (sessão efêmera local, verificação TTY pré-setup, preview em português, desafio por sessão com TTL `180s` UTC+monotônico, consumo único sob lock, pós-verificação negativa read-only independente antes do descarte e tratamento fail-closed de drift/erro/cleanup), subcomando CLI fechado `fixture-pilot --pilot-id fixture_01_controlled_replace` em `run_task.py`, `tests/test_supervised_fixture_pilot.py` (`28` casos: `19` P41-A + `9` P41.1) e relatórios formais `.harness/evaluations/results/v0.6.0/supervised-controlled-execution-pilot.md` e `RELEASE-ACCEPTANCE.md`.
+
+### Changed
+
+- **Metadados globais e documentação de release:** `workspace.yaml`, `.harness/config.yaml` (`stage: controlled-execution`, preservando `runtime_enabled: false`), `.harness/skills/registry.yaml` (somente `metadata.harness_version`), `README.md`, `CHANGELOG.md`, `.harness/runtime/README.md` e `.harness/tools/agent-runtime/README.md` atualizados para `0.6.0` (`status: released`), com sincronização condicional de `.harness/dependencies/graph.json` para o novo digest de `workspace.yaml` (mantendo os `9/9` inventários byte a byte idênticos).
+
+### Security & Limitations
+
+- **`runtime_enabled: false`, `executor_enabled: false`, `operational_execution_enabled: false` e `default_mode: read-only` preservados:** nenhuma permissão operacional em repositórios corporativos foi concedida; `command.execute` bloqueado; `fixture.test.run` restrito a testes de laboratório.
+- Limitações explícitas mantidas: `human_identity_verified: false` (confirmação em console local sem autenticação criptográfica externa), `filesystem_sandbox_verified: false`, `network_isolation_verified: false`, `full_host_isolation_verified: false`, risco residual TOCTOU do SO, ausência de aprovação persistente ou retry cego, skip conhecido de symlink por privilégio Windows, `timeout_enforced: false` nas chamadas diretas legadas e ausência de integração ativa com LLM/CI/CD/serviços externos.
+
+---
+
 ## [0.5.0] — 2026-12-18 — Agent Runtime
 
 ### Resumo do fechamento formal

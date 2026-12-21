@@ -6,7 +6,7 @@ workspace:
   description: Ecossistema de aplicações corporativas INF
 
 harness:
-  version: "0.5.0"
+  version: "0.6.0"
   status: released
   config: .harness/config.yaml
   context_index: .harness/context/index.yaml

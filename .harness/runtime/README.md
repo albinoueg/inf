@@ -33,7 +33,19 @@ Todos os schemas utilizam `schema_version: 1`, enums fechados, `additionalProper
 | `read_only` (`pilot` fixo autorizado) | `authorized_supervised_pilot` (`pilot_id` vinculado) | Subconjunto exato em `OPERATIONAL_TOOL_CAPABILITIES` | `completed` | `completed` / `deterministic_read_only` / `read_only_completed` ou `read_only_fallback_completed` |
 | `controlled_write` (qualquer fluxo) | `blocked_capability` | `[]` | `blocked` | `blocked` / `blocked` / `blocked_by_capability` (`0` chamadas reais) |
 
-## 4. Limites desta Etapa (Prompt 35 → Prompt 36 / v0.6.0)
+## 4. Contratos de Controlled Execution (`v0.6.0` — `.harness/runtime/controlled-execution/schemas/`)
 
-- **Implementado no Prompt 35:** `tool_adapter.py` (allowlist fechada de 4 ferramentas read-only com importação isolada), `NoOpHandoffAdapter`, `SimulatedExecutorAdapter`, revalidação de integridade/drift antes de cada chamada, fallback declarativo de Dependency Intelligence, subcomandos `coordinate` (respeitando `runtime_enabled: false`) e `pilot` (3 cenários fixos).
-- **Reservado para Prompt 36 / v0.6.0:** `RELEASE-ACCEPTANCE.md`, canal autenticado de aprovação humana, decisão formal sobre `runtime_enabled` e Controlled Execution (`controlled_write_execute` / integração externa real).
+Na `v0.6.0` (Alternativa A — escopo sintético supervisionado, preservando `runtime_enabled: false`, `executor_enabled: false`, `operational_execution_enabled: false` e `default_mode: read-only`), foram adicionados `8` schemas JSON Schema Draft 2020-12 offline (totalizando `14` schemas no ecossistema de runtime):
+
+| Etapa | Arquivo | Finalidade |
+|---|---|---|
+| P38 | `controlled-execution/schemas/execution-policy.schema.json` | Contrato fechado da política default-deny (`.harness/policies/controlled-execution-policy.yaml`). |
+| P38 | `controlled-execution/schemas/fixture-action-plan.schema.json` | Plano canônico imutável de ação sintética em fixture descartável (`fixture.file.replace`). |
+| P38 | `controlled-execution/schemas/execution-approval.schema.json` | Aprovação sintética de uso único vinculada a `plan_hash`, `policy_digest` e sessão. |
+| P38 | `controlled-execution/schemas/execution-evidence.schema.json` | Evidência sanitizada de avaliação de política/gate P38 (`operational_authorized: false`). |
+| P39 | `controlled-execution/schemas/fixture-change-evidence.schema.json` | Evidência sanitizada do adaptador físico de substituição em fixture descartável (`fixture_executor.py`). |
+| P40 | `controlled-execution/schemas/fixture-test-plan.schema.json` | Plano canônico fechado do runner de testes de laboratório Windows (`fixture.test.run`, fora do piloto P41). |
+| P40 | `controlled-execution/schemas/fixture-test-evidence.schema.json` | Evidência sanitizada de execução de teste de laboratório sob Windows Job Object. |
+| P41 / P41.1 | `controlled-execution/schemas/supervised-fixture-pilot-evidence.schema.json` | Evidência sanitizada do piloto supervisionado local (`fixture_01_controlled_replace`), distinguindo `passed` (positiva), `unchanged_verified` (pós-verificação negativa read-only), `not_run` (pré-setup) e falhas fail-closed, com `operational_authorized: false` e `human_identity_verified: false`. |
+
+Os relatórios consolidados da `v0.6.0` residem em `.harness/evaluations/results/v0.6.0/supervised-controlled-execution-pilot.md` e `.harness/evaluations/results/v0.6.0/RELEASE-ACCEPTANCE.md`. Nenhum destes contratos concede autorização operacional sobre repositórios corporativos.

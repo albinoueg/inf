@@ -53,6 +53,10 @@ from coordinator import (
     run_supervised_pilot,
 )
 from state_machine import StateTransitionError, TaskStateMachine
+from supervised_fixture_pilot import (
+    PILOT_ID as SUPERVISED_FIXTURE_PILOT_ID,
+    run_supervised_fixture_pilot,
+)
 
 
 EXIT_OK = 0
@@ -759,6 +763,19 @@ def _cmd_pilot(args: argparse.Namespace, *, workspace_root: Optional[Path] = Non
     return EXIT_VALIDATION_ERROR
 
 
+def _cmd_fixture_pilot(
+    args: argparse.Namespace,
+    *,
+    workspace_root: Optional[Path] = None,
+) -> int:
+    evidence, exit_code = run_supervised_fixture_pilot(
+        args.pilot_id,
+        workspace_root=workspace_root,
+    )
+    _emit_json(evidence)
+    return int(exit_code)
+
+
 def _cmd_not_implemented(args: argparse.Namespace) -> int:
     _emit_json(
         {
@@ -922,6 +939,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_pilot.set_defaults(func=_cmd_pilot)
 
+    p_fix_pilot = sub.add_parser(
+        "fixture-pilot",
+        help=(
+            "Run the strictly closed P41 supervised controlled fixture write pilot "
+            "(interactive local console required; disposable synthetic fixture only)."
+        ),
+    )
+    p_fix_pilot.add_argument(
+        "--pilot-id",
+        required=True,
+        choices=[SUPERVISED_FIXTURE_PILOT_ID],
+        help="Closed supervised fixture pilot identifier.",
+    )
+    p_fix_pilot.set_defaults(func=_cmd_fixture_pilot)
+
     return parser
 
 
@@ -941,6 +973,8 @@ def main(
         return int(_cmd_coordinate(args, workspace_root=workspace_root))
     if args.command == "pilot":
         return int(_cmd_pilot(args, workspace_root=workspace_root))
+    if args.command == "fixture-pilot":
+        return int(_cmd_fixture_pilot(args, workspace_root=workspace_root))
     return int(args.func(args))
 
 

@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/runtime/controlled-execution/schemas/execution-evidence.schema.json",
+  "title": "INF Harness Controlled Execution Foundation Evidence",
+  "description": "Contrato estrutural JSON Schema Draft 2020-12 para evidencias minimas e sanitizadas da fundacao de Controlled Execution (v0.6.0 / Prompt 38). Registra exclusivamente simulacao ou bloqueio com zero despachos e zero efeitos reais.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "task_id",
+    "plan_id",
+    "plan_hash",
+    "policy_digest",
+    "session_id",
+    "approval_id",
+    "fixture_id",
+    "capability_id",
+    "execution_kind",
+    "outcome",
+    "eligibility",
+    "approval_valid",
+    "simulated_consumption",
+    "operational_authorized",
+    "dispatch_count",
+    "real_side_effects",
+    "reason_codes",
+    "recorded_at_utc",
+    "disclaimer"
+  ],
+  "$defs": {
+    "safeId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "safeSlugId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "codeToken": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "evidence_id": {
+      "$ref": "#/$defs/safeId"
+    },
+    "task_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/safeId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plan_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/safeId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plan_hash": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256Hex"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy_digest": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256Hex"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "session_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/safeId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "approval_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/safeId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fixture_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/safeSlugId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "capability_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "fixture.file.replace"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution_kind": {
+      "type": "string",
+      "enum": [
+        "simulated",
+        "blocked"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "eligible_for_approval",
+        "simulated_consumption_completed",
+        "blocked_by_policy",
+        "blocked_by_validation",
+        "blocked_by_integrity",
+        "blocked_by_approval",
+        "blocked_by_drift",
+        "blocked_by_session",
+        "blocked_by_foundation_limit"
+      ]
+    },
+    "eligibility": {
+      "type": "boolean"
+    },
+    "approval_valid": {
+      "type": "boolean"
+    },
+    "simulated_consumption": {
+      "type": "boolean"
+    },
+    "operational_authorized": {
+      "type": "boolean",
+      "const": false
+    },
+    "dispatch_count": {
+      "type": "integer",
+      "const": 0
+    },
+    "real_side_effects": {
+      "type": "boolean",
+      "const": false
+    },
+    "reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/codeToken"
+      }
+    },
+    "recorded_at_utc": {
+      "$ref": "#/$defs/utcTimestamp"
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  }
+}

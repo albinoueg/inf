@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inf.local/harness/runtime/controlled-execution/schemas/execution-approval.schema.json",
+  "title": "INF Harness Controlled Execution Approval Representation",
+  "description": "Representacao estrutural JSON Schema Draft 2020-12 de aprovacao supervisionada local (v0.6.0 / Prompt 38). A posse ou validade estrutural deste documento NUNCA concede autoridade por si so: exige emissao e registro na ApprovalSession confiavel e nao representa identidade humana criptograficamente autenticada.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "approval_id",
+    "session_id",
+    "session_context_digest",
+    "task_id",
+    "plan_id",
+    "plan_hash",
+    "policy_digest",
+    "execution_environment",
+    "fixture_id",
+    "capability_id",
+    "target_rel_path",
+    "expected_before_sha256",
+    "expected_after_sha256",
+    "arguments_digest",
+    "preconditions_digest",
+    "allowed_effects_digest",
+    "source_digests_digest",
+    "decision",
+    "approval_origin",
+    "single_use",
+    "issued_at_utc",
+    "expires_at_utc"
+  ],
+  "$defs": {
+    "safeId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+    },
+    "safeSlugId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "approval_id": {
+      "$ref": "#/$defs/safeId"
+    },
+    "session_id": {
+      "$ref": "#/$defs/safeId"
+    },
+    "session_context_digest": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "task_id": {
+      "$ref": "#/$defs/safeId"
+    },
+    "plan_id": {
+      "$ref": "#/$defs/safeId"
+    },
+    "plan_hash": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "policy_digest": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "execution_environment": {
+      "type": "string",
+      "const": "synthetic_fixture_only"
+    },
+    "fixture_id": {
+      "$ref": "#/$defs/safeSlugId"
+    },
+    "capability_id": {
+      "type": "string",
+      "enum": [
+        "fixture.file.replace"
+      ]
+    },
+    "target_rel_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 260
+    },
+    "expected_before_sha256": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "expected_after_sha256": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "arguments_digest": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "preconditions_digest": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "allowed_effects_digest": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "source_digests_digest": {
+      "$ref": "#/$defs/sha256Hex"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "denied",
+        "revoked"
+      ]
+    },
+    "approval_origin": {
+      "type": "string",
+      "enum": [
+        "synthetic_trusted_session"
+      ]
+    },
+    "single_use": {
+      "type": "boolean",
+      "const": true
+    },
+    "issued_at_utc": {
+      "$ref": "#/$defs/utcTimestamp"
+    },
+    "expires_at_utc": {
+      "$ref": "#/$defs/utcTimestamp"
+    }
+  }
+}

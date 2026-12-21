@@ -1,0 +1,33 @@
+schema_version: 1
+policy_id: inf-controlled-execution-foundation-v1
+default_decision: deny
+execution_environment: synthetic_fixture_only
+corporate_repositories_writable: false
+operational_execution_enabled: false
+candidate_capabilities:
+  - fixture.file.replace
+enabled_operational_capabilities: []
+forbidden_capabilities:
+  - command.execute
+  - test.run
+  - fixture.test.run
+  - controlled_write_execute
+  - corporate_write
+  - external_handoff
+  - file.delete
+  - file.create
+  - file.patch
+limits:
+  max_target_files: 1
+  max_content_bytes: 65536
+  max_rel_path_length: 260
+  max_approval_ttl_seconds: 300
+  single_use_approval_required: true
+allowed_effects:
+  - replace_single_existing_regular_file
+  - create_and_remove_same_dir_temp_file
+required_preconditions:
+  - FIXTURE_REGISTERED_IN_TRUSTED_SESSION
+  - TARGET_DIGEST_MATCHES_EXPECTED_BEFORE
+  - POLICY_AND_SOURCES_NO_DRIFT
+  - SINGLE_USE_APPROVAL_VALID
